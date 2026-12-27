@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/inter/wght-italic.css';
+import '@fontsource-variable/montserrat/wght.css';
+import interFile from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserratFile from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import BottomBar from '../components/BottomBar.astro';
 import Header from '../components/Header.astro';
@@ -18,6 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[montserratFile, interFile].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="max-image-preview:large" /><link rel="canonical" href={canonical} /></>}
