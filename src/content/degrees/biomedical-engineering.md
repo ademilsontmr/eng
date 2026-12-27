@@ -2,15 +2,19 @@
 name: "Biomedical Engineering"
 description: "What you study in a biomedical engineering degree, from biology to device design, and what to know about jobs, pay and further study."
 order: 9
+group: broad
 icon: health-technology
 pay: 109370
 growth: 8
 occupation: "Bioengineers and biomedical engineers"
+graduatePay: 98853
 sources:
   - title: "US Bureau of Labor Statistics: bioengineers and biomedical engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/biomedical-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "Biomedical engineers apply engineering to medicine and the human body."
   - "The degree is broad, so choosing a focus early helps."

@@ -2,15 +2,19 @@
 name: "Industrial Engineering"
 description: "What you study in an industrial engineering degree, how it improves factories, hospitals and warehouses, and what graduates do and earn."
 order: 6
+group: machines
 icon: manufacturing-engineering
 pay: 102440
 growth: 12
 occupation: "Industrial engineers"
+graduatePay: 103969
 sources:
   - title: "US Bureau of Labor Statistics: industrial engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "Industrial engineers improve whole systems of people, machines and information."
   - "The main tools are statistics, optimization and careful observation."
@@ -53,7 +57,7 @@ This idea is called the **bottleneck**. Once you know it, you will see it in sup
 
 BLS figures show a wide spread. Transportation equipment makers employ 15% of industrial engineers, professional and technical services 14%, and makers of computers and electronics 11%. Hospitals, delivery companies and banks hire them as well.
 
-It also has the fastest projected growth of the ten occupations in this guide.
+It also has the fastest projected growth of the engineering occupations in this guide.
 
 Common job titles include process engineer, quality engineer, supply chain analyst and operations manager. The path into management is often shorter here than in other branches, since the work already involves cost, people and schedules.
 

@@ -2,15 +2,19 @@
 name: "Chemical Engineering"
 description: "What you study in a chemical engineering degree, how it differs from chemistry, and where graduates work, from fuels to food and medicine."
 order: 5
+group: materials
 icon: chemical-engineering
 pay: 125040
 growth: 5
 occupation: "Chemical engineers"
+graduatePay: 103171
 sources:
   - title: "US Bureau of Labor Statistics: chemical engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/chemical-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "Chemical engineers turn laboratory reactions into safe processes at industrial scale."
   - "The degree is mostly about flow, heat and separation, with chemistry as the starting point."

@@ -2,15 +2,19 @@
 name: "Aerospace Engineering"
 description: "What you study in an aerospace engineering degree, the split between aircraft and spacecraft, and the jobs, pay and limits of the field."
 order: 7
+group: machines
 icon: aviation-space
 pay: 134960
 growth: 8
 occupation: "Aerospace engineers"
+graduatePay: 102411
 sources:
   - title: "US Bureau of Labor Statistics: aerospace engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/aerospace-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "The degree covers aircraft (aeronautical) and spacecraft (astronautical) engineering."
   - "Low weight and high reliability shape every decision."

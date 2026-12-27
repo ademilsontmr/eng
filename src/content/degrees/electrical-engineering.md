@@ -2,15 +2,19 @@
 name: "Electrical Engineering"
 description: "What you study in an electrical engineering degree, from circuits to power grids, plus typical jobs, pay and how to decide if it fits."
 order: 2
+group: computing
 icon: electrical-engineering
 pay: 125040
 growth: 8
 occupation: "Electrical and electronics engineers"
+graduatePay: 107099
 sources:
   - title: "US Bureau of Labor Statistics: electrical and electronics engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "The degree runs from tiny electronic signals to national power grids."
   - "It relies on more abstract mathematics than most branches, because you cannot see electricity."

@@ -25,7 +25,7 @@ const description = topic?.description ?? category.description;
         <p class="about">{description}</p>
         {page.data.length > 0 && <ShareLinks title={name} />}
       </div>
-      {topic && <Image class="art" src={artOf(topic.slug)} alt="" widths={[480, 800]} width={800} sizes="(min-width: 800px) 400px, 100vw" loading="eager" />}
+      {topic && <Image class="art" src={artOf(topic.slug)} alt="" widths={[240, 480, 800]} width={800} sizes="(min-width: 800px) 400px, 30vw" loading="eager" />}
     </div>
     {!topic && (
       <Tiles category={category} />

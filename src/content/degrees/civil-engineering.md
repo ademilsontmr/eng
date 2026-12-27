@@ -2,15 +2,19 @@
 name: "Civil Engineering"
 description: "What you study in a civil engineering degree, the main specialties, typical jobs and pay, and why licensure matters more in this field."
 order: 3
+group: land
 icon: civil-engineering
 pay: 100840
 growth: 6
 occupation: "Civil engineers"
+graduatePay: 91206
 sources:
   - title: "US Bureau of Labor Statistics: civil engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "Civil engineers design and maintain the structures and systems that communities share."
   - "Every project is different, because the ground beneath it is different."

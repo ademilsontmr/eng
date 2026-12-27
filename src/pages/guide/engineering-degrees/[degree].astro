@@ -8,13 +8,18 @@ import { site } from '../../../data/site';
 
 export async function getStaticPaths() {
   const degrees = (await getCollection('degrees')).sort((a, b) => a.data.order - b.data.order);
-  return degrees.map((degree, i) => ({
-    params: { degree: degree.id },
-    props: { degree, others: [1, 2, 3, 4, 5].map((n) => degrees[(i + n) % degrees.length]) },
-  }));
+  return degrees.map((degree) => {
+    const group = degrees.filter((d) => d.data.group === degree.data.group);
+    const at = group.indexOf(degree);
+    const others = group.length > 5 ? [1, 2, 3, 4, 5].map((n) => group[(at + n) % group.length]) : [...group.filter((d) => d !== degree), degrees[0]];
+    return { params: { degree: degree.id }, props: { degree, others } };
+  });
 }
 const { degree, others } = Astro.props;
-const { name, description, pay, growth, occupation, keyPoints, faq, sources } = degree.data;
+const { name, description, pay, growth, occupation, graduatePay, graduateYears, keyPoints, faq, sources } = degree.data;
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const years = graduateYears === 1 ? '1 year' : `${graduateYears} years`;
+const scorecard = 'https://collegescorecard.ed.gov/data/';
 const parent = guideTopic('engineering-degrees');
 const { Content } = await render(degree);
 const article = {
@@ -28,11 +33,15 @@ const article = {
 <Guide title={`${name} Degree`} description={description} section={name} parent={parent} jsonLd={[article]} faq={faq}>
   <div class="text">
     <dl>
-      <div><dt>Median pay</dt><dd>${pay.toLocaleString('en-US')}</dd></div>
-      <div><dt>Job growth</dt><dd>{growth}%</dd></div>
-      <div><dt>Entry level</dt><dd>Bachelor's</dd></div>
+      {pay && <div><dt>Median pay</dt><dd>{usd(pay)}</dd></div>}
+      {graduatePay && <div><dt>{years} after degree</dt><dd>{usd(graduatePay)}</dd></div>}
+      {growth !== undefined && <div><dt>Job growth</dt><dd>{growth}%</dd></div>}
+      {!(pay && graduatePay) && <div><dt>Typical degree</dt><dd>Bachelor's</dd></div>}
     </dl>
-    <p class="note">{occupation} in the United States: median annual pay in May 2025 and projected growth from 2025 to 2035. The average growth for all occupations is 3%. Source: <a href={sources[0].url}>US Bureau of Labor Statistics</a>.</p>
+    <div class="note">
+      {pay && <p>{graduatePay ? 'Median pay and job growth' : 'Figures'} are for {occupation![0].toLowerCase() + occupation!.slice(1)} in the United States: median annual pay in May 2025 and projected growth from 2025 to 2035. The average growth for all occupations is 3%. Source: <a href={sources[0].url}>US Bureau of Labor Statistics</a>.</p>}
+      {graduatePay && <p>{usd(graduatePay)} is the US median for people with a bachelor's degree in this field, {years} after finishing. It covers graduates who received federal student aid and were working and not studying. Source: <a href={scorecard}>US Department of Education</a>.</p>}
+    </div>
     <section class="points" aria-labelledby="key-points">
       <h2 id="key-points">Key points</h2>
       <ul>{keyPoints.map((p) => <li>{p}</li>)}</ul>
@@ -49,17 +58,18 @@ const article = {
       <ul role="list">
         {others.map((d) => <li><a href={`${parent.href}${d.id}/`}><Icon name={d.data.icon} />{d.data.name}</a></li>)}
       </ul>
-      <a class="all" href={parent.href}>Compare all ten degrees</a>
+      <a class="all" href={parent.href}>Compare all fifty degrees</a>
     </nav>
   </Fragment>
 </Guide>
 <style>
   .text { max-width: 46rem; }
-  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0; }
+  dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.8rem; margin: 0; }
   dl div { display: flex; flex-direction: column; justify-content: space-between; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: var(--round); }
   dt { font-size: 0.88rem; line-height: 1.3; color: var(--muted); }
   dd { margin: 0.3rem 0 0; font-size: clamp(1.05rem, 4.4vw, 1.5rem); font-weight: 700; color: var(--ink); }
   .note { margin-block: 0.7rem 1.6rem; font-size: 0.88rem; color: var(--muted); }
+  .note p + p { margin-top: 0.4rem; }
   .points { margin-bottom: 1.6rem; padding: 1.1rem 1.3rem 1.25rem; border-radius: var(--round); background: var(--tint); }
   .points h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
   .points ul { margin: 0; padding-left: 1.2rem; }
@@ -76,6 +86,6 @@ const article = {
   nav li a:hover { border-color: var(--blue); color: var(--blue); }
   nav :global(svg) { flex: none; color: var(--blue); }
   .all { display: inline-block; margin-top: 1.2rem; font-weight: 650; }
-  @media (max-width: 480px) { dl { gap: 0.5rem; grid-template-columns: repeat(3, auto); } dl div { padding: 0.7rem 0.6rem; } dt { font-size: 0.8rem; } dd { font-size: 1rem; } }
+  @media (max-width: 480px) { dl { gap: 0.5rem; grid-auto-columns: auto; } dl div { padding: 0.7rem 0.6rem; } dt { font-size: 0.8rem; } dd { font-size: 1rem; } }
   @media (max-width: 999px) { nav ul { grid-template-columns: 1fr; } }
 </style>

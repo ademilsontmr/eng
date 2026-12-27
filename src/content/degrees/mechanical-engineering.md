@@ -2,15 +2,19 @@
 name: "Mechanical Engineering"
 description: "What you study in a mechanical engineering degree, where graduates work, what they earn, and how to tell whether it suits you."
 order: 1
+group: machines
 icon: mechanical-engineering
 pay: 104110
 growth: 11
 occupation: "Mechanical engineers"
+graduatePay: 97556
 sources:
   - title: "US Bureau of Labor Statistics: mechanical engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "The degree covers forces, motion, heat and the design of machines."
   - "It is one of the broadest branches, so graduates work in many industries."

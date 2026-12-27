@@ -2,15 +2,19 @@
 name: "Computer Engineering"
 description: "What you study in a computer engineering degree, how it differs from computer science, and the jobs and pay that follow it."
 order: 4
+group: computing
 icon: computer-hardware
 pay: 161740
 growth: 9
 occupation: "Computer hardware engineers"
+graduatePay: 118456
 sources:
   - title: "US Bureau of Labor Statistics: computer hardware engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "Computer engineering joins electronics with software."
   - "You learn how a processor works from the transistor up."

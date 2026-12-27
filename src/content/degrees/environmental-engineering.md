@@ -2,15 +2,19 @@
 name: "Environmental Engineering"
 description: "What you study in an environmental engineering degree, from clean water to air pollution, and where graduates work and what they earn."
 order: 10
+group: land
 icon: environmental-engineering
 pay: 107110
 growth: 6
 occupation: "Environmental engineers"
+graduatePay: 83980
 sources:
   - title: "US Bureau of Labor Statistics: environmental engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/environmental-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "Environmental engineers protect water, air and soil, and the people who depend on them."
   - "The degree combines chemistry, biology and civil engineering."

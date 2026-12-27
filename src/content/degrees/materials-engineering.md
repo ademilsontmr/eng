@@ -2,15 +2,19 @@
 name: "Materials Engineering"
 description: "What you study in a materials engineering degree, why structure decides properties, and where graduates work, from metals to chips."
 order: 8
+group: materials
 icon: materials-engineering
 pay: 112860
 growth: 8
 occupation: "Materials engineers"
+graduatePay: 96760
 sources:
   - title: "US Bureau of Labor Statistics: materials engineers"
     url: https://www.bls.gov/ooh/architecture-and-engineering/materials-engineers.htm
   - title: "ABET: criteria for accrediting engineering programs"
     url: https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/
+  - title: "US Department of Education: College Scorecard data, field of study"
+    url: https://collegescorecard.ed.gov/data/
 keyPoints:
   - "The central idea is that structure decides properties."
   - "The degree covers metals, ceramics, polymers, composites and semiconductors."

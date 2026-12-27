@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { topicSlugs } from './data/categories';
+import { degreeGroups } from './data/degrees';
 
 const articles = defineCollection({
   loader: glob({ pattern: '*/*.md', base: './src/content/articles' }),
@@ -42,15 +43,22 @@ const degrees = defineCollection({
     name: z.string(),
     description: z.string().min(50).max(165),
     order: z.number(),
+    // Section of the index page, from src/data/degrees.ts.
+    group: z.enum(degreeGroups.map((g) => g.id) as [string, ...string[]]),
     icon: z.string(),
     // US Bureau of Labor Statistics: median pay in May 2025 and projected growth from 2025 to 2035.
-    pay: z.number(),
-    growth: z.number(),
-    occupation: z.string(),
+    // Only where the bureau publishes figures for that occupation.
+    pay: z.number().optional(),
+    growth: z.number().optional(),
+    occupation: z.string().optional(),
+    // US Department of Education, College Scorecard: national median earnings of people with a
+    // bachelor's degree in this field, this many years after finishing it.
+    graduatePay: z.number().optional(),
+    graduateYears: z.number().default(5),
     sources: z.array(z.object({ title: z.string(), url: z.url() })),
     keyPoints: z.array(z.string()),
     faq: z.array(z.object({ q: z.string(), a: z.string() })),
-  }),
+  }).refine((d) => d.graduatePay || (d.pay && d.growth !== undefined && d.occupation), 'Every degree needs an official pay figure'),
 });
 
 export const collections = { articles, degrees };
