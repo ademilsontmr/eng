@@ -8,6 +8,17 @@ sources:
     url: https://press.siemens.com/global/en/pressrelease/ell-opts-vectron-x-dual-mode-light-framework-agreement-60-locomotives
   - title: "Electrek: report on the locomotive"
     url: https://electrek.co/2026/12/27/electric-when-it-can-be-diesel-when-it-must-be-siemens-big-hybrid-locomotive/
+keyPoints:
+  - "The locomotive uses overhead wires where they exist and a diesel generator where they do not."
+  - "The same electric motors drive the wheels in both modes."
+  - "ELL has ordered 30 and may add 30 more, with deliveries from 2028."
+faq:
+  - q: "Is a dual-mode locomotive the same as a hybrid?"
+    a: "Not exactly. A hybrid usually stores energy, often in a battery. This design switches between two sources, the overhead line and a diesel generator."
+  - q: "Why don't railways electrify every line?"
+    a: "Wires, masts and substations are expensive to build and maintain. On a siding used by a few trains a week, the cost is hard to justify."
+  - q: "Does a diesel locomotive drive its wheels directly?"
+    a: "Many do not. In a diesel-electric locomotive, the engine turns a generator, and electric motors turn the wheels. The dual-mode design builds on that idea."
 ---
 
 A freight train can cross half of Europe on clean electric power and then get stuck a few kilometers from its destination. The overhead wire ends, and the factory siding does not have one.
@@ -39,11 +50,29 @@ ELL points to the low weight as an advantage. Branch lines and factory tracks ar
 
 It is a balance. A locomotive also needs weight, because its grip on the rail depends on it. Too light and the wheels slip when starting a heavy train.
 
+## How much can it pull?
+
+Grip sets a ceiling that no engine can raise. The locomotive's 84 metric tons press on the rails with about 824 kilonewtons. On dry rail, a wheel can typically use around 30% of that before it slips, so the most it could pull is roughly 250 kilonewtons.
+
+At low speed, grip is therefore the limit, not power. That is another reason why the weaker diesel mode is acceptable for the last few kilometers. At higher speed, the balance reverses and power becomes the limit.
+
+## What the swap costs today
+
+Changing locomotives sounds quick, but consider the steps. A second locomotive and a driver must be waiting. The first one is uncoupled, the second is attached, and the brakes are tested before the train may leave. If either arrives late, the train waits.
+
+With one machine for the whole journey, that chain disappears. The operator needs fewer locomotives, and a short stretch without wires no longer decides the route.
+
 ## Why not a battery?
 
 Batteries suit some routes well, particularly short gaps between electrified lines. Diesel fuel, however, stores far more energy per kilogram, and refueling takes minutes. For an operator that does not know next month's routes, that flexibility is valuable.
 
 The drawback is plain. The locomotive still burns diesel, and it carries an engine it does not use on electrified track. The more railways electrify, the smaller the need for this design becomes.
+
+## Who is buying
+
+ELL does not run trains itself. It leases locomotives to companies that do. It has operated Siemens Vectron locomotives since 2014, and the full order would take that fleet to 406. For a leasing company, a machine that works on more routes is easier to rent out.
+
+The locomotives will carry the European signaling system ETCS as well as Germany's own PZB, since they must be able to read the signals of the lines they use.
 
 ## Status
 

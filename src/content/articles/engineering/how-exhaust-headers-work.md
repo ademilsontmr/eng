@@ -7,6 +7,17 @@ guide: true
 sources:
   - title: "HowStuffWorks: exhaust headers"
     url: https://auto.howstuffworks.com/question172.htm
+keyPoints:
+  - "Headers give each cylinder its own tube so that exhaust pulses do not interfere."
+  - "Tube length and width decide the engine speed at which the benefit appears."
+  - "On many modern road cars, the gain is small."
+faq:
+  - q: "Do headers make a car louder?"
+    a: "Usually yes. Thin steel tubes damp less sound than a heavy cast-iron manifold. The silencer farther down the exhaust still does most of the work."
+  - q: "What is the difference between a header and a manifold?"
+    a: "Both collect exhaust from the cylinders. A manifold is usually a compact casting with short passages, while a header uses separate, longer tubes for each cylinder."
+  - q: "Do headers improve fuel economy?"
+    a: "Any change is normally small. An engine that breathes more easily wastes slightly less work, but driving style, tires and speed have a much larger effect."
 ---
 
 An engine has to breathe out before it can breathe in. Any effort spent pushing burned gas out of the cylinder is effort that never reaches the wheels. Exhaust headers are an attempt to make that easier.
@@ -43,6 +54,23 @@ This is called scavenging, and it depends on timing. The wave travels at a speed
 | Narrow tubes | Gas speed at low rpm |
 
 That is why the claim "engines need back pressure" is misleading. A pipe that is too wide can hurt low-speed torque, but the cause is slower gas and weaker scavenging, not a lack of resistance.
+
+## Putting numbers on tube length
+
+Why does a given length suit one engine speed? Follow the wave. In exhaust gas at around 500 °C, sound travels at roughly 550 meters per second. In a tube 0.9 meters long, a wave going to the collector and back covers 1.8 meters. That takes about 3.3 milliseconds.
+
+Now compare it with the engine:
+
+- At 6,000 rpm, the crankshaft turns about 118 degrees in that time.
+- At 3,000 rpm, it turns only 59 degrees.
+
+The exhaust valve opens and closes at fixed crankshaft angles. So the same wave that arrives at a useful moment at one speed arrives too early at the other. Designers choose the length for the speed that matters most.
+
+## Header layouts
+
+On a four-cylinder engine, two layouts are common. In a **4-1** header, all four primaries meet in one collector, which tends to favor peak power at high rpm. In a **4-2-1** header, the tubes join in pairs first and then again, which usually gives a broader spread of torque.
+
+The pairs are not random. They join cylinders that fire far apart, so that their pulses do not collide.
 
 ## Is it worth fitting one?
 

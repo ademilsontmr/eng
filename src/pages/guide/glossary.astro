@@ -13,12 +13,18 @@ const articleOf = (t: Term) => {
 };
 const letters = [...new Set(glossary.map((t) => t.term[0].toUpperCase()))];
 const page = new URL('/guide/glossary/', Astro.site).href;
+const faq = [
+  { q: 'What is the difference between stress and pressure?', a: 'Both are force divided by area and share the same units. Pressure acts on a surface from outside. Stress is the internal force inside a solid, and it can pull, push or slide.' },
+  { q: 'What is the difference between strength and stiffness?', a: 'Strength is how much stress a material can take before it deforms permanently or breaks. Stiffness is how little it stretches under load. Rubber and glass show that a material can have a lot of one and little of the other.' },
+  { q: 'What is the difference between accuracy and precision?', a: 'Accuracy is how close a measurement is to the true value. Precision is how closely repeated measurements agree. A scale that always reads 2 kg too much is precise but not accurate.' },
+];
 const jsonLd = {
   '@type': 'DefinedTermSet', name: 'Engineering Glossary', url: page,
   hasDefinedTerm: glossary.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.text, url: `${page}#${slugOf(t)}` })),
 };
 ---
-<Guide title="Engineering Glossary" description={description} section={name} jsonLd={jsonLd}>
+<Guide title="Engineering Glossary" description={description} section={name} jsonLd={[jsonLd]} faq={faq}>
+  <p class="intro">This glossary explains {glossary.length} terms used in mechanical, electrical, civil and software engineering, in one or two plain sentences each. Choose a letter, or use your browser's search to jump to a word. Where we have an article on the subject, a link follows the definition.</p>
   <nav class="letters" aria-label="Letters">{letters.map((l) => <a href={`#letter-${l.toLowerCase()}`}>{l}</a>)}</nav>
   {letters.map((l) => (
     <section aria-labelledby={`letter-${l.toLowerCase()}`}>
@@ -36,8 +42,20 @@ const jsonLd = {
       </dl>
     </section>
   ))}
+  <div class="prose more" slot="after">
+    <h2>Sources</h2>
+    <p>Definitions are written for general readers and simplified on purpose. For contracts, design codes or exams, use the wording of the relevant standard. We checked key terms against these references:</p>
+    <ul>
+      <li><a href="https://csrc.nist.gov/glossary">NIST: glossary of computing and industrial control terms</a> (AI, HMI, SCADA)</li>
+      <li><a href="https://www.nationalacademies.org/read/26894/chapter/2">National Academies: report on digital twins</a></li>
+      <li><a href="https://www.engineeringtoolbox.com/young-modulus-d_417.html">The Engineering ToolBox: Young's modulus and strength of common materials</a></li>
+      <li><a href="https://khkgears.net/new/gear_knowledge/introduction_to_gears/types_of_gears.html">KHK: introduction to gears</a></li>
+    </ul>
+  </div>
 </Guide>
 <style>
+  .intro { max-width: 46rem; margin-bottom: 1.4rem; font-size: 1.06rem; }
+  .more { max-width: 46rem; margin-top: 2.2rem; }
   .letters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .letters a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); font-weight: 650; text-decoration: none; }
   .letters a:hover { border-color: var(--blue); color: var(--blue); }

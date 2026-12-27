@@ -2,12 +2,14 @@
 import { getImage, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import Icon from '../../components/Icon.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import { author } from '../../data/author';
 import { site } from '../../data/site';
-import { formatDate, getArticles, imageOf, placeOf, readingMinutes, urlOf, type Article } from '../../lib/articles';
+import { formatDate, getArticles, imageOf, placeOf, readingMinutes, urlOf, wordCount, type Article } from '../../lib/articles';
+import { faqData } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -20,10 +22,10 @@ export async function getStaticPaths() {
   });
 }
 const { article, next } = Astro.props;
-const { title, description, pubDate, updatedDate, sources } = article.data;
+const { title, description, pubDate, updatedDate, sources, keyPoints, faq } = article.data;
 const { category, topic } = placeOf(article);
 const { Content, headings } = await render(article);
-const sections = headings.filter((h) => h.depth === 2);
+const sections = [...headings.filter((h) => h.depth === 2), ...(faq.length ? [{ slug: 'faq', text: 'Frequently asked questions' }] : [])];
 const abs = (path: string) => new URL(path, Astro.site).href;
 const image = imageOf(article);
 const share = await getImage({ src: image.src, width: 1200, format: 'jpg' });
@@ -31,7 +33,8 @@ const publisher = { '@type': 'Organization', name: site.name, url: abs('/') };
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', headline: title, description, image: abs(share.src), datePublished: pubDate.toISOString(), dateModified: (updatedDate ?? pubDate).toISOString(), author: { '@type': 'Person', name: author.name, url: author.website, sameAs: [author.facebook, author.x, author.instagram, author.linkedin] }, publisher, mainEntityOfPage: abs(urlOf(article)), articleSection: category.name },
+    { '@type': 'Article', headline: title, description, image: abs(share.src), datePublished: pubDate.toISOString(), dateModified: (updatedDate ?? pubDate).toISOString(), author: { '@type': 'Person', name: author.name, url: author.website, sameAs: [author.facebook, author.x, author.instagram, author.linkedin] }, publisher, mainEntityOfPage: abs(urlOf(article)), articleSection: category.name, inLanguage: 'en', wordCount: wordCount(article), about: { '@type': 'Thing', name: topic.name }, ...(sources.length && { citation: sources.map((s) => s.url ?? s.title) }) },
+    ...(faq.length ? [faqData(faq)] : []),
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: category.name, item: abs(`/${category.slug}/`) },
       { '@type': 'ListItem', position: 2, name: topic.name, item: abs(`/${category.slug}/topics/${topic.slug}/`) },
@@ -40,7 +43,7 @@ const jsonLd = {
   ],
 };
 ---
-<Base title={title} description={description} type="article" image={share.src} jsonLd={jsonLd}>
+<Base title={title} description={description} type="article" image={share.src} imageAlt={image.alt} published={pubDate} modified={updatedDate} section={category.name} jsonLd={jsonLd}>
   <div class="hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -64,7 +67,18 @@ const jsonLd = {
           </figcaption>
         )}
       </figure>
+      {keyPoints.length > 0 && (
+        <section class="points" aria-labelledby="key-points">
+          <h2 id="key-points">Key points</h2>
+          <ul>{keyPoints.map((p) => <li>{p}</li>)}</ul>
+        </section>
+      )}
+      <details class="contents">
+        <summary>On this page</summary>
+        <ul>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </details>
       <div class="prose"><Content /></div>
+      {faq.length > 0 && <Faq items={faq} />}
       {sources.length > 0 && (
         <section class="sources" aria-labelledby="sources">
           <h2 id="sources">Sources</h2>
@@ -120,6 +134,16 @@ const jsonLd = {
   figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 
   ul, ol { list-style: none; margin: 0; padding: 0; }
+  .points { margin-block: 0 1.6rem; padding: 1.1rem 1.3rem 1.25rem; border-radius: var(--round); background: var(--tint); }
+  .points h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .points ul { list-style: disc; padding-left: 1.2rem; }
+  .points li + li { margin-top: 0.4rem; }
+  .points li::marker { color: var(--blue); }
+  .contents { margin-bottom: 1.6rem; border: 1px solid var(--rule); border-radius: var(--round); }
+  .contents summary { padding: 0.8rem 1.2rem; color: var(--ink); font-weight: 650; cursor: pointer; }
+  .contents ul { padding: 0 1.2rem 0.8rem; }
+  .contents a { display: block; padding-block: 0.45rem; color: var(--blue); }
+
   .sources { border-top: 1px solid var(--rule); margin-top: 2.4rem; padding-top: 1.1rem; color: var(--muted); font-size: 0.88rem; }
   .sources h2 { font-size: 0.92rem; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-bottom: 0.35rem; }
   .sources li { margin-block: 0.3rem; }
@@ -150,6 +174,7 @@ const jsonLd = {
   .box a:hover { color: var(--blue); text-decoration: underline; }
   @media (min-width: 1000px) {
     .page { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 3rem; }
+    .contents { display: none; }
     aside { display: block; position: sticky; top: calc(var(--bar) + 1.4rem); align-self: start; max-height: calc(100vh - var(--bar) - 2.8rem); overflow-y: auto; }
   }
 </style>

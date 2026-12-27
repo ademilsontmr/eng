@@ -5,9 +5,16 @@ import { convert, format, quantities, unitOf } from '../../data/units';
 const { name, description } = guide.topics[1];
 const first = quantities[0];
 const [from, to] = first.start.map((id) => unitOf(first, id));
+const faq = [
+  { q: 'How many millimeters are in an inch?', a: 'Exactly 25.4. The figure is a definition, not a measurement, so it has no rounding error.' },
+  { q: 'How do I convert Celsius to Fahrenheit?', a: 'Multiply by 1.8 and add 32. For example, 20 °C × 1.8 = 36, and 36 + 32 = 68 °F.' },
+  { q: 'What is the difference between lbf·ft and N·m?', a: 'Both measure torque. One pound-foot is about 1.356 newton meters, so a value in N·m is always the larger number for the same torque.' },
+  { q: 'Is a US gallon the same as an imperial gallon?', a: 'No. A US gallon is about 3.785 liters and an imperial gallon is about 4.546 liters, roughly 20% more. Check which one a data sheet means.' },
+  { q: 'Can I type a comma as the decimal mark?', a: 'Yes. The converter reads both 2.5 and 2,5. A comma followed by three digits, as in 1,234, is read as a thousands separator.' },
+];
 const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', url: new URL('/guide/unit-converter/', Astro.site).href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } };
 ---
-<Guide title={name} description={description} section={name} jsonLd={jsonLd}>
+<Guide title={name} description={description} section={name} jsonLd={[jsonLd]} faq={faq}>
   <form id="converter" autocomplete="off">
     <label class="quantity">Quantity
       <select name="quantity">{quantities.map((q) => <option value={q.id}>{q.name}</option>)}</select>
@@ -36,6 +43,43 @@ const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', ur
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="prose notes">
+    <h2>How unit conversion works</h2>
+    <p>Most conversions are a single multiplication. Each unit has a fixed size in the international system, known as SI. To convert, you multiply by the size of the unit you have and divide by the size of the unit you want.</p>
+    <p>Take 5 feet in centimeters. A foot is 0.3048 meters and a centimeter is 0.01 meters, so the answer is 5 × 0.3048 ÷ 0.01 = 152.4 cm. This converter does the same with every pair of units.</p>
+    <p>Temperature is the exception. Celsius and Fahrenheit start from different zero points, so an addition is needed as well:</p>
+    <ul>
+      <li><strong>Celsius to Fahrenheit:</strong> °F = °C × 1.8 + 32</li>
+      <li><strong>Fahrenheit to Celsius:</strong> °C = (°F − 32) ÷ 1.8</li>
+      <li><strong>Celsius to kelvin:</strong> K = °C + 273.15</li>
+    </ul>
+    <p>A <em>difference</em> in temperature needs no addition. If a motor warms up by 10 °C, it warms up by 18 °F, not 50.</p>
+
+    <h2>Mistakes that cost time and money</h2>
+    <h3>Mass and force</h3>
+    <p>A kilogram measures mass. A newton measures force. On Earth, a mass of 1 kg presses down with about 9.81 N. The pound causes extra confusion, because the word is used for both. Engineers write <strong>lb</strong> for mass and <strong>lbf</strong> for force.</p>
+    <h3>Power and energy</h3>
+    <p>A kilowatt is a rate, and a kilowatt-hour is an amount. A 2 kW heater running for three hours uses 6 kWh. Electricity bills charge for the second, while a machine's label gives the first.</p>
+    <h3>Area and volume</h3>
+    <p>There are 1,000 millimeters in a meter, but a million square millimeters in a square meter. The factor is squared for area and cubed for volume.</p>
+    <h3>Absolute and gauge pressure</h3>
+    <p>A tire gauge reads zero in open air, although the atmosphere already presses at about 1 bar. Gauge pressure starts from the air around us, and absolute pressure starts from a vacuum. Converting the unit does not change one into the other.</p>
+    <h3>Two kinds of horsepower</h3>
+    <p>Mechanical horsepower is about 745.7 watts, and metric horsepower, often written PS, is about 735.5. The gap is only 1.4%, but it explains why one engine can appear with two ratings.</p>
+
+    <h2>A famous conversion error</h2>
+    <p>In 1999, NASA lost the Mars Climate Orbiter. One piece of ground software gave thruster data in pound-force seconds, while another expected newton-seconds. The values differed by a factor of about 4.45, and the spacecraft came too close to the planet.</p>
+    <p>The lesson is simple: write the unit beside every number, including in spreadsheets, file names and code.</p>
+
+    <h2>How many digits should you keep?</h2>
+    <p>The converter shows six significant digits. Your measurement rarely deserves that many. If a tape measure gives 12 inches to the nearest eighth, the answer 304.8 mm looks far more exact than it is, and 305 mm would be more honest.</p>
+    <p>A good habit is to keep every digit while you calculate and to round once, at the end, to match the least precise value you started with.</p>
+
+    <h2>Where the factors come from</h2>
+    <p>Since 1959, the inch has been defined as exactly 25.4 mm and the pound as exactly 0.45359237 kg. Many other factors here follow from those two. The US standards agency NIST publishes them in its <a href="https://www.nist.gov/pml/special-publication-811">guide to SI units</a>.</p>
+    <p>For the meaning of terms such as torque, stress and power, see the <a href="/guide/glossary/">engineering glossary</a>. For torque in use, read <a href="/engineering/how-gear-ratios-work/">how gear ratios work</a>.</p>
   </section>
 </Guide>
 <script>
@@ -106,10 +150,11 @@ const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', ur
     .quantity { max-width: 20rem; }
   }
   section { margin-top: 2.75rem; }
-  section > p { margin-top: 0.3rem; color: var(--muted); }
+  .notes { max-width: 46rem; }
+  section:not(.notes) > p { margin-top: 0.3rem; color: var(--muted); }
   .tables { display: grid; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); margin-top: 1.4rem; }
-  h3 { font-size: 1.15rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink); scroll-margin-top: calc(var(--bar) + 1rem); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--rule); }
-  li b { color: var(--ink); font-weight: 650; text-align: right; }
+  .tables h3 { font-size: 1.15rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink); scroll-margin-top: calc(var(--bar) + 1rem); }
+  .tables ul { list-style: none; margin: 0; padding: 0; }
+  .tables li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--rule); }
+  .tables li b { color: var(--ink); font-weight: 650; text-align: right; }
 </style>

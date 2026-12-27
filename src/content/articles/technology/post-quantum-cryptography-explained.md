@@ -11,6 +11,17 @@ sources:
     url: https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html
   - title: "HowStuffWorks: introduction to the subject"
     url: https://people.howstuffworks.com/post-quantum-cryptography.htm
+keyPoints:
+  - "A large quantum computer would mainly threaten public-key methods such as RSA."
+  - "Data stolen today can be stored and decrypted later, so long-lived secrets are already at risk."
+  - "NIST published three replacement standards in 2024, and they run on ordinary computers."
+faq:
+  - q: "Is AES still safe?"
+    a: "It is considered much less exposed. Quantum computers would weaken symmetric encryption, but longer keys such as AES-256 are regarded as an adequate answer."
+  - q: "Is post-quantum cryptography the same as quantum cryptography?"
+    a: "No. Post-quantum methods are mathematics that runs on normal computers. Quantum cryptography uses physical effects, such as single photons, and needs special equipment."
+  - q: "Do I need to buy a new phone?"
+    a: "Probably not for this reason. Most of the change arrives through updates to browsers, apps and operating systems, provided that the device still receives them."
 ---
 
 Every time you open a banking app, your phone and the bank agree on a secret key over a public network. The mathematics behind that agreement has held for decades. On December 2, the US National Security Agency (NSA) told those who run national security systems to replace it faster.
@@ -40,7 +51,7 @@ Separately, Anthropic published a new quantum attack related to the mathematics 
 
 ## What replaces the old methods
 
-The US standards agency NIST approved three standards in 2024:
+The US standards agency NIST published three standards on August 13, 2024:
 
 | Standard | Purpose |
 | --- | --- |
@@ -51,6 +62,23 @@ The US standards agency NIST approved three standards in 2024:
 Despite the name, these run on ordinary computers. "Post-quantum" describes the attacker they are built to resist.
 
 The change is already under way. Cloudflare said in December that 73% of human traffic to its network used post-quantum encryption.
+
+## Do you need to act now? A quick test
+
+Security specialists often use a simple comparison. Add two periods:
+
+- how many years the data must stay secret
+- how many years the change of systems will take
+
+If the total is longer than the time until a powerful quantum computer exists, you are already late. Take medical records that must stay private for 20 years, in a hospital that needs five years to update its systems. The total is 25. Nobody knows the third number, but few would promise that it is above 25.
+
+A password that changes every month is a different case. For that, there is less urgency.
+
+## What changes in practice
+
+The new keys are larger. A public key for ML-KEM-768, a common choice, takes 1,184 bytes. The elliptic-curve key it typically joins or replaces takes 32. On a home connection, nobody will notice. On a small sensor with a slow radio, it can matter.
+
+Many systems therefore use a **hybrid** approach during the transition. They combine an old method with a new one, and an attacker would have to break both. This also protects against the chance that a weakness is found in the newer mathematics.
 
 ## A practical order of work
 

@@ -49,6 +49,7 @@ main:has(> .band:last-child) + footer { margin-top: 0; }
 .prose h2 + *, .prose h3 + * { margin-top: 0.65em; }
 .prose strong { color: var(--ink); }
 .prose a { color: var(--blue); }
+.prose pre { padding: 1rem 1.1rem; border-radius: var(--round); overflow-x: auto; font-size: 0.92rem; line-height: 1.55; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: 0.35em; }
 .prose table { width: 100%; margin-block: 1.4rem 1.6rem; border: 1px solid #c9d4e6; border-radius: var(--round); border-spacing: 0; overflow: hidden; font-size: 0.95rem; }

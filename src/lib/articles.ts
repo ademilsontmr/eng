@@ -26,8 +26,10 @@ export async function getArticles(): Promise<Article[]> {
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-export const readingMinutes = (a: Article) =>
-  Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 220));
+export const wordCount = (a: Article) =>
+  [a.body ?? '', ...a.data.faq.flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+
+export const readingMinutes = (a: Article) => Math.max(1, Math.round(wordCount(a) / 220));
 
 const topicArt = import.meta.glob<ImageMetadata>('../assets/illustrations/topics/*.webp', { eager: true, import: 'default' });
 

@@ -10,6 +10,17 @@ sources:
     url: https://serbia-energy.eu/romanias-85-4-mwp-helios-east-west-solar-park-enters-full-operation/
   - title: "Interesting Engineering: report on the project"
     url: https://interestingengineering.com/energy/coal-dump-becomes-solar-farm
+keyPoints:
+  - "The 85.35 MW Helios park covers 68 hectares of a closed coal ash dump in Romania."
+  - "The foundations had to leave the dump's protective cover intact."
+  - "Panels facing east and west save land and spread output across the day."
+faq:
+  - q: "What is coal ash?"
+    a: "It is the mineral residue left after coal burns. Fine particles are captured from the smoke, and heavier slag collects at the bottom of the boiler. It can contain metals, so dumps are covered and monitored."
+  - q: "Do solar panels work facing east and west?"
+    a: "Yes. Each panel collects somewhat less over the year than one facing south, but more panels fit on the same land and the output is spread more evenly through the day."
+  - q: "Who owns the Helios solar park?"
+    a: "It belongs to the Romanian subsidiary of the German company Unigea Solar Projects. Enevo Group built it and will operate and maintain it."
 ---
 
 For years, a coal-fired heat and power plant near Arad, in western Romania, piled up its ash and slag nearby. The plant closed. The dump stayed. Now 68 hectares of it carry about 140,000 solar modules.
@@ -38,8 +49,31 @@ That last point is the trade-off. It makes sense when land is limited, or when p
 
 A quick check: 100 GWh from 85.35 MW equals about 1,170 hours at full power, or 13% of the year.
 
+## The project in numbers
+
+Simple division tells you a lot about a solar farm:
+
+- **Module size:** 85.35 MW over about 140,000 modules is roughly 610 watts each.
+- **Density:** 85.35 MW on 68 hectares is about 1.26 MW per hectare.
+- **Yield:** 100 GWh a year from 85.35 MW is about 1,170 kWh for each kilowatt installed.
+
+The second figure shows the advantage of the east-west layout. Rows that face south need wide gaps, because each one casts a long shadow behind it in winter.
+
+## Questions an engineer would ask
+
+Building on a dump raises issues that a normal site does not:
+
+1. **Will the ground settle evenly?** If one end of a row sinks more than the other, frames twist and glass can crack.
+2. **Where does the rain go?** Panels concentrate water along their lower edges, and that can wear channels in the cover.
+3. **How heavy is the machinery?** Trucks and cranes also press on the protective layer, not only the finished structure.
+4. **Who monitors the site?** The dump still needs inspection for decades, so crews must be able to reach the ground beneath the panels.
+
+None of these is unsolvable. They do explain why such a site needs more study before the first panel arrives.
+
 ## What an old power site offers
 
 Contaminated industrial land is hard to use for homes or crops. For energy, it has advantages. Roads already exist, and the grid is usually close, because a power station used to feed it. Helios still needed its own 110/33 kV substation, along with 258 inverters and nine transformer stations.
 
 Building work took about nine months, ending in May 2026. The operating license followed in October.
+
+For other regions with closed coal plants, the lesson is encouraging but limited. The land and the grid connection are real advantages. The condition of the cover, the depth of the ash and the way it settles differ at every site, so the design cannot simply be copied.

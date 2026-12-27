@@ -1,14 +1,16 @@
 ---
 // Title area shared by the guide's pages.
 import Base from './Base.astro';
+import Faq from '../components/Faq.astro';
 import ShareLinks from '../components/ShareLinks.astro';
 import { guide } from '../data/categories';
-interface Props { title: string; description: string; section?: string; jsonLd?: object }
-const { title, description, section, jsonLd } = Astro.props;
+import { faqData, type Question } from '../lib/seo';
+interface Props { title: string; description: string; section?: string; jsonLd?: object[]; faq?: Question[] }
+const { title, description, section, jsonLd = [], faq = [] } = Astro.props;
 const item = (position: number, name: string, path?: string) => ({ '@type': 'ListItem', position, name, ...(path && { item: new URL(path, Astro.site).href }) });
 const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: section ? [item(1, guide.name, guide.href), item(2, section)] : [item(1, guide.name)] };
 ---
-<Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [breadcrumb, ...(jsonLd ? [jsonLd] : [])] }}>
+<Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [breadcrumb, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
   <header class="hero">
     <div class="wrap">
       <nav aria-label="Breadcrumb"><a href="/">Home</a>{section && <> / <a href={guide.href}>{guide.name}</a></>}</nav>
@@ -17,8 +19,13 @@ const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: section ? [item
       <ShareLinks title={title} />
     </div>
   </header>
-  <div class="wrap"><slot /></div>
+  <div class="wrap">
+    <slot />
+    {faq.length > 0 && <div class="text"><Faq items={faq} /></div>}
+    <slot name="after" />
+  </div>
 </Base>
 <style>
+  .text { max-width: 46rem; }
   nav { margin-bottom: 0.9rem; font-size: 0.95rem; color: var(--muted); }
 </style>

@@ -1,0 +1,15 @@
+---
+// Questions and answers at the end of a page. Pass the same items to `faqData` for the structured data.
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+// Answers may contain Markdown links, and nothing else.
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const html = (s: string) => escape(s).replace(/\[([^\]]+)\]\(([^)"\s]+)\)/g, '<a href="$2">$1</a>');
+---
+<section class="faq prose" aria-labelledby="faq">
+  <h2 id="faq">Frequently asked questions</h2>
+  {items.map((f) => <><h3>{f.q}</h3><p set:html={html(f.a)} /></>)}
+</section>
+<style>
+  .faq { margin-top: 2.2rem; }
+</style>

@@ -8,6 +8,17 @@ sources:
     url: https://news.skhynix.com/en/mass-production-hbm4e/
   - title: "Interesting Engineering: coverage of the launch"
     url: https://interestingengineering.com/ai-robotics/south-korean-firm-makes-32gb-memory-chips
+keyPoints:
+  - "SK hynix has started mass production of an 8-layer, 32 GB HBM4E stack."
+  - "It claims more than 16 Gbps per pin and over 20% better efficiency than HBM4."
+  - "The parts now go to customers for qualification, so finished products come later."
+faq:
+  - q: "What does HBM stand for?"
+    a: "High-bandwidth memory. It is DRAM stacked vertically and connected to the processor through a very wide interface over a very short distance."
+  - q: "Can I use HBM in a home computer?"
+    a: "Not as an upgrade. HBM is built into the same package as the processor. Home computers normally use memory modules or chips on the board, which cost less."
+  - q: "What is the difference between HBM4 and HBM4E?"
+    a: "HBM4E is an extended version of HBM4. In this case, SK hynix claims a higher speed per pin and more than 20% better power efficiency than its HBM4."
 ---
 
 The fastest AI processors spend part of their time waiting. They can multiply numbers more quickly than ordinary memory can deliver them. On December 27, SK hynix said it had begun mass production of a memory built to shorten that wait: HBM4E, the next step in high-bandwidth memory.
@@ -40,6 +51,25 @@ Such a wide connection only works over very short distances. That is why HBM sit
 A taller, 12-layer version with 48 GB already exists. SK hynix began sending samples to customers in June. Yet the 8-layer part went into production first, because the company says demand moved toward it.
 
 There is a plausible engineering logic to that. A processor with many smaller stacks gets more total bandwidth for the same memory capacity than one with a few tall stacks. Shorter stacks also have fewer layers to bond and less silicon for heat to cross.
+
+## Few tall stacks or many short ones?
+
+A simple comparison shows the trade-off. Suppose a processor needs 384 GB of memory, and each stack delivers about 4.1 TB/s:
+
+| Option | Stacks | Total bandwidth |
+| --- | --- | --- |
+| 32 GB, 8 layers | 12 | about 49 TB/s |
+| 48 GB, 12 layers | 8 | about 33 TB/s |
+
+The capacity is the same, but the shorter stacks give 50% more bandwidth. The cost is space. Twelve stacks need more room beside the processor, and a larger package is harder to make.
+
+## Why AI is so hungry for bandwidth
+
+A large language model keeps its learned values in memory. To produce each new piece of text, the processor has to read a large part of them again.
+
+Take 32 GB of such values in one stack. At 4,096 GB/s, reading them all takes about 8 milliseconds. That sets a ceiling of roughly 125 passes a second, however fast the processor is. Double the bandwidth and the ceiling doubles as well.
+
+This is also why efficiency matters. Moving data uses energy, and an accelerator that moves terabytes every second spends a meaningful share of its power just on that. A saving of 20% per bit leaves more of the budget for calculation.
 
 ## What is still unknown
 

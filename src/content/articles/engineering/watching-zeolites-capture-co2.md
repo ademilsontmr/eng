@@ -7,6 +7,17 @@ sources:
   - title: "SciTechDaily: report on the study"
     url: https://scitechdaily.com/new-imaging-technique-reveals-what-happens-when-materials-capture-co2/
   - title: "Paper: \"Three-dimensional electron diffraction reveals gas adsorption evolution of flexible zeolites,\" Science"
+keyPoints:
+  - "Three versions of one zeolite gave the same absorption curve but behaved differently inside."
+  - "Three-dimensional electron diffraction showed where the atoms moved."
+  - "The insight could help engineers design materials that release CO2 with less energy."
+faq:
+  - q: "What is a zeolite?"
+    a: "It is a crystal, usually made of silicon, aluminum and oxygen, with regular pores of molecular size. Some occur in nature and many are manufactured. They are used in detergents, filters and oil refining."
+  - q: "What is the difference between adsorption and absorption?"
+    a: "In adsorption, molecules stick to a surface, including the inner surfaces of pores. In absorption, they spread through the whole material. Zeolites adsorb gas, although everyday language often uses the other word."
+  - q: "Does this remove CO2 from the air?"
+    a: "The study looks at how the crystals take in gas, not at a capture plant. Using such materials on flue gas or on ordinary air would each need further development."
 ---
 
 Imagine judging two sponges only by how much water they hold. If the numbers match, you might call them identical, even if one swells and the other stays rigid. Chemists have had a similar problem with materials that capture carbon dioxide.
@@ -44,6 +55,26 @@ The hard part is keeping gas in place inside an electron microscope, which needs
 Another zeolite explained a second puzzle. It takes in little carbon dioxide at low pressure, then suddenly a lot.
 
 The snapshots show why. At first, potassium ions sit in the narrow openings like corks. As pressure rises, carbon dioxide pulls the ions aside, the crystal expands and the gas rushes in.
+
+## Capacity is not the whole story
+
+To see why the shape of the curve matters, compare two imaginary materials in a cycle that loads at high pressure and unloads at low pressure:
+
+| | Material A | Material B |
+| --- | --- | --- |
+| CO2 held at high pressure | 5 units | 4 units |
+| CO2 still held at low pressure | 3 units | 0.5 units |
+| Useful per cycle | 2 units | 3.5 units |
+
+Material A looks better on paper because it holds more. Material B does nearly twice as much work, because it lets go. Engineers call the difference **working capacity**.
+
+A crystal with a gate can behave like material B. It stays almost empty below a certain pressure and fills quickly above it, so a small change in pressure moves a lot of gas.
+
+## Where carbon capture spends its energy
+
+Catching carbon dioxide is often the easier half. Releasing it again, so that the material can be reused, usually takes heat or a vacuum, and that energy costs money.
+
+In many existing plants, the gas is absorbed by a liquid that must be heated to give it back. Heating all that water is a large part of the bill. A solid that responds to pressure could avoid some of it, if it also survives moisture, impurities and many thousands of cycles.
 
 ## Why it helps
 

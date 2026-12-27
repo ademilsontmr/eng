@@ -10,6 +10,17 @@ sources:
     url: https://mlq.ai/news/china-connects-a-100-mw-molten-salt-solar-tower-with-19720-mirrors/
   - title: "Global Times: the first Jilin tower plant, June 2026"
     url: https://www.globaltimes.cn/page/202606/1364725.shtml
+keyPoints:
+  - "The plant stores the sun's heat in molten salt and turns it into electricity later."
+  - "It has 19,720 mirrors, a capacity of 100 MW and eight hours of storage."
+  - "Its main value is choosing when to generate, not running all day."
+faq:
+  - q: "What kind of salt is used?"
+    a: "Plants of this type normally use a mixture of sodium nitrate and potassium nitrate, not table salt. It melts at a little over 200 °C and stays liquid well above 500 °C."
+  - q: "What happens if the salt freezes?"
+    a: "It turns solid and can block pipes and valves. Operators keep it moving, heat the pipes and drain the receiver when the sun goes down."
+  - q: "Can the plant run on a cloudy day?"
+    a: "It can use heat already in the tank. It cannot collect much new heat, because mirrors can only focus direct sunlight, not the scattered light under clouds."
 ---
 
 Solar panels stop when the sun sets. A power station connected to the grid in Jilin, in northeast China, on December 26 does not have to. It collects heat instead of making electricity directly, and heat can be kept in a tank.
@@ -44,6 +55,29 @@ Expected production is 170 GWh a year. Divide that by 100 MW and you get 1,700 h
 | Storage | 8 hours |
 | Expected output | 170 GWh a year |
 | Coal saved | about 50,000 metric tons a year |
+| CO2 avoided | about 150,000 metric tons a year |
+
+## How much salt does that take?
+
+The reports used here do not give the figure, but a rough estimate is possible with typical values for this type of plant:
+
+1. Eight hours at 100 MW is 800 MWh of electricity.
+2. A steam turbine turns about 40% of heat into electricity, so the tank must hold about 2,000 MWh of heat.
+3. Salt heated from 290 °C to 565 °C stores roughly 0.11 MWh per metric ton.
+4. 2,000 ÷ 0.11 gives about 18,000 metric tons of salt.
+
+That is a great deal of material, but it is simple material. It sits in steel tanks and can be heated and cooled thousands of times.
+
+## Tower or solar panels?
+
+| | Molten salt tower | Solar panels |
+| --- | --- | --- |
+| Makes electricity from | Heat | Light, directly |
+| Works on hazy days | Poorly, needs direct sun | Yes, at reduced output |
+| Storage | Built in, as heat | Needs separate batteries |
+| Moving parts | Mirrors, pumps, turbine | Few or none |
+
+Panels are simpler and have become very cheap. The tower earns its place where long storage matters and where a turbine's steady rotation helps to keep the grid stable.
 
 ## A partner for wind and panels
 

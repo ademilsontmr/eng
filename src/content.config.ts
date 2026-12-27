@@ -17,6 +17,10 @@ const articles = defineCollection({
       draft: z.boolean().default(false),
       // Listed under the article, primary sources first.
       sources: z.array(z.object({ title: z.string(), url: z.url().optional() })).default([]),
+      // Shown in a box above the text.
+      keyPoints: z.array(z.string()).default([]),
+      // Shown under the text and in the page's structured data.
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
       // Without an image, the article uses its topic's illustration.
       image: z
         .object({

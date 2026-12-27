@@ -8,6 +8,17 @@ sources:
     url: https://arxiv.org/abs/2605.26087
   - title: "SciTechDaily: coverage and interviews"
     url: https://scitechdaily.com/scientists-created-22-virtual-universes-to-test-ais-scientific-abilities/
+keyPoints:
+  - "DiscoverPhysics tests whether AI can work out unfamiliar laws in 22 simulated worlds."
+  - "The strongest model passed 73% of them."
+  - "All models struggled when the cause was hidden, such as invisible matter."
+faq:
+  - q: "Did the AI discover a real law of physics?"
+    a: "No. It identified rules that researchers had built into simulations. The aim was to measure scientific reasoning, not to find new facts about nature."
+  - q: "How many worlds does 73% represent?"
+    a: "The benchmark has 22 worlds, so 73% corresponds to 16 of them."
+  - q: "What is a benchmark?"
+    a: "It is a standard set of tasks used to compare systems under the same conditions. A good score shows ability on those tasks and does not guarantee the same result elsewhere."
 ---
 
 Ask a chatbot how gravity works and it will answer well. That proves little, because it has read the textbook. A better test is to change the law of gravity and see whether the AI notices.
@@ -40,6 +51,22 @@ Weaker models often showed a very human flaw. They chose experiments likely to c
 Stronger ones asked a better question: *what result would prove me wrong?* Then they ran that experiment.
 
 This is good advice well beyond physics. An engineer looking for a fault learns more from a test that could rule out the favorite theory than from one that can only support it.
+
+## What an experiment looks like
+
+Take the simplest question: how does gravity weaken with distance? In our universe, it follows an inverse square. Move twice as far away and the pull drops to a quarter.
+
+An agent could place two particles one unit apart, measure how fast they approach, then repeat the test at two units. If the pull falls to a quarter, the familiar law holds. If it falls only to a half, the law in this world is different.
+
+Now add a complication. Suppose the pull is right in one direction and too strong in another. No formula for the two visible particles will fit. The better explanation is that something unseen is pulling as well.
+
+That second step is much harder. The agent has to stop adjusting its formula and question the list of objects it started with. It is also how astronomers came to propose dark matter, after galaxies turned out to rotate too fast for the matter they could see.
+
+## Why invented worlds make a fair test
+
+A model trained on much of the internet has seen most published physics problems, often with the answers. Good results on them may reflect memory. A law that exists only inside a new simulator cannot have been memorized.
+
+The benchmark will not stay new forever. Once its worlds have been discussed online, future models may learn from those discussions, so tests of this kind have to be renewed.
 
 ## How far to trust the result
 

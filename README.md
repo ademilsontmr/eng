@@ -33,6 +33,8 @@ image:                                            # optional, see Illustrations
 ---
 ```
 
+Each article should also have `keyPoints` (three short sentences, shown above the text) and `faq` (a list of `q` and `a`, shown below it and added to the page's structured data). Aim for more than 700 words, counting the questions and answers.
+
 The build fails if the category or topic does not exist. Do not use `topics` or a bare number as a slug. An article without `image` uses its subcategory's illustration. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
 
 On the front page, a category gets its own section once it has three articles beyond the six at the top. A subcategory without articles has a page, but search engines are told to skip it until the first one is published.
