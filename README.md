@@ -1,4 +1,4 @@
-# Engineering Portal (provisional name)
+# EngiScope
 
 Engineering, Technology and the Future of Innovation. Static site built with [Astro](https://astro.build).
 
@@ -31,5 +31,5 @@ The build fails if the category or topic does not exist. Do not use `topics` or 
 ## Where things live
 
 - `src/data/categories.ts`: categories, topics and colors
-- `src/data/site.ts`: name, tagline, domain, articles per page. Until the domain is set, `robots.txt` blocks search engines
+- `src/data/site.ts`: name, tagline, domain, articles per page
 - `src/lib/trace.ts`: the signal drawn for each category

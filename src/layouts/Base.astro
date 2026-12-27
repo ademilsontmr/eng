@@ -40,7 +40,7 @@ const section = Astro.url.pathname.split('/')[1];
       <div class="wrap bar">
         <a class="brand" href="/">
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="var(--screen)" /><path d="M4 16h5l3.5-9 6 18 3.5-9h6" fill="none" stroke="#ff7b86" stroke-width="2.5" stroke-linejoin="round" /></svg>
-          {site.name}
+          <span>Engi<b>Scope</b></span>
         </a>
         <nav class="wide" aria-label="Categories">
           {categories.map((c) => <a href={`/${c.slug}/`} aria-current={c.slug === section ? 'true' : undefined}>{c.name}</a>)}
@@ -71,6 +71,7 @@ const section = Astro.url.pathname.split('/')[1];
   .site { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--rule); }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); gap: 1.5rem; }
   .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 750; font-stretch: 112%; font-size: 1.15rem; text-decoration: none; }
+  .brand b { font-weight: inherit; color: var(--blue); }
   .brand svg { width: 2rem; height: 2rem; }
   .wide { display: flex; gap: 1.35rem; font-size: 0.93rem; white-space: nowrap; }
   .wide a { text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
