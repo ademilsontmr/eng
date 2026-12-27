@@ -1,9 +1,9 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import { guide } from '../../data/categories';
+import { guideTopic } from '../../data/categories';
 import { glossary, slugOf, type Term } from '../../data/glossary';
 import { getArticles, urlOf } from '../../lib/articles';
-const { name, description } = guide.topics[2];
+const { name, description } = guideTopic('glossary');
 const articles = await getArticles();
 const articleOf = (t: Term) => {
   if (!t.article) return;

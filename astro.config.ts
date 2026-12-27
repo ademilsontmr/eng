@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { topicSlugs } from './src/data/categories';
 import { site } from './src/data/site';
 
 // Topics that already have a published article. The others exist as pages,
@@ -19,8 +20,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => {
-        const topic = page.match(/\/topics\/([^/]+)\//)?.[1];
-        return !page.endsWith('/search/') && (!topic || published.has(topic));
+        const topic = new URL(page).pathname.split('/')[2];
+        return !page.endsWith('/search/') && (!topicSlugs.includes(topic) || published.has(topic));
       },
     }),
   ],

@@ -3,6 +3,7 @@ title: "Watching a Crystal Change Shape as It Captures CO2"
 description: "Two materials can absorb the same amount of CO2 in very different ways. Electron diffraction now shows where the atoms go."
 topic: materials-engineering
 pubDate: 2026-12-27T22:38:00Z
+science: true
 sources:
   - title: "SciTechDaily: report on the study"
     url: https://scitechdaily.com/new-imaging-technique-reveals-what-happens-when-materials-capture-co2/

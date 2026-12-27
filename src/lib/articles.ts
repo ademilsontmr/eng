@@ -19,7 +19,10 @@ export function placeOf(a: Article): { category: Category; topic: Category['topi
 /** Newest first. Drafts show in `npm run dev` only. */
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection('articles', (a) => import.meta.env.DEV || !a.data.draft);
-  all.forEach(placeOf);
+  for (const a of all) {
+    const { category } = placeOf(a);
+    if (category.topics.some((t) => `${category.slug}/${t.slug}` === a.id)) throw new Error(`${a.id}: this address belongs to a topic`);
+  }
   return all.sort((a, b) => +b.data.pubDate - +a.data.pubDate || a.id.localeCompare(b.id));
 }
 

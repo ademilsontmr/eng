@@ -14,6 +14,8 @@ const articles = defineCollection({
       updatedDate: z.coerce.date().optional(),
       // Also lists the article under Guide > How Things Work.
       guide: z.boolean().default(false),
+      // Also lists the article under Guide > Science.
+      science: z.boolean().default(false),
       draft: z.boolean().default(false),
       // Listed under the article, primary sources first.
       sources: z.array(z.object({ title: z.string(), url: z.url().optional() })).default([]),
@@ -33,4 +35,22 @@ const articles = defineCollection({
     }),
 });
 
-export const collections = { articles };
+// Pages under Guide > Engineering Degrees.
+const degrees = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/degrees' }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string().min(50).max(165),
+    order: z.number(),
+    icon: z.string(),
+    // US Bureau of Labor Statistics: median pay in May 2025 and projected growth from 2025 to 2035.
+    pay: z.number(),
+    growth: z.number(),
+    occupation: z.string(),
+    sources: z.array(z.object({ title: z.string(), url: z.url() })),
+    keyPoints: z.array(z.string()),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })),
+  }),
+});
+
+export const collections = { articles, degrees };

@@ -32,7 +32,7 @@ const description = topic?.description ?? category.description;
     {!topic && (
       <nav class="wrap tiles" aria-label={`${category.name} subjects`}>
         {category.topics.map((t) => (
-          <a href={`/${category.slug}/topics/${t.slug}/`}>
+          <a href={t.href}>
             <Image src={artOf(t.slug)} alt="" widths={[240, 480]} width={480} sizes="240px" loading="eager" />
             <span><Icon name={t.slug} />{t.name}</span>
           </a>

@@ -3,6 +3,7 @@ title: "AI and the Riemann Hypothesis: A Proof Checked by Software"
 description: "A 17-million-line proof passed a computer check, yet no person has fully explained it. How that is possible, and what still has to happen."
 topic: artificial-intelligence
 pubDate: 2026-12-27T22:34:00Z
+science: true
 sources:
   - title: "ScienceDaily: article by Melissa Lee, from The Conversation"
     url: https://www.sciencedaily.com/releases/2026/12/261220235615.htm
@@ -63,7 +64,7 @@ Scale that up by millions of lines and you have the present case. No step can be
 
 Many theorems in number theory begin with the words "if the Riemann hypothesis is true". A confirmed proof would turn those conditional results into firm ones.
 
-It would not break encryption. Methods such as RSA depend on how hard it is to factor large numbers in practice, and most experts already assumed that the hypothesis was true. The pressure on encryption [comes from elsewhere](/technology/post-quantum-cryptography-explained/).
+It would not break encryption. Methods such as RSA depend on how hard it is to factor large numbers in practice, and most experts already assumed that the hypothesis was true. The pressure on encryption [comes from elsewhere](/engineering-software/post-quantum-cryptography-explained/).
 
 ## Is it settled?
 

@@ -1,9 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Listing from '../../../../components/Listing.astro';
-import { categories } from '../../../../data/categories';
-import { PAGE_SIZE } from '../../../../data/site';
-import { getArticles } from '../../../../lib/articles';
+import Listing from '../../../components/Listing.astro';
+import { categories } from '../../../data/categories';
+import { PAGE_SIZE } from '../../../data/site';
+import { getArticles } from '../../../lib/articles';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const articles = await getArticles();

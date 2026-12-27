@@ -11,14 +11,14 @@ const faq = [
   { q: 'Who writes the guide?', a: 'Ademilson Ramos writes and edits EngiScope. Articles list their sources, so you can check a figure or read further.' },
 ];
 const stories = (await getArticles()).filter((a) => a.data.guide).slice(0, 3);
-const featured = ['Torque', 'Stress', 'PLC', 'Fatigue', 'Semiconductor', 'Tolerance', 'Digital twin', 'Gear ratio', "Ohm's law", 'FEA', 'Actuator', 'Inverter'];
+const featured = ['Torque', 'Stress', 'Actuator', 'Fatigue', 'Semiconductor', 'Tolerance', 'Digital twin', 'Gear ratio', "Ohm's law", 'Inverter'];
 const terms = featured.map((name) => {
   const term = glossary.find((t) => t.term === name);
   if (!term) throw new Error(`"${name}" is not in the glossary`);
-  return term;
+  return { ...term, text: term.text.match(/^.*?[.](?= [A-Z]|$)/)?.[0] ?? term.text };
 });
 ---
-<Guide title="The Engineering Guide" description={guide.description} faq={faq}>
+<Guide title="The Engineering Guide" description={guide.description} faq={faq} rows>
   <ul class="sections" role="list">
     {guide.topics.map((t) => (
       <li>
@@ -34,52 +34,68 @@ const terms = featured.map((name) => {
   </section>
   <section>
     <div class="head"><h2>Words worth knowing</h2><a href="/guide/glossary/" aria-label="See the full glossary">See all {glossary.length}</a></div>
-    <ul class="terms" role="list">{terms.map((t) => <li><a href={`/guide/glossary/#${slugOf(t)}`}>{t.term}</a></li>)}</ul>
+    <ul class="terms" role="list">{terms.map((t) => <li><a href={`/guide/glossary/#${slugOf(t)}`}>{t.term}</a><p>{t.text}</p></li>)}</ul>
   </section>
   <section class="prose">
-    <h2>How to use this guide</h2>
-    <p>News about technology moves quickly, but the ideas beneath it change slowly. A new battery still obeys the same rules of heat and current. A new robot still depends on motors, sensors and control loops. This guide collects those ideas in one place, so that you can read about something new and know where it fits.</p>
-    <p>There are three ways in, depending on what you need:</p>
-    <ul>
-      <li><strong>You want to understand a machine.</strong> Go to <a href="/guide/how-things-work/">How Things Work</a>. Each article takes a few minutes and includes a worked example.</li>
-      <li><strong>You have a number in the wrong unit.</strong> Open the <a href="/guide/unit-converter/">unit converter</a>. It covers 12 quantities, from length and mass to torque and flow rate.</li>
-      <li><strong>You met a word you do not know.</strong> Look it up in the <a href="/guide/glossary/">glossary</a>, which gives {glossary.length} short definitions.</li>
-    </ul>
-
-    <h2>The main branches of engineering</h2>
-    <p>Engineering is the use of science and mathematics to build things that work, safely and at a reasonable cost. The field is usually divided by what gets built:</p>
-    <table>
-      <thead><tr><th scope="col">Branch</th><th scope="col">What it deals with</th><th scope="col">Example</th></tr></thead>
-      <tbody>
-        <tr><td>Mechanical</td><td>Forces, motion and heat</td><td>Engines, gearboxes, cooling</td></tr>
-        <tr><td>Electrical</td><td>Power, circuits and signals</td><td>Grids, motors, chargers</td></tr>
-        <tr><td>Civil</td><td>Structures and the ground</td><td>Bridges, roads, water supply</td></tr>
-        <tr><td>Materials</td><td>What things are made of</td><td>Alloys, composites, ceramics</td></tr>
-        <tr><td>Manufacturing</td><td>How to make things well, many times</td><td>Machining, assembly lines</td></tr>
-        <tr><td>Software and computing</td><td>Programs and the hardware they run on</td><td>Control systems, chips, AI</td></tr>
-      </tbody>
-    </table>
-    <p>Real projects cross these lines. An offshore wind farm needs civil engineers for the foundations, mechanical engineers for the drive train and electrical engineers for the link to shore. That is why a shared vocabulary helps.</p>
-
-    <h2>Five ideas that appear everywhere</h2>
-    <ol>
-      <li><strong>Energy is conserved.</strong> It changes form but does not disappear. When a machine wastes energy, look for the heat.</li>
-      <li><strong>Everything is a trade-off.</strong> A lighter part may be weaker, and a stronger one may cost more. Good design means choosing which compromise to accept.</li>
-      <li><strong>The weakest link decides.</strong> Doubling the capacity of one part does nothing if another part sets the limit.</li>
-      <li><strong>Leave a margin.</strong> Loads vary, materials have flaws and people make mistakes. A <a href="/guide/glossary/#safety-factor">safety factor</a> covers what the calculation cannot.</li>
-      <li><strong>Measure, then correct.</strong> From a thermostat to a rocket, machines stay on target by comparing the result with the goal. This is called <a href="/guide/glossary/#closed-loop-control">closed-loop control</a>.</li>
-    </ol>
-
-    <h2>If you are thinking of studying engineering</h2>
-    <p>Curiosity about how things work is a better starting point than any particular subject. Mathematics and physics matter, but so does practice. Take apart something that is already broken, build a small circuit or model a part in free design software. Then try to explain it to a friend. If you can do that without jargon, you have understood it.</p>
-    <p>Read across branches before you choose one. The <a href="/engineering/">engineering</a>, <a href="/technology/">technology</a>, <a href="/robotics-automation/">robotics</a> and <a href="/engineering-software/">software</a> sections of this site show what people in each field are working on now.</p>
+    <div class="row">
+      <h2>How to use this guide</h2>
+      <div>
+        <p>News about technology moves quickly, but the ideas beneath it change slowly. A new battery still obeys the same rules of heat and current. A new robot still depends on motors, sensors and control loops. This guide collects those ideas in one place, so that you can read about something new and know where it fits.</p>
+        <p>There are five ways in, depending on what you need:</p>
+        <ul>
+          <li><strong>You want to understand a machine.</strong> Go to <a href="/guide/how-things-work/">How Things Work</a>. Each article takes a few minutes and includes a worked example.</li>
+          <li><strong>You are curious about new discoveries.</strong> <a href="/guide/science/">Science</a> gathers our articles on research in physics, materials and space.</li>
+          <li><strong>You are choosing a degree.</strong> <a href="/guide/engineering-degrees/">Engineering Degrees</a> compares ten majors by subjects, jobs and pay.</li>
+          <li><strong>You have a number in the wrong unit.</strong> Open the <a href="/guide/unit-converter/">unit converter</a>. It covers 12 quantities, from length and mass to torque and flow rate.</li>
+          <li><strong>You met a word you do not know.</strong> Look it up in the <a href="/guide/glossary/">glossary</a>, which gives {glossary.length} short definitions.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h2>The main branches of engineering</h2>
+      <div>
+        <p>Engineering is the use of science and mathematics to build things that work, safely and at a reasonable cost. The field is usually divided by what gets built:</p>
+        <table>
+          <thead><tr><th scope="col">Branch</th><th scope="col">What it deals with</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td>Mechanical</td><td>Forces, motion and heat</td><td>Engines, gearboxes, cooling</td></tr>
+            <tr><td>Electrical</td><td>Power, circuits and signals</td><td>Grids, motors, chargers</td></tr>
+            <tr><td>Civil</td><td>Structures and the ground</td><td>Bridges, roads, water supply</td></tr>
+            <tr><td>Materials</td><td>What things are made of</td><td>Alloys, composites, ceramics</td></tr>
+            <tr><td>Manufacturing</td><td>How to make things well, many times</td><td>Machining, assembly lines</td></tr>
+            <tr><td>Software and computing</td><td>Programs and the hardware they run on</td><td>Control systems, chips, AI</td></tr>
+          </tbody>
+        </table>
+        <p>Real projects cross these lines. An offshore wind farm needs civil engineers for the foundations, mechanical engineers for the drive train and electrical engineers for the link to shore. That is why a shared vocabulary helps.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h2>Five ideas that appear everywhere</h2>
+      <div>
+        <ol>
+          <li><strong>Energy is conserved.</strong> It changes form but does not disappear. When a machine wastes energy, look for the heat.</li>
+          <li><strong>Everything is a trade-off.</strong> A lighter part may be weaker, and a stronger one may cost more. Good design means choosing which compromise to accept.</li>
+          <li><strong>The weakest link decides.</strong> Doubling the capacity of one part does nothing if another part sets the limit.</li>
+          <li><strong>Leave a margin.</strong> Loads vary, materials have flaws and people make mistakes. A <a href="/guide/glossary/#safety-factor">safety factor</a> covers what the calculation cannot.</li>
+          <li><strong>Measure, then correct.</strong> From a thermostat to a rocket, machines stay on target by comparing the result with the goal. This is called <a href="/guide/glossary/#closed-loop-control">closed-loop control</a>.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="row">
+      <h2>If you are thinking of studying engineering</h2>
+      <div>
+        <p>Curiosity about how things work is a better starting point than any particular subject. Mathematics and physics matter, but so does practice. Take apart something that is already broken, build a small circuit or model a part in free design software. Then try to explain it to a friend. If you can do that without jargon, you have understood it.</p>
+        <p>When you are ready to compare options, see our guide to <a href="/guide/engineering-degrees/">engineering degrees</a>. Read across branches before you choose one. The <a href="/engineering/">engineering and aviation</a>, <a href="/technology/">technology and health</a>, <a href="/robotics-automation/">robotics</a> and <a href="/engineering-software/">software</a> sections of this site show what people in each field are working on now.</p>
+      </div>
+    </div>
   </section>
 </Guide>
 <style>
   .sections, .terms { list-style: none; margin: 0; padding: 0; }
-  .prose { max-width: 46rem; }
   section { margin-top: 2.75rem; }
-  .sections { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .sections { display: grid; gap: 1.25rem; grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 1139px) { .sections { grid-template-columns: 1fr 1fr; } .sections li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .sections { grid-template-columns: 1fr; } }
   .sections li { position: relative; padding: 1.4rem 1.4rem 1.6rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
   .sections li:hover { border-color: var(--blue); }
   .sections :global(svg) { width: 2.4rem; height: 2.4rem; color: var(--blue); }
@@ -89,7 +105,15 @@ const terms = featured.map((name) => {
   .sections li:hover a { color: var(--blue); }
   .sections a:focus-visible { outline: none; }
   .sections a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .terms { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .terms a { display: block; padding: 0.6rem 1rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; }
-  .terms a:hover { border-color: var(--blue); color: var(--blue); }
+  .terms { display: grid; gap: 1rem; grid-template-columns: repeat(5, 1fr); }
+  .terms li { position: relative; padding: 1.1rem 1.2rem 1.2rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
+  .terms li:hover { border-color: var(--blue); }
+  .terms a { color: var(--ink); font-size: 1.08rem; font-weight: 700; text-decoration: none; }
+  .terms a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
+  .terms a:focus-visible { outline: none; }
+  .terms a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .terms li:hover a { color: var(--blue); }
+  .terms p { margin-top: 0.3rem; font-size: 0.92rem; line-height: 1.45; }
+  @media (max-width: 1139px) { .terms { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 479px) { .terms { grid-template-columns: 1fr; } }
 </style>

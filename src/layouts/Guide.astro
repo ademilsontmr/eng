@@ -5,27 +5,40 @@ import Faq from '../components/Faq.astro';
 import ShareLinks from '../components/ShareLinks.astro';
 import { guide } from '../data/categories';
 import { faqData, type Question } from '../lib/seo';
-interface Props { title: string; description: string; section?: string; jsonLd?: object[]; faq?: Question[] }
-const { title, description, section, jsonLd = [], faq = [] } = Astro.props;
+interface Props { title: string; description: string; section?: string; parent?: { name: string; href: string }; jsonLd?: object[]; faq?: Question[]; /** Titles on the left and text on the right, on wide screens. */ rows?: boolean }
+const { title, description, section, parent, jsonLd = [], faq = [], rows } = Astro.props;
 const item = (position: number, name: string, path?: string) => ({ '@type': 'ListItem', position, name, ...(path && { item: new URL(path, Astro.site).href }) });
-const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: section ? [item(1, guide.name, guide.href), item(2, section)] : [item(1, guide.name)] };
+const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: section ? [item(1, guide.name, guide.href), ...(parent ? [item(2, parent.name, parent.href)] : []), item(parent ? 3 : 2, section)] : [item(1, guide.name)] };
 ---
 <Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [breadcrumb, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
   <header class="hero">
     <div class="wrap">
-      <nav aria-label="Breadcrumb"><a href="/">Home</a>{section && <> / <a href={guide.href}>{guide.name}</a></>}</nav>
+      <nav aria-label="Breadcrumb"><a href="/">Home</a>{section && <> / <a href={guide.href}>{guide.name}</a></>}{parent && <> / <a href={parent.href}>{parent.name}</a></>}</nav>
       <h1>{title}</h1>
       <p class="about">{description}</p>
       <ShareLinks title={title} />
     </div>
   </header>
-  <div class="wrap">
+  <div class:list={['wrap', { rows }]}>
     <slot />
-    {faq.length > 0 && <div class="text"><Faq items={faq} /></div>}
+    {faq.length > 0 && <div class:list={{ text: !rows }}><Faq items={faq} /></div>}
     <slot name="after" />
   </div>
 </Base>
 <style>
   .text { max-width: 46rem; }
   nav { margin-bottom: 0.9rem; font-size: 0.95rem; color: var(--muted); }
+  .rows :global(.row > div > * + *) { margin-top: 1em; }
+  .rows :global(.row h2 + *) { margin-top: 0.65em; }
+  .rows :global(.row :is(ol, ul)) { margin-block: 0; }
+  .rows :global(.row > div > * + :is(ol, ul)) { margin-top: 1em; }
+  .rows :global(.row + .row) { margin-top: 2.2rem; }
+  @media (min-width: 1000px) {
+    .rows :global(:is(.row, .faq)) { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 3rem; margin-top: 2.5rem; padding-top: 2.2rem; border-top: 1px solid var(--rule); }
+    .rows :global(:is(.row, .faq) > h2) { margin-top: 0; font-size: 1.6rem; line-height: 1.2; }
+    .rows :global(.row > div) { margin-top: 0; }
+    .rows :global(.faq > :not(h2)) { grid-column: 2; }
+    .rows :global(.faq > h2) { grid-row: 1 / span 6; }
+    .rows :global(.faq > h2 + h3) { margin-top: 0; }
+  }
 </style>

@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Guide from '../../../layouts/Guide.astro';
+import Icon from '../../../components/Icon.astro';
+import { author } from '../../../data/author';
+import { guideTopic } from '../../../data/categories';
+import { site } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const degrees = (await getCollection('degrees')).sort((a, b) => a.data.order - b.data.order);
+  return degrees.map((degree, i) => ({
+    params: { degree: degree.id },
+    props: { degree, others: [1, 2, 3, 4, 5].map((n) => degrees[(i + n) % degrees.length]) },
+  }));
+}
+const { degree, others } = Astro.props;
+const { name, description, pay, growth, occupation, keyPoints, faq, sources } = degree.data;
+const parent = guideTopic('engineering-degrees');
+const { Content } = await render(degree);
+const article = {
+  '@type': 'Article', headline: `${name} Degree`, description, inLanguage: 'en',
+  author: { '@type': 'Person', name: author.name, url: author.website },
+  publisher: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href },
+  mainEntityOfPage: new URL(`${parent.href}${degree.id}/`, Astro.site).href,
+  about: { '@type': 'Thing', name }, citation: sources.map((s) => s.url),
+};
+---
+<Guide title={`${name} Degree`} description={description} section={name} parent={parent} jsonLd={[article]} faq={faq}>
+  <div class="text">
+    <dl>
+      <div><dt>Median pay</dt><dd>${pay.toLocaleString('en-US')}</dd></div>
+      <div><dt>Job growth</dt><dd>{growth}%</dd></div>
+      <div><dt>Entry level</dt><dd>Bachelor's</dd></div>
+    </dl>
+    <p class="note">{occupation} in the United States: median annual pay in May 2025 and projected growth from 2025 to 2035. The average growth for all occupations is 3%. Source: <a href={sources[0].url}>US Bureau of Labor Statistics</a>.</p>
+    <section class="points" aria-labelledby="key-points">
+      <h2 id="key-points">Key points</h2>
+      <ul>{keyPoints.map((p) => <li>{p}</li>)}</ul>
+    </section>
+    <div class="prose"><Content /></div>
+  </div>
+  <Fragment slot="after">
+    <section class="text sources" aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>{sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+    </section>
+    <nav aria-labelledby="other-degrees">
+      <h2 id="other-degrees">Other degrees</h2>
+      <ul role="list">
+        {others.map((d) => <li><a href={`${parent.href}${d.id}/`}><Icon name={d.data.icon} />{d.data.name}</a></li>)}
+      </ul>
+      <a class="all" href={parent.href}>Compare all ten degrees</a>
+    </nav>
+  </Fragment>
+</Guide>
+<style>
+  .text { max-width: 46rem; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0; }
+  dl div { display: flex; flex-direction: column; justify-content: space-between; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: var(--round); }
+  dt { font-size: 0.88rem; line-height: 1.3; color: var(--muted); }
+  dd { margin: 0.3rem 0 0; font-size: clamp(1.05rem, 4.4vw, 1.5rem); font-weight: 700; color: var(--ink); }
+  .note { margin-block: 0.7rem 1.6rem; font-size: 0.88rem; color: var(--muted); }
+  .points { margin-bottom: 1.6rem; padding: 1.1rem 1.3rem 1.25rem; border-radius: var(--round); background: var(--tint); }
+  .points h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .points ul { margin: 0; padding-left: 1.2rem; }
+  .points li + li { margin-top: 0.4rem; }
+  .points li::marker { color: var(--blue); }
+  .sources { margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--muted); }
+  .sources h2 { font-size: 0.92rem; letter-spacing: 0; color: var(--muted); margin-bottom: 0.35rem; }
+  .sources ul { list-style: none; margin: 0; padding: 0; }
+  .sources li { margin-block: 0.3rem; }
+  nav { margin-top: 2.4rem; }
+  nav h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+  nav ul { display: grid; gap: 0.8rem; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; }
+  nav li a { display: flex; align-items: center; gap: 0.6rem; height: 100%; padding: 0.8rem 0.9rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; }
+  nav li a:hover { border-color: var(--blue); color: var(--blue); }
+  nav :global(svg) { flex: none; color: var(--blue); }
+  .all { display: inline-block; margin-top: 1.2rem; font-weight: 650; }
+  @media (max-width: 480px) { dl { gap: 0.5rem; grid-template-columns: repeat(3, auto); } dl div { padding: 0.7rem 0.6rem; } dt { font-size: 0.8rem; } dd { font-size: 1rem; } }
+  @media (max-width: 999px) { nav ul { grid-template-columns: 1fr; } }
+</style>

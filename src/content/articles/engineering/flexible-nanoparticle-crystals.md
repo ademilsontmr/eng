@@ -3,6 +3,7 @@ title: "Floppy Connectors Build New Crystals From Nanoparticles"
 description: "For 20 years, stiff links were the rule for assembling nanoparticles. MIT researchers got new structures by making them very flexible."
 topic: materials-engineering
 pubDate: 2026-12-27T22:39:00Z
+science: true
 sources:
   - title: "Nature Materials: the research paper"
     url: https://www.nature.com/articles/s41563-026-02787-0

@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Guide from '../../../layouts/Guide.astro';
+import Icon from '../../../components/Icon.astro';
+import { guideTopic } from '../../../data/categories';
+const { name, description, href } = guideTopic('engineering-degrees');
+const degrees = (await getCollection('degrees')).sort((a, b) => a.data.order - b.data.order);
+const byPay = [...degrees].sort((a, b) => b.data.pay - a.data.pay);
+const short = (title: string) => title.replace(' Engineering', '');
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const faq = [
+  { q: 'Which engineering degree is the easiest?', a: 'None is easy, and the answer depends on you. Industrial engineering usually has less advanced physics, while electrical and chemical engineering are often described as more abstract. A subject you enjoy takes less effort.' },
+  { q: 'Which engineering degree pays the most?', a: 'Among the ten occupations in this guide, computer hardware engineers have the highest median pay in the United States, at $161,740 in May 2025. Pay varies widely with location, experience and employer.' },
+  { q: 'Can I change branches after graduating?', a: 'Often, yes. Many engineers work outside the branch on their diploma. Moves are easiest between neighbors, such as mechanical and aerospace, or electrical and computer engineering.' },
+  { q: 'What does ABET accreditation mean?', a: 'ABET is an organization that reviews programs in engineering and technology. Accreditation means that a program meets its criteria. In the United States, it also makes the path to a professional license simpler.' },
+];
+const list = { '@type': 'ItemList', name, itemListElement: degrees.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.data.name, url: new URL(`${href}${d.id}/`, Astro.site).href })) };
+---
+<Guide title={name} description={description} section={name} jsonLd={[list]} faq={faq}>
+  <ul class="degrees" role="list">
+    {degrees.map((d) => (
+      <li>
+        <Icon name={d.data.icon} />
+        <h2><a href={`${href}${d.id}/`}>{d.data.name}</a></h2>
+      </li>
+    ))}
+  </ul>
+  <section class="prose">
+    <h2>How the ten degrees compare</h2>
+    <p>The table shows the matching occupation in the United States, ordered by pay. Growth is the change in jobs projected from 2025 to 2035. The average for all occupations is 3%.</p>
+    <table>
+      <thead><tr><th scope="col">Degree</th><th scope="col">Median pay</th><th scope="col">Growth</th></tr></thead>
+      <tbody>{byPay.map((d) => <tr><td><a href={`${href}${d.id}/`}>{short(d.data.name)}</a></td><td>{usd(d.data.pay)}</td><td>{d.data.growth}%</td></tr>)}</tbody>
+    </table>
+    <p><small>Source: <a href="https://www.bls.gov/ooh/architecture-and-engineering/home.htm">US Bureau of Labor Statistics</a>, median annual pay in May 2025. The computer engineering row refers to hardware engineers. Other countries differ.</small></p>
+    <p>A median means that half of the people earn more and half earn less. It includes workers with decades of experience, so a first salary is normally lower.</p>
+
+    <h2>What all engineering degrees share</h2>
+    <p>The first two years look much the same everywhere: calculus, physics, some chemistry and programming. Accredited programs in the United States must include at least 30 semester credits of mathematics and basic science and 45 of engineering topics. They end with a major design project.</p>
+    <p>This common base has a practical benefit. If you change your mind in the first or second year, most of your work will still count.</p>
+
+    <h2>How to choose</h2>
+    <p>Start with the kind of problem you enjoy, and only then look at the table of salaries.</p>
+    <ul>
+      <li><strong>You like machines and motion:</strong> <a href={`${href}mechanical-engineering/`}>mechanical</a> or <a href={`${href}aerospace-engineering/`}>aerospace</a>.</li>
+      <li><strong>You like electronics and code:</strong> <a href={`${href}electrical-engineering/`}>electrical</a> or <a href={`${href}computer-engineering/`}>computer</a>.</li>
+      <li><strong>You like buildings, cities and nature:</strong> <a href={`${href}civil-engineering/`}>civil</a> or <a href={`${href}environmental-engineering/`}>environmental</a>.</li>
+      <li><strong>You like chemistry and what things are made of:</strong> <a href={`${href}chemical-engineering/`}>chemical</a> or <a href={`${href}materials-engineering/`}>materials</a>.</li>
+      <li><strong>You like health and biology:</strong> <a href={`${href}biomedical-engineering/`}>biomedical</a>.</li>
+      <li><strong>You like people, data and organization:</strong> <a href={`${href}industrial-engineering/`}>industrial</a>.</li>
+    </ul>
+    <p>Then test the choice. Read a first-year textbook chapter, watch a recorded lecture and talk to someone who does the job. Ask what an ordinary Tuesday looks like. The answer is more useful than any brochure.</p>
+
+    <h2>Broad or specialized?</h2>
+    <p>Mechanical, electrical and civil engineering are broad. They open many doors, but you will have to choose a focus later. Aerospace, biomedical and materials engineering are narrower. They suit people who already know what they want, and there are fewer openings.</p>
+    <p>If you hesitate between a broad branch and a narrow one, a common strategy is to take the broad degree first and specialize through electives, internships or a master's degree.</p>
+
+    <h2>Questions to ask a university</h2>
+    <ol>
+      <li>Is this exact program accredited, and by whom?</li>
+      <li>How many students finish, and in how many years?</li>
+      <li>How much time do students spend in laboratories and workshops?</li>
+      <li>Which companies offer internships, and how many students get one?</li>
+      <li>What does the whole degree cost, including housing and materials?</li>
+      <li>How easy is it to change branches after the first year?</li>
+    </ol>
+
+    <h2>What comes after the degree</h2>
+    <p>Most engineers in the United States start work with a bachelor's degree. Those who offer services directly to the public, especially in civil engineering, usually need a professional license. The first step is the <a href="https://ncees.org/exams/fe-exam/">Fundamentals of Engineering exam</a>, which students often take near graduation.</p>
+    <p>Rules, titles and degree lengths change from one country to another. In some, a diploma from an approved course is enough to register as an engineer. In others, you need experience and an exam. Check with the professional body of the country where you plan to work.</p>
+  </section>
+</Guide>
+<style>
+  section { max-width: 46rem; margin-top: 2.75rem; }
+  .degrees { display: grid; gap: 1rem; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; }
+  .degrees li { position: relative; padding: 1.2rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
+  .degrees li:hover { border-color: var(--blue); }
+  .degrees :global(svg) { width: 2.1rem; height: 2.1rem; color: var(--blue); }
+  .degrees h2 { margin-top: 0.6rem; font-size: 1.12rem; line-height: 1.3; }
+  .degrees a { text-decoration: none; }
+  .degrees a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
+  .degrees li:hover a { color: var(--blue); }
+  .degrees a:focus-visible { outline: none; }
+  .degrees a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 999px) { .degrees { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .degrees li { padding: 1rem 0.8rem; } .degrees h2 { font-size: 1rem; } }
+</style>

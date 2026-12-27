@@ -1,9 +1,9 @@
 ---
 import Guide from '../../layouts/Guide.astro';
 import Story from '../../components/Story.astro';
-import { guide } from '../../data/categories';
+import { guideTopic } from '../../data/categories';
 import { getArticles } from '../../lib/articles';
-const { name, description } = guide.topics[0];
+const { name, description } = guideTopic('how-things-work');
 const faq = [
   { q: 'Do I need an engineering background to follow these articles?', a: 'No. They explain each idea in everyday words first and add the formula afterward. If a term is new, the [glossary](/guide/glossary/) gives a short definition.' },
   { q: 'Where do the numbers come from?', a: 'Each article lists its sources at the end. Worked examples use simple, typical values so that you can repeat the calculation yourself.' },
@@ -23,8 +23,10 @@ const articles = (await getArticles()).filter((a) => a.data.guide);
     <p><a href="/engineering/how-gear-ratios-work/">How gear ratios work</a> shows why a small motor can move a heavy load. <a href="/engineering/how-exhaust-headers-work/">How exhaust headers work</a> follows pulses of gas out of an engine and explains why a longer pipe can add power.</p>
     <h3>Energy and electricity</h3>
     <p><a href="/engineering/how-wind-turbines-work/">How wind turbines work</a> explains why a slightly windier site can produce far more energy. <a href="/engineering/how-fast-ev-charging-works/">How fast EV charging works</a> looks at the battery's side of the story, including why the last 20% takes so long.</p>
+    <h3>Flight, space and medicine</h3>
+    <p><a href="/engineering/why-airplane-windows-are-rounded/">Why airplane windows are rounded</a> shows how a small curve protects a pressurized cabin. <a href="/engineering/how-the-webb-telescope-works/">How the Webb telescope works</a> explains a mirror that folds and a shield that keeps it cold. <a href="/technology/how-mri-works/">How MRI works</a> follows a radio signal from the water in your body to the image on a screen.</p>
     <h3>Automation and computing</h3>
-    <p><a href="/robotics-automation/how-plcs-work/">How PLCs work</a> opens the small computer behind most production lines. <a href="/technology/ai-vs-machine-learning-vs-deep-learning/">AI vs machine learning vs deep learning</a> separates three terms that are often mixed up. <a href="/technology/post-quantum-cryptography-explained/">Post-quantum cryptography</a> explains why encryption is being replaced before anyone has broken it.</p>
+    <p><a href="/robotics-automation/how-plcs-work/">How PLCs work</a> opens the small computer behind most production lines. <a href="/technology/ai-vs-machine-learning-vs-deep-learning/">AI vs machine learning vs deep learning</a> separates three terms that are often mixed up. <a href="/engineering-software/post-quantum-cryptography-explained/">Post-quantum cryptography</a> explains why encryption is being replaced before anyone has broken it.</p>
     <h3>Design tools</h3>
     <p><a href="/engineering-software/cad-vs-cae-vs-cam-vs-bim/">CAD vs CAE vs CAM vs BIM</a> sorts out the software engineers use to draw, test, make and manage what they design.</p>
 

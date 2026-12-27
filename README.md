@@ -23,6 +23,7 @@ topic: manufacturing-engineering                  # a topic of that category
 pubDate: 2027-01-05
 updatedDate: 2027-02-01                           # optional
 guide: true                                       # optional, also lists it in Guide > How Things Work
+science: true                                     # optional, also lists it in Guide > Science
 draft: true                                       # optional, keeps it out of the build
 sources:                                          # optional, listed under the article
   - title: "NIST: the original report"
@@ -35,13 +36,14 @@ image:                                            # optional, see Illustrations
 
 Each article should also have `keyPoints` (three short sentences, shown above the text) and `faq` (a list of `q` and `a`, shown below it and added to the page's structured data). Aim for more than 700 words, counting the questions and answers.
 
-The build fails if the category or topic does not exist. Do not use `topics` or a bare number as a slug. An article without `image` uses its subcategory's illustration. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
+The build fails if the category or topic does not exist. Topics live at `/<category>/<topic>/`, so an article cannot use a topic's name or a bare number as its slug; the build checks the first. An article without `image` uses its subcategory's illustration. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
 
 On the front page, a category gets its own section once it has three articles beyond the six at the top. A subcategory without articles has a page, but search engines are told to skip it until the first one is published.
 
 ## Where things live
 
-- `src/data/categories.ts`: categories and topics
+- `src/data/categories.ts`: categories and topics, always five of each (the build checks)
+- `src/content/degrees/`: the pages of Guide > Engineering Degrees
 - `src/data/author.ts`: author name, photo, bio and links
 - `src/data/icons.ts`: one icon per category and topic; a new topic needs one
 - `src/components/Logo.astro` and `public/favicon.svg`: the logo
@@ -54,6 +56,6 @@ On the front page, a category gets its own section once it has three articles be
 All drawings come from code in `scripts/illustrations/`, so they share one angle, light, palette and line weight. Red marks only the main point of each drawing.
 
 - `iso.mjs`: the drawing kit
-- `engineering.mjs`, `technology.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
+- `engineering.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
 - `articles.mjs`: drawings for single articles
 - `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one

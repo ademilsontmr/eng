@@ -35,7 +35,7 @@ img { display: block; max-width: 100%; }
 /* Title area at the top of the front page and of every listing */
 .hero { background: linear-gradient(#e0e9f8, #fff); padding-block: clamp(1.5rem, 3vw, 2.25rem) 2.25rem; }
 .hero h1 { max-width: 24ch; }
-.hero .about { font-size: 1.12rem; margin-top: 0.75rem; max-width: 40rem; }
+.hero .about { font-size: 1.12rem; margin-top: 0.75rem; max-width: none; }
 
 .band { background: var(--tint); margin-top: 4rem; padding-block: 2.75rem 3rem; }
 main:has(> .band:last-child) + footer { margin-top: 0; }

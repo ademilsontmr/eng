@@ -1,0 +1,65 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Story from '../../components/Story.astro';
+import { guideTopic } from '../../data/categories';
+import { getArticles } from '../../lib/articles';
+const { name, description } = guideTopic('science');
+const faq = [
+  { q: 'What is the difference between science and engineering?', a: 'Science tries to explain how nature behaves. Engineering uses that knowledge to make something that works. The two feed each other, since new instruments make new discoveries possible.' },
+  { q: 'What does peer review mean?', a: 'Before a journal publishes a study, other specialists read it and point out errors or gaps. It is a useful filter, but not a guarantee. Results become solid when independent groups repeat them.' },
+  { q: 'What is a preprint?', a: 'It is a study that its authors have made public before peer review. Preprints speed up research, but they should be read with more caution.' },
+];
+const articles = (await getArticles()).filter((a) => a.data.science);
+---
+<Guide title={name} description={description} section={name} faq={faq}>
+  <div class="cards">{articles.map((a) => <Story article={a} heading="h2" />)}</div>
+  <section class="prose">
+    <h2>Why an engineering site covers science</h2>
+    <p>Every machine rests on something that was once a discovery. Radio began as an equation. The laser was called a solution looking for a problem before it learned to cut steel, carry data and repair eyes. Research that seems remote today may be a product in twenty years, or it may lead nowhere. Both outcomes are normal.</p>
+    <p>The articles above follow work in physics, chemistry, materials, mathematics and space. Each one asks three questions: what was found, how the researchers know, and what would have to happen before anyone could use it.</p>
+
+    <h2>From discovery to product</h2>
+    <p>News often jumps from the first step to the last. The path between them is long, and each stage can stop a promising idea:</p>
+    <table>
+      <thead><tr><th scope="col">Stage</th><th scope="col">Question to answer</th></tr></thead>
+      <tbody>
+        <tr><td>Discovery</td><td>Is the effect real?</td></tr>
+        <tr><td>Repetition</td><td>Can another laboratory obtain it?</td></tr>
+        <tr><td>Prototype</td><td>Does it work outside ideal conditions?</td></tr>
+        <tr><td>Scale</td><td>Can it be made in quantity, at a fair price?</td></tr>
+        <tr><td>Approval</td><td>Is it safe, and does it meet the rules?</td></tr>
+      </tbody>
+    </table>
+    <p>A material made in a sample the size of a fingernail has passed the first stage. It may be remarkable, but it is not yet a building panel. When you read about a breakthrough, try to place it in this table.</p>
+
+    <h2>How to read a science story</h2>
+    <ol>
+      <li><strong>Look for the size of the test.</strong> Ten samples say less than ten thousand. In health research, ask whether the result comes from cells, animals or people.</li>
+      <li><strong>Ask what it was compared with.</strong> "Twice as strong" means nothing until you know what the other half of the comparison was.</li>
+      <li><strong>Separate the result from the hope.</strong> "The film conducts heat" is a result. "It could transform electronics" is a hope.</li>
+      <li><strong>Check who has repeated it.</strong> A single study opens a question. Several independent ones begin to answer it.</li>
+      <li><strong>Find the original.</strong> Our articles link to the study or to the institution behind it, so that you can judge for yourself.</li>
+    </ol>
+
+    <h3>An example with numbers</h3>
+    <p>Suppose a headline says that a new coating cuts failures by 50%. In the study, 4 of 1,000 uncoated parts failed, against 2 of 1,000 coated ones. Half is correct. But the real difference is 2 parts in 1,000, and with so few failures it might be luck.</p>
+    <p>Now imagine 400 failures against 200. The headline would be the same, and the evidence far stronger. The percentage alone cannot tell you which case you are looking at.</p>
+
+    <h2>Four fields that meet engineering</h2>
+    <h3>Physics</h3>
+    <p>Physics supplies the rules on energy, light, heat and matter. It is behind <a href="/technology/semiconductors/">semiconductors</a>, and also behind the scanner described in <a href="/technology/how-mri-works/">how MRI works</a>.</p>
+    <h3>Chemistry and materials</h3>
+    <p>Small changes in structure can change what a solid does. That is the common thread of our articles on <a href="/engineering/watching-zeolites-capture-co2/">zeolites that capture carbon dioxide</a> and <a href="/engineering/transparent-wood-strong-as-aluminum/">transparent wood</a>.</p>
+    <h3>Space</h3>
+    <p>Space pushes engineering to extremes of cold, distance and reliability. A good place to begin is <a href="/engineering/how-the-webb-telescope-works/">how the Webb telescope works</a>.</p>
+    <h3>Mathematics and computing</h3>
+    <p>Computers now help to test ideas and to check proofs. They are quick, but someone still has to ask the right question and verify the answer. See <a href="/technology/ai-riemann-hypothesis-proof-lean/">what happened with a claimed proof</a> about prime numbers.</p>
+
+    <h2>Uncertainty is part of the answer</h2>
+    <p>Scientists often sound less certain than headlines do. That is a strength. A measurement such as 5.0 ± 0.2 tells you the result and also how far to trust it. Engineers work in the same way when they add a <a href="/guide/glossary/#safety-factor">safety factor</a> or state a <a href="/guide/glossary/#tolerance">tolerance</a>.</p>
+    <p>If an article here is corrected or a later study changes the picture, we update the text and show the date.</p>
+  </section>
+</Guide>
+<style>
+  section { max-width: 46rem; margin-top: 2.75rem; }
+</style>

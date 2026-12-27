@@ -22,7 +22,7 @@ const terms: Term[] = [
   { term: 'Direct current (DC)', text: 'Electric current that flows in one direction only. Batteries and solar panels supply it, and electronics run on it.', article: 'engineering/hornsea-3-offshore-wind-farm' },
   { term: 'Ductility', text: 'How far a material can stretch before it breaks. Copper is ductile, which is why it can be drawn into thin wire.' },
   { term: 'Efficiency', text: 'Useful output divided by input, usually given as a percentage. A motor that takes in 1,000 W and delivers 900 W of mechanical power is 90% efficient.' },
-  { term: 'Encryption', text: 'Scrambling data so that only someone with the right key can read it.', article: 'technology/post-quantum-cryptography-explained' },
+  { term: 'Encryption', text: 'Scrambling data so that only someone with the right key can read it.', article: 'engineering-software/post-quantum-cryptography-explained' },
   { term: 'End effector', text: 'The tool at the end of a robot arm, such as a gripper, a welding torch or a suction cup.' },
   { term: 'Fatigue', text: 'Damage that builds up when a load is applied and removed many times. A part can crack from fatigue at a stress below its yield strength, which it would easily survive once.' },
   { term: 'FEA', text: 'Finite element analysis. A method that splits a part into many small pieces and calculates how each one responds to load, heat or vibration.', article: 'engineering-software/cad-vs-cae-vs-cam-vs-bim' },

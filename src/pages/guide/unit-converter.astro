@@ -1,8 +1,8 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import { guide } from '../../data/categories';
+import { guideTopic } from '../../data/categories';
 import { convert, format, quantities, unitOf } from '../../data/units';
-const { name, description } = guide.topics[1];
+const { name, description } = guideTopic('unit-converter');
 const first = quantities[0];
 const [from, to] = first.start.map((id) => unitOf(first, id));
 const faq = [

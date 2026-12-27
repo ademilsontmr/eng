@@ -37,7 +37,7 @@ const jsonLd = {
     ...(faq.length ? [faqData(faq)] : []),
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: category.name, item: abs(`/${category.slug}/`) },
-      { '@type': 'ListItem', position: 2, name: topic.name, item: abs(`/${category.slug}/topics/${topic.slug}/`) },
+      { '@type': 'ListItem', position: 2, name: topic.name, item: abs(topic.href) },
       { '@type': 'ListItem', position: 3, name: title },
     ] },
   ],
@@ -113,7 +113,7 @@ const jsonLd = {
       <nav class="box" aria-labelledby="article-topics">
         <h2 id="article-topics">Topics in this article</h2>
         <ul>
-          <li><a href={`/${category.slug}/topics/${topic.slug}/`}><Icon name={topic.slug} />{topic.name}</a></li>
+          <li><a href={topic.href}><Icon name={topic.slug} />{topic.name}</a></li>
           <li><a href={`/${category.slug}/`}><Icon name={category.slug} />{category.name}</a></li>
         </ul>
       </nav>

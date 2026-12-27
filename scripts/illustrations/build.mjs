@@ -3,8 +3,10 @@
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import * as aerospace from './aerospace.mjs';
 import * as articles from './articles.mjs';
 import * as engineering from './engineering.mjs';
+import * as health from './health.mjs';
 import * as robotics from './robotics.mjs';
 import * as software from './software.mjs';
 import * as technology from './technology.mjs';
@@ -15,6 +17,8 @@ const drawings = {
   'topics/civil-engineering': engineering.civilEngineering,
   'topics/materials-engineering': engineering.materialsEngineering,
   'topics/manufacturing-engineering': engineering.manufacturingEngineering,
+  'topics/aviation-space': aerospace.airliner,
+  'topics/health-technology': health.scanner,
   'topics/artificial-intelligence': technology.artificialIntelligence,
   'topics/computer-hardware': technology.computerHardware,
   'topics/semiconductors': technology.semiconductors,
@@ -28,6 +32,7 @@ const drawings = {
   'topics/simulation-software': software.simulationSoftware,
   'topics/bim-software': software.bimSoftware,
   'topics/engineering-tools': software.engineeringTools,
+  'articles/how-the-webb-telescope-works': aerospace.telescope,
   'articles/how-gear-ratios-work': articles.gearRatio,
   'articles/how-wind-turbines-work': articles.windTurbine,
   'articles/how-fast-ev-charging-works': articles.evCharging,
