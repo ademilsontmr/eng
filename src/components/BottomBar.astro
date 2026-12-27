@@ -1,0 +1,28 @@
+---
+// Phone shortcut bar. Five fit comfortably; the Menu button holds every category.
+const items = [
+  { slug: 'engineering', label: 'Engineering', icon: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1M12 5.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13' },
+  { slug: 'technology-ai', label: 'Tech & AI', icon: 'M6 6h12v12H6zM10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5' },
+  { slug: 'renewable-energy', label: 'Energy', icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4' },
+  { slug: 'electric-vehicles', label: 'EVs', icon: 'M5 17H3v-5l2-5.5h11l3 5.5 2 1v4h-2M9 17h6M3 12h16M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4M17 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4' },
+  { slug: 'robotics-automation', label: 'Robotics', icon: 'M4 21h9M8.5 21v-6M8.5 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9.5 11.2 13 6M14 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M15.8 5.4 19 9M17 12V9h4v3' },
+];
+const section = Astro.url.pathname.split('/')[1];
+---
+<nav aria-label="Shortcuts">
+  {items.map((i) => (
+    <a href={`/${i.slug}/`} aria-current={i.slug === section ? 'true' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={i.icon} /></svg>
+      {i.label}
+    </a>
+  ))}
+</nav>
+<style>
+  nav { display: none; }
+  @media (max-width: 640px) {
+    nav { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
+    a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; min-height: 3.75rem; font-size: 0.72rem; font-weight: 600; text-decoration: none; color: var(--muted); }
+    a[aria-current] { color: var(--blue); }
+    svg { width: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  }
+</style>

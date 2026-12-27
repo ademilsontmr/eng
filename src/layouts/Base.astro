@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '../styles/global.css';
+import BottomBar from '../components/BottomBar.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; jsonLd?: object }
+const { title, description = site.description, type = 'website', noindex = false, jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const section = Astro.url.pathname.split('/')[1];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b2d5b" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="var(--screen)" /><path d="M4 16h5l3.5-9 6 18 3.5-9h6" fill="none" stroke="#ff7b86" stroke-width="2.5" stroke-linejoin="round" /></svg>
+          {site.name}
+        </a>
+        <nav class="wide" aria-label="Categories">
+          {categories.map((c) => <a href={`/${c.slug}/`} aria-current={c.slug === section ? 'true' : undefined}>{c.name}</a>)}
+        </nav>
+        <MobileMenu />
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>{site.name}</strong>
+          <p>{site.tagline}</p>
+        </div>
+        <nav aria-label="Footer">
+          {categories.map((c) => <a href={`/${c.slug}/`}>{c.name}</a>)}
+          <a href="/about/">About</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </footer>
+    <BottomBar />
+  </body>
+</html>
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 30; background: var(--paper); padding: 0.5rem 1rem; }
+  .site { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); gap: 1.5rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 750; font-stretch: 112%; font-size: 1.15rem; text-decoration: none; }
+  .brand svg { width: 2rem; height: 2rem; }
+  .wide { display: flex; gap: 1.35rem; font-size: 0.93rem; white-space: nowrap; }
+  .wide a { text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+  .wide a:hover, .wide a[aria-current] { border-color: var(--red); }
+  @media (max-width: 1130px) { .wide { display: none; } }
+  footer { margin-top: 6rem; background: var(--screen); color: #d5dff0; }
+  .foot { display: grid; gap: 2rem; padding-block: 3rem; }
+  .foot strong { font-stretch: 112%; font-size: 1.15rem; }
+  .foot p { margin-top: 0.4rem; max-width: 26rem; }
+  .foot nav { columns: 2; }
+  .foot nav a { display: block; padding: 0.25rem 0; }
+  @media (max-width: 640px) { footer { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); } }
+  @media (min-width: 800px) { .foot { grid-template-columns: 1fr 1fr; } }
+</style>

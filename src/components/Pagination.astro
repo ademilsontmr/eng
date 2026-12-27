@@ -1,0 +1,14 @@
+---
+import type { Page } from 'astro';
+const { page } = Astro.props as { page: Page };
+---
+{page.lastPage > 1 && (
+  <nav aria-label="Pages">
+    {page.url.prev ? <a href={page.url.prev} rel="prev">Newer articles</a> : <span />}
+    <span>Page {page.currentPage} of {page.lastPage}</span>
+    {page.url.next ? <a href={page.url.next} rel="next">Older articles</a> : <span />}
+  </nav>
+)}
+<style>
+  nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+</style>

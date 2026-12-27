@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Listing from '../../../../components/Listing.astro';
+import { categories } from '../../../../data/categories';
+import { PAGE_SIZE } from '../../../../data/site';
+import { getArticles } from '../../../../lib/articles';
+
+// Topics without articles get no page, so search engines never see empty ones.
+export const getStaticPaths = (async ({ paginate }) => {
+  const articles = await getArticles();
+  return categories.flatMap((category) => category.topics.flatMap((topic) => {
+    const own = articles.filter((a) => a.data.topic === topic.slug);
+    return own.length ? paginate(own, {
+      params: { category: category.slug, topic: topic.slug }, props: { category, topic }, pageSize: PAGE_SIZE,
+    }) : [];
+  }));
+}) satisfies GetStaticPaths;
+const { page, category, topic } = Astro.props;
+---
+<Listing page={page} category={category} topic={topic} />

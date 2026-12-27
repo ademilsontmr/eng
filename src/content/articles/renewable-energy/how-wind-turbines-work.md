@@ -1,0 +1,40 @@
+---
+title: "How Wind Turbines Work"
+description: "From lift on the blades to power on the grid: how a wind turbine captures energy, and why wind speed matters more than anything else."
+topic: wind-energy
+pubDate: 2026-12-27
+---
+
+A wind turbine does the opposite of a fan. A fan uses electricity to move air. A turbine uses moving air to turn a rotor, and the rotor drives a generator.
+
+## Blades work like wings
+
+The blades are not simply pushed around by the wind. Their cross-section is an airfoil, like an aircraft wing. Air flowing over it creates a pressure difference, and the resulting lift pulls the blade around the hub. Lift-driven rotors are far more efficient than designs that rely on drag, which is why modern turbines have slim blades rather than broad paddles.
+
+## From rotor to grid
+
+1. The rotor turns slowly, often at around 10 to 20 rpm on large machines.
+2. In many turbines a gearbox raises that speed for the generator. Direct-drive turbines skip the gearbox and use a larger generator with many magnetic poles.
+3. The generator converts rotation into electricity.
+4. Power electronics condition some or all of the output to match the grid's frequency.
+5. A transformer raises the voltage for transmission.
+
+Sensors on the nacelle measure the wind. A yaw drive turns the machine to face it, and pitch motors rotate each blade to control how much power it takes.
+
+## Why wind speed matters so much
+
+The power in the wind passing through a rotor is:
+
+**P = ½ × ρ × A × v³**
+
+Here ρ is air density, A is the area swept by the blades and v is wind speed. Speed is cubed, so doubling it gives eight times the available power. Doubling the blade length gives four times the swept area. That explains the trend toward taller towers and longer blades.
+
+## The Betz limit
+
+No turbine can capture all of that power. If it did, the air would stop behind the rotor and block the flow. The theoretical maximum for an open rotor is 16/27, about 59.3%, known as the Betz limit. Good modern turbines reach peaks in the region of 45% to 50%.
+
+## Operating range
+
+Most large turbines start generating at around 3 to 4 m/s. Output climbs steeply until the rated speed, often near 12 to 15 m/s, where the generator reaches its maximum. Above that, the blades pitch to shed excess power. At roughly 25 m/s many turbines shut down to protect themselves.
+
+Because wind varies, a turbine's average output is well below its rated power. The ratio between the two is called the capacity factor, and it depends heavily on the site.

@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Listing from '../../components/Listing.astro';
+import { categories } from '../../data/categories';
+import { PAGE_SIZE } from '../../data/site';
+import { getArticles, placeOf } from '../../lib/articles';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const articles = await getArticles();
+  return categories.flatMap((category) =>
+    paginate(articles.filter((a) => placeOf(a).category === category), {
+      params: { category: category.slug }, props: { category }, pageSize: PAGE_SIZE,
+    }));
+}) satisfies GetStaticPaths;
+const { page, category } = Astro.props;
+---
+<Listing page={page} category={category} />

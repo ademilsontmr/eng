@@ -1,0 +1,40 @@
+:root {
+  --paper: #ffffff;
+  --ink: #0b2d5b;
+  --text: #334155;
+  --blue: #1e63c6;
+  --red: #d62839;
+  --tint: #e6effc;
+  --muted: #4b5563;
+  --rule: #dbe4f0;
+  --screen: #0b2d5b;
+  --graticule: #234576;
+  --bar: 4.25rem;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 1rem/1.5 'Archivo Variable', system-ui, sans-serif; }
+h1, h2, h3 { font-weight: 720; line-height: 1.1; letter-spacing: -0.012em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-stretch: 112%; line-height: 1.03; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--gutter); }
+.grid { display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.intro { font-size: 1.2rem; max-width: 38rem; margin-top: 1rem; color: var(--muted); }
+
+.prose { font: 1.19rem/1.65 var(--serif); color: var(--text); }
+.prose h2, .prose h3, .prose th, .prose strong { color: var(--ink); }
+.prose a { color: var(--blue); }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { font: 720 1.65rem/1.2 'Archivo Variable', sans-serif; margin-top: 2.2em; }
+.prose h3 { font: 700 1.25rem/1.3 'Archivo Variable', sans-serif; margin-top: 1.8em; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.6em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 0.4em; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font: 1rem/1.45 'Archivo Variable', sans-serif; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.65rem 1.2rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+.prose th { border-bottom: 2px solid var(--ink); }
+.prose img { max-width: 100%; height: auto; }

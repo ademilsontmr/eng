@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Scope from '../components/Scope.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import TopicLinks from '../components/TopicLinks.astro';
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+import { getArticles } from '../lib/articles';
+const latest = (await getArticles()).slice(0, 7);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, description: site.description };
+---
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Engineering, technology and <em>the future of innovation</em></h1>
+      <nav aria-label="Browse by category">
+        {categories.map((c) => (
+          <a href={`/${c.slug}/`} style={`--c:${c.color}`}>
+            <span>{c.name}</span>
+            <div class="signal"><Scope category={c.slug} color={c.color} seed={c.slug} width={900} height={64} cycles={2} grid={false} /></div>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>Latest articles</h2>
+    <div class="grid">
+      {latest.map((a, i) => <ArticleCard article={a} lead={i === 0} />)}
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>What we cover</h2>
+    <div class="grid">
+      {categories.map((c) => (
+        <div class="subject">
+          <h3><a href={`/${c.slug}/`}>{c.name}</a></h3>
+          <p>{c.description}</p>
+          <TopicLinks category={c} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { background: linear-gradient(#e2ecfb, #f6f9fe); padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+  h1 { max-width: 17em; }
+  h1 em { font-style: normal; color: var(--blue); }
+  .hero nav { margin-top: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid #cddcf2; }
+  .hero nav a { display: grid; grid-template-columns: 15rem 1fr; align-items: center; gap: 1.5rem; padding-block: 0.6rem; border-top: 1px solid #cddcf2; text-decoration: none; color: var(--c); font-size: 1.15rem; font-weight: 620; }
+  .hero nav a:hover span { text-decoration: underline; }
+  .hero nav a:focus-visible { outline-color: var(--c); }
+  .signal { height: 3rem; }
+  @media (max-width: 700px) {
+    .hero nav a { grid-template-columns: 1fr; gap: 0.3rem; padding-block: 0.75rem; }
+    .signal { height: 2rem; }
+  }
+  .block { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+  h2 { font-size: 1.9rem; margin-bottom: 1.75rem; }
+  .subject h3 { font-size: 1.25rem; }
+  .subject h3 a { text-decoration: none; }
+  .subject h3 a:hover { text-decoration: underline; }
+  .subject p { margin-block: 0.4rem 0.9rem; max-width: 24rem; }
+</style>
