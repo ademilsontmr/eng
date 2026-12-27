@@ -1,6 +1,5 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import Icon from '../../components/Icon.astro';
 import Story from '../../components/Story.astro';
 import { guide } from '../../data/categories';
 import { glossary, slugOf } from '../../data/glossary';
@@ -19,15 +18,6 @@ const terms = featured.map((name) => {
 });
 ---
 <Guide title="The Engineering Guide" description={guide.description} faq={faq} rows>
-  <ul class="sections" role="list">
-    {guide.topics.map((t) => (
-      <li>
-        <Icon name={t.slug} />
-        <h2><a href={t.href}>{t.name}</a></h2>
-        <p>{t.description}</p>
-      </li>
-    ))}
-  </ul>
   <section>
     <div class="head"><h2>How things work</h2><a href="/guide/how-things-work/" aria-label="See all of How Things Work">See all</a></div>
     <div class="cards">{stories.map((a) => <Story article={a} />)}</div>
@@ -91,20 +81,8 @@ const terms = featured.map((name) => {
   </section>
 </Guide>
 <style>
-  .sections, .terms { list-style: none; margin: 0; padding: 0; }
+  .terms { list-style: none; margin: 0; padding: 0; }
   section { margin-top: 2.75rem; }
-  .sections { display: grid; gap: 1.25rem; grid-template-columns: repeat(5, 1fr); }
-  @media (max-width: 1139px) { .sections { grid-template-columns: 1fr 1fr; } .sections li:last-child { grid-column: 1 / -1; } }
-  @media (max-width: 639px) { .sections { grid-template-columns: 1fr; } }
-  .sections li { position: relative; padding: 1.4rem 1.4rem 1.6rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
-  .sections li:hover { border-color: var(--blue); }
-  .sections :global(svg) { width: 2.4rem; height: 2.4rem; color: var(--blue); }
-  .sections h2 { font-size: 1.35rem; margin-block: 0.7rem 0.35rem; }
-  .sections a { text-decoration: none; }
-  .sections a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
-  .sections li:hover a { color: var(--blue); }
-  .sections a:focus-visible { outline: none; }
-  .sections a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
   .terms { display: grid; gap: 1rem; grid-template-columns: repeat(5, 1fr); }
   .terms li { position: relative; padding: 1.1rem 1.2rem 1.2rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
   .terms li:hover { border-color: var(--blue); }

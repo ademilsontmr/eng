@@ -1,6 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import Story from '../../components/Story.astro';
+import Stories from '../../components/Stories.astro';
 import { guideTopic } from '../../data/categories';
 import { getArticles } from '../../lib/articles';
 const { name, description } = guideTopic('how-things-work');
@@ -12,7 +12,7 @@ const faq = [
 const articles = (await getArticles()).filter((a) => a.data.guide);
 ---
 <Guide title={name} description={description} section={name} faq={faq}>
-  <div class="cards">{articles.map((a) => <Story article={a} heading="h2" />)}</div>
+  <Stories articles={articles} />
   <section class="prose">
     <h2>What you will find here</h2>
     <p>Every machine looks complicated until you find the one idea it depends on. A wind turbine is a wing that turns in a circle. A gearbox is a trade between speed and force. A factory controller is a loop that never stops asking the same questions.</p>

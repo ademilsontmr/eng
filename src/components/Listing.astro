@@ -3,19 +3,17 @@
 import type { Page } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icon from './Icon.astro';
-import Story from './Story.astro';
+import Stories from './Stories.astro';
 import Pagination from './Pagination.astro';
 import ShareLinks from './ShareLinks.astro';
-import TopicLinks from './TopicLinks.astro';
+import Tiles from './Tiles.astro';
+import MoreTopics from './MoreTopics.astro';
 import { artOf, type Article } from '../lib/articles';
 import type { Category } from '../data/categories';
 interface Props { page: Page<Article>; category: Category; topic?: Category['topics'][number] }
 const { page, category, topic } = Astro.props;
 const name = topic?.name ?? category.name;
 const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
-const lead = page.currentPage === 1 ? page.data[0] : undefined;
-const rest = lead ? page.data.slice(1) : page.data;
 const description = topic?.description ?? category.description;
 ---
 <Base title={name + suffix} description={description + (suffix && ` Page ${page.currentPage}.`)} noindex={!page.data.length}>
@@ -30,50 +28,17 @@ const description = topic?.description ?? category.description;
       {topic && <Image class="art" src={artOf(topic.slug)} alt="" widths={[480, 800]} width={800} sizes="(min-width: 800px) 400px, 100vw" loading="eager" />}
     </div>
     {!topic && (
-      <nav class="wrap tiles" aria-label={`${category.name} subjects`}>
-        {category.topics.map((t) => (
-          <a href={t.href}>
-            <Image src={artOf(t.slug)} alt="" widths={[240, 480]} width={480} sizes="240px" loading="eager" />
-            <span><Icon name={t.slug} />{t.name}</span>
-          </a>
-        ))}
-      </nav>
+      <Tiles category={category} />
     )}
   </header>
   <div class="wrap">
     {page.data.length
-      ? <>
-          {lead && <Story article={lead} variant="lead" heading="h2" showTopic={!topic} />}
-          {rest.length > 0 && <>
-            {lead && <div class="head earlier"><h2>Earlier articles</h2></div>}
-            <div class="cards">{rest.map((a) => <Story article={a} heading={lead ? 'h3' : 'h2'} showTopic={!topic} />)}</div>
-          </>}
-        </>
+      ? <Stories articles={page.data} lead={page.currentPage === 1} showTopic={!topic} />
       : <p>No articles on this subject yet. {topic && <>See everything in <a href={`/${category.slug}/`}>{category.name}</a>.</>}</p>}
     <Pagination page={page} />
   </div>
-  {topic && (
-    <section class="band">
-      <div class="wrap topics">
-        <h2>More in {category.name}</h2>
-        <TopicLinks category={category} current={topic.slug} />
-      </div>
-    </section>
-  )}
+  {topic && <MoreTopics category={category} current={topic.slug} />}
 </Base>
 <style>
   .up { margin-bottom: 0.9rem; font-size: 0.95rem; color: var(--muted); }
-  .earlier { margin-top: 2.5rem; }
-  .topics h2 { font-size: 1.7rem; margin-bottom: 0.9rem; }
-  .topics :global(ul) { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
-  .art { width: 100%; height: auto; border-radius: var(--round); }
-  .split { display: grid; gap: 1.5rem; }
-  @media (min-width: 800px) { .split { grid-template-columns: 1fr 25rem; align-items: center; } }
-  .tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9.5rem, 1fr); gap: 1rem; margin-top: 1.5rem; padding-bottom: 0.4rem; overflow-x: auto; }
-  .tiles a { color: var(--ink); font-weight: 650; line-height: 1.25; text-decoration: none; }
-  .tiles span { display: flex; gap: 0.45rem; }
-  .tiles span :global(svg) { color: var(--blue); }
-  .tiles a:hover { color: var(--blue); }
-  .tiles a:focus-visible { outline-offset: -3px; }
-  .tiles img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 0.5rem; }
 </style>

@@ -1,0 +1,17 @@
+---
+// Links to the other topics of a category or of the guide, at the end of a topic page.
+import TopicLinks from './TopicLinks.astro';
+import type { Category } from '../data/categories';
+interface Props { category: Category; current: string }
+const { category, current } = Astro.props;
+---
+<section class="band">
+  <div class="wrap topics">
+    <h2>More in {category.name}</h2>
+    <TopicLinks category={category} current={current} />
+  </div>
+</section>
+<style>
+  .topics h2 { font-size: 1.7rem; margin-bottom: 0.9rem; }
+  .topics :global(ul) { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+</style>

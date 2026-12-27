@@ -1,29 +1,40 @@
 ---
 // Title area shared by the guide's pages.
+import { Image } from 'astro:assets';
 import Base from './Base.astro';
 import Faq from '../components/Faq.astro';
+import MoreTopics from '../components/MoreTopics.astro';
 import ShareLinks from '../components/ShareLinks.astro';
+import Tiles from '../components/Tiles.astro';
 import { guide } from '../data/categories';
+import { artOf } from '../lib/articles';
 import { faqData, type Question } from '../lib/seo';
 interface Props { title: string; description: string; section?: string; parent?: { name: string; href: string }; jsonLd?: object[]; faq?: Question[]; /** Titles on the left and text on the right, on wide screens. */ rows?: boolean }
 const { title, description, section, parent, jsonLd = [], faq = [], rows } = Astro.props;
+// The guide's own sections look like topic pages: drawing at the top, links to the others at the end.
+const topic = parent ? undefined : guide.topics.find((t) => t.name === section);
 const item = (position: number, name: string, path?: string) => ({ '@type': 'ListItem', position, name, ...(path && { item: new URL(path, Astro.site).href }) });
 const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: section ? [item(1, guide.name, guide.href), ...(parent ? [item(2, parent.name, parent.href)] : []), item(parent ? 3 : 2, section)] : [item(1, guide.name)] };
 ---
 <Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [breadcrumb, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
   <header class="hero">
-    <div class="wrap">
-      <nav aria-label="Breadcrumb"><a href="/">Home</a>{section && <> / <a href={guide.href}>{guide.name}</a></>}{parent && <> / <a href={parent.href}>{parent.name}</a></>}</nav>
-      <h1>{title}</h1>
-      <p class="about">{description}</p>
-      <ShareLinks title={title} />
+    <div class:list={['wrap', { split: topic }]}>
+      <div>
+        <nav aria-label="Breadcrumb"><a href="/">Home</a>{section && <> / <a href={guide.href}>{guide.name}</a></>}{parent && <> / <a href={parent.href}>{parent.name}</a></>}</nav>
+        <h1>{title}</h1>
+        <p class="about">{description}</p>
+        <ShareLinks title={title} />
+      </div>
+      {topic && <Image class="art" src={artOf(topic.slug)} alt="" widths={[480, 800]} width={800} sizes="(min-width: 800px) 400px, 100vw" loading="eager" />}
     </div>
+    {!section && <Tiles category={guide} />}
   </header>
   <div class:list={['wrap', { rows }]}>
     <slot />
     {faq.length > 0 && <div class:list={{ text: !rows }}><Faq items={faq} /></div>}
     <slot name="after" />
   </div>
+  {topic && <MoreTopics category={guide} current={topic.slug} />}
 </Base>
 <style>
   .text { max-width: 46rem; }

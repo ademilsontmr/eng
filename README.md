@@ -56,6 +56,6 @@ On the front page, a category gets its own section once it has three articles be
 All drawings come from code in `scripts/illustrations/`, so they share one angle, light, palette and line weight. Red marks only the main point of each drawing.
 
 - `iso.mjs`: the drawing kit
-- `engineering.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
+- `guide.mjs`, `engineering.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
 - `articles.mjs`: drawings for single articles
 - `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one

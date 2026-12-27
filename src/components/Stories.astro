@@ -1,0 +1,16 @@
+---
+// A list of articles: the first one large, the others as cards.
+import Story from './Story.astro';
+import type { Article } from '../lib/articles';
+interface Props { articles: Article[]; lead?: boolean; showTopic?: boolean }
+const { articles, lead = true, showTopic = true } = Astro.props;
+const rest = lead ? articles.slice(1) : articles;
+---
+{lead && articles.length > 0 && <Story article={articles[0]} variant="lead" heading="h2" showTopic={showTopic} />}
+{rest.length > 0 && <>
+  {lead && <div class="head earlier"><h2>Earlier articles</h2></div>}
+  <div class="cards">{rest.map((a) => <Story article={a} heading={lead ? 'h3' : 'h2'} showTopic={showTopic} />)}</div>
+</>}
+<style>
+  .earlier { margin-top: 2.5rem; }
+</style>
