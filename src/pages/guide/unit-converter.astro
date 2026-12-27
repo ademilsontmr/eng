@@ -1,0 +1,115 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { guide } from '../../data/categories';
+import { convert, format, quantities, unitOf } from '../../data/units';
+const { name, description } = guide.topics[1];
+const first = quantities[0];
+const [from, to] = first.start.map((id) => unitOf(first, id));
+const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', url: new URL('/guide/unit-converter/', Astro.site).href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } };
+---
+<Guide title={name} description={description} section={name} jsonLd={jsonLd}>
+  <form id="converter" autocomplete="off">
+    <label class="quantity">Quantity
+      <select name="quantity">{quantities.map((q) => <option value={q.id}>{q.name}</option>)}</select>
+    </label>
+    <label>Value <input name="value" type="text" inputmode="decimal" value="1" /></label>
+    <label>From <select name="from">{first.units.map((x) => <option value={x.id} selected={x === from}>{x.name} ({x.symbol})</option>)}</select></label>
+    <button type="button" aria-label="Swap units" title="Swap units"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15.5M16 4.5 19.5 8 16 11.5M20 16H4.5M8 12.5 4.5 16 8 19.5" /></svg></button>
+    <label>To <select name="to">{first.units.map((x) => <option value={x.id} selected={x === to}>{x.name} ({x.symbol})</option>)}</select></label>
+    <output name="result" for="value from to">1 {from.symbol} = <b>{format(convert(1, from, to))} {to.symbol}</b></output>
+  </form>
+  <noscript><p>The converter needs JavaScript. The common conversions below work without it.</p></noscript>
+
+  <section>
+    <h2>Common conversions</h2>
+    <p>Results are rounded to six significant digits.</p>
+    <div class="tables">
+      {quantities.map((q) => (
+        <div>
+          <h3 id={q.id}>{q.name}</h3>
+          <ul role="list">
+            {q.examples.map(([value, a, b]) => {
+              const [x, y] = [unitOf(q, a), unitOf(q, b)];
+              return <li><span>{format(value)} {x.symbol}</span><b>{format(convert(value, x, y))} {y.symbol}</b></li>;
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Guide>
+<script>
+  import { convert, format, quantities, unitOf } from '../../data/units';
+  const form = document.querySelector<HTMLFormElement>('#converter')!;
+  const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T;
+  const quantity = field<HTMLSelectElement>('quantity');
+  const value = field<HTMLInputElement>('value');
+  const from = field<HTMLSelectElement>('from');
+  const to = field<HTMLSelectElement>('to');
+  const result = field<HTMLOutputElement>('result');
+
+  /** Accepts 1,234.5 as well as a decimal comma (2,5) and scientific notation (1e6). */
+  function parse(text: string): number {
+    let t = text.trim().replace(/\s/g, '').replace('−', '-');
+    if (/^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replaceAll(',', '');
+    else if (/^[-+]?\d*,\d+$/.test(t)) t = t.replace(',', '.');
+    return t ? Number(t) : NaN;
+  }
+
+  function show() {
+    const q = quantities.find((x) => x.id === quantity.value)!;
+    const [a, b] = [unitOf(q, from.value), unitOf(q, to.value)];
+    const n = parse(value.value);
+    const bad = !Number.isFinite(n);
+    value.toggleAttribute('aria-invalid', bad && value.value.trim() !== '');
+    if (bad) result.textContent = value.value.trim() ? 'Enter a number, such as 12.5' : 'Enter a value to convert';
+    else if (q.id === 'temperature' && convert(n, a, unitOf(q, 'k')) < 0) result.textContent = 'That is below absolute zero (−273.15 °C)';
+    else {
+      const answer = Object.assign(document.createElement('b'), { textContent: `${format(convert(n, a, b))} ${b.symbol}` });
+      result.replaceChildren(`${format(n)} ${a.symbol} = `, answer);
+    }
+  }
+
+  function fill() {
+    const q = quantities.find((x) => x.id === quantity.value)!;
+    [from, to].forEach((select, i) => {
+      select.replaceChildren(...q.units.map((x) => new Option(`${x.name} (${x.symbol})`, x.id)));
+      select.value = q.start[i];
+    });
+    show();
+  }
+
+  quantity.addEventListener('change', fill);
+  [value, from, to].forEach((el) => el.addEventListener('input', show));
+  form.querySelector('button')!.addEventListener('click', () => {
+    [from.value, to.value] = [to.value, from.value];
+    show();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  // The browser may restore earlier choices after a reload.
+  if (quantity.value !== quantities[0].id) fill();
+  else show();
+</script>
+<style>
+  form { display: grid; gap: 1rem; padding: 1.4rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
+  label { display: grid; gap: 0.35rem; min-width: 0; color: var(--ink); font-weight: 620; }
+  input, select { width: 100%; min-width: 0; height: 3rem; padding-inline: 0.8rem; border: 1px solid #8fa1bb; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 1.06rem; font-weight: 400; }
+  input[aria-invalid] { border-color: var(--red); }
+  button { display: grid; place-items: center; justify-self: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--tint); color: var(--blue); cursor: pointer; }
+  button:hover { border-color: var(--blue); }
+  svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  output { padding-top: 1.1rem; border-top: 1px solid var(--rule); font-size: clamp(1.25rem, 3.4vw, 1.8rem); line-height: 1.3; overflow-wrap: anywhere; }
+  output :global(b) { color: var(--ink); }
+  @media (min-width: 800px) {
+    form { grid-template-columns: 11rem 1fr 3rem 1fr; align-items: end; padding: 1.75rem; }
+    .quantity, output { grid-column: 1 / -1; }
+    .quantity { max-width: 20rem; }
+  }
+  section { margin-top: 2.75rem; }
+  section > p { margin-top: 0.3rem; color: var(--muted); }
+  .tables { display: grid; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); margin-top: 1.4rem; }
+  h3 { font-size: 1.15rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink); scroll-margin-top: calc(var(--bar) + 1rem); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--rule); }
+  li b { color: var(--ink); font-weight: 650; text-align: right; }
+</style>

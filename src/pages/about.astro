@@ -3,17 +3,17 @@ import Base from '../layouts/Base.astro';
 import { categories } from '../data/categories';
 import { site } from '../data/site';
 ---
-<Base title="About" description={`${site.name} explains engineering, artificial intelligence, clean energy, electric vehicles, robotics and engineering software in plain language.`}>
+<Base title="About" description={`${site.name} explains engineering, manufacturing, computing, robotics and engineering software in plain language.`}>
   <div class="column">
     <h1>About {site.name}</h1>
     <div class="prose">
-      <p>{site.name} explains how technology works, from motors, circuits and machines to artificial intelligence, electric cars and solar power. We write for students, working engineers and anyone curious about how things are built.</p>
+      <p>{site.name} explains how technology works, from motors, circuits and machines to computer chips, industrial robots and the software engineers use. We write for students, working engineers and anyone curious about how things are built.</p>
       <h2>What we cover</h2>
       <ul>{categories.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a>: {c.description}</li>)}</ul>
     </div>
   </div>
 </Base>
 <style>
-  .column { max-width: 46rem; margin-inline: auto; padding: 4rem var(--gutter) 0; }
+  .column { max-width: 46rem; margin-inline: auto; padding: 2.5rem var(--gutter) 0; }
   .prose { margin-top: 2rem; }
 </style>

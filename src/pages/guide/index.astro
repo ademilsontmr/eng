@@ -1,0 +1,51 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Icon from '../../components/Icon.astro';
+import Story from '../../components/Story.astro';
+import { guide } from '../../data/categories';
+import { glossary, slugOf } from '../../data/glossary';
+import { getArticles } from '../../lib/articles';
+const stories = (await getArticles()).filter((a) => a.data.guide).slice(0, 3);
+const featured = ['Torque', 'Stress', 'PLC', 'Fatigue', 'Semiconductor', 'Tolerance', 'Digital twin', 'Gear ratio', "Ohm's law", 'FEA', 'Actuator', 'Inverter'];
+const terms = featured.map((name) => {
+  const term = glossary.find((t) => t.term === name);
+  if (!term) throw new Error(`"${name}" is not in the glossary`);
+  return term;
+});
+---
+<Guide title="The Engineering Guide" description={guide.description}>
+  <ul class="sections" role="list">
+    {guide.topics.map((t) => (
+      <li>
+        <Icon name={t.slug} />
+        <h2><a href={t.href}>{t.name}</a></h2>
+        <p>{t.description}</p>
+      </li>
+    ))}
+  </ul>
+  <section>
+    <div class="head"><h2>How things work</h2><a href="/guide/how-things-work/" aria-label="See all of How Things Work">See all</a></div>
+    <div class="cards">{stories.map((a) => <Story article={a} />)}</div>
+  </section>
+  <section>
+    <div class="head"><h2>Words worth knowing</h2><a href="/guide/glossary/" aria-label="See the full glossary">See all {glossary.length}</a></div>
+    <ul class="terms" role="list">{terms.map((t) => <li><a href={`/guide/glossary/#${slugOf(t)}`}>{t.term}</a></li>)}</ul>
+  </section>
+</Guide>
+<style>
+  ul { list-style: none; margin: 0; padding: 0; }
+  section { margin-top: 2.75rem; }
+  .sections { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .sections li { position: relative; padding: 1.4rem 1.4rem 1.6rem; border: 1px solid var(--rule); border-radius: var(--round); background: #fff; }
+  .sections li:hover { border-color: var(--blue); }
+  .sections :global(svg) { width: 2.4rem; height: 2.4rem; color: var(--blue); }
+  .sections h2 { font-size: 1.35rem; margin-block: 0.7rem 0.35rem; }
+  .sections a { text-decoration: none; }
+  .sections a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
+  .sections li:hover a { color: var(--blue); }
+  .sections a:focus-visible { outline: none; }
+  .sections a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .terms { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .terms a { display: block; padding: 0.6rem 1rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; }
+  .terms a:hover { border-color: var(--blue); color: var(--blue); }
+</style>

@@ -1,0 +1,11 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Story from '../../components/Story.astro';
+import { guide } from '../../data/categories';
+import { getArticles } from '../../lib/articles';
+const { name, description } = guide.topics[0];
+const articles = (await getArticles()).filter((a) => a.data.guide);
+---
+<Guide title={name} description={description} section={name}>
+  <div class="cards">{articles.map((a) => <Story article={a} heading="h2" />)}</div>
+</Guide>

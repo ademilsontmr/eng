@@ -17,19 +17,41 @@ Create `src/content/articles/<category>/<slug>.md`. The path becomes the URL: `/
 
 ```yaml
 ---
-title: "How Solar Panels Generate Electricity"   # up to 70 characters
+title: "How CNC Machines Work"                   # up to 70 characters
 description: "One sentence for search results."   # 50 to 165 characters
-topic: solar-energy                               # a topic of that category
+topic: manufacturing-engineering                  # a topic of that category
 pubDate: 2027-01-05
 updatedDate: 2027-02-01                           # optional
+guide: true                                       # optional, also lists it in Guide > How Things Work
 draft: true                                       # optional, keeps it out of the build
+sources:                                          # optional, listed under the article
+  - title: "NIST: the original report"
+    url: https://example.com/report
+image:                                            # optional, see Illustrations
+  src: ../../../assets/illustrations/articles/how-cnc-machines-work.webp
+  alt: "What the image shows"
 ---
 ```
 
-The build fails if the category or topic does not exist. Do not use `topics` or a bare number as a slug. Covers are drawn automatically from the category and the slug.
+The build fails if the category or topic does not exist. Do not use `topics` or a bare number as a slug. An article without `image` uses its subcategory's illustration. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
+
+On the front page, a category gets its own section once it has three articles beyond the six at the top. A subcategory without articles has a page, but search engines are told to skip it until the first one is published.
 
 ## Where things live
 
-- `src/data/categories.ts`: categories, topics and colors
+- `src/data/categories.ts`: categories and topics
+- `src/data/author.ts`: author name, photo, bio and links
+- `src/data/icons.ts`: one icon per category and topic; a new topic needs one
+- `src/components/Logo.astro` and `public/favicon.svg`: the logo
+- `src/data/glossary.ts` and `src/data/units.ts`: content of the Guide's glossary and unit converter
 - `src/data/site.ts`: name, tagline, domain, articles per page
-- `src/lib/trace.ts`: the signal drawn for each category
+- `src/assets/illustrations/`: generated drawings, resized automatically at build
+
+## Illustrations
+
+All drawings come from code in `scripts/illustrations/`, so they share one angle, light, palette and line weight. Red marks only the main point of each drawing.
+
+- `iso.mjs`: the drawing kit
+- `engineering.mjs`, `technology.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
+- `articles.mjs`: drawings for single articles
+- `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one

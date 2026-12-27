@@ -1,8 +1,12 @@
 ---
 title: "How Wind Turbines Work"
 description: "From lift on the blades to power on the grid: how a wind turbine captures energy, and why wind speed matters more than anything else."
-topic: wind-energy
+topic: mechanical-engineering
 pubDate: 2026-12-27
+guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-wind-turbines-work.webp
+  alt: "Three wind turbines with dashed circles marking the area swept by their blades"
 ---
 
 A wind turbine does the opposite of a fan. A fan uses electricity to move air. A turbine uses moving air to turn a rotor, and the rotor drives a generator.

@@ -5,15 +5,12 @@ import { categories } from '../../../../data/categories';
 import { PAGE_SIZE } from '../../../../data/site';
 import { getArticles } from '../../../../lib/articles';
 
-// Topics without articles get no page, so search engines never see empty ones.
 export const getStaticPaths = (async ({ paginate }) => {
   const articles = await getArticles();
-  return categories.flatMap((category) => category.topics.flatMap((topic) => {
-    const own = articles.filter((a) => a.data.topic === topic.slug);
-    return own.length ? paginate(own, {
+  return categories.flatMap((category) => category.topics.flatMap((topic) =>
+    paginate(articles.filter((a) => a.data.topic === topic.slug), {
       params: { category: category.slug, topic: topic.slug }, props: { category, topic }, pageSize: PAGE_SIZE,
-    }) : [];
-  }));
+    })));
 }) satisfies GetStaticPaths;
 const { page, category, topic } = Astro.props;
 ---

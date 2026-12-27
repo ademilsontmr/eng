@@ -5,14 +5,28 @@ import { topicSlugs } from './data/categories';
 
 const articles = defineCollection({
   loader: glob({ pattern: '*/*.md', base: './src/content/articles' }),
-  schema: z.object({
-    title: z.string().max(70),
-    description: z.string().min(50).max(165),
-    topic: z.enum(topicSlugs as [string, ...string[]]),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().max(70),
+      description: z.string().min(50).max(165),
+      topic: z.enum(topicSlugs as [string, ...string[]]),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      // Also lists the article under Guide > How Things Work.
+      guide: z.boolean().default(false),
+      draft: z.boolean().default(false),
+      // Listed under the article, primary sources first.
+      sources: z.array(z.object({ title: z.string(), url: z.url().optional() })).default([]),
+      // Without an image, the article uses its topic's illustration.
+      image: z
+        .object({
+          src: image(),
+          alt: z.string().min(10),
+          // Only for third-party photos: shown under the image, as most free licenses require.
+          credit: z.object({ author: z.string(), license: z.string(), licenseUrl: z.url().optional(), source: z.url() }).optional(),
+        })
+        .optional(),
+    }),
 });
 
 export const collections = { articles };

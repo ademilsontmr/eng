@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import { categories, type Category } from '../data/categories';
 
 export type Article = CollectionEntry<'articles'>;
@@ -27,3 +28,15 @@ export const formatDate = (d: Date) =>
 
 export const readingMinutes = (a: Article) =>
   Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 220));
+
+const topicArt = import.meta.glob<ImageMetadata>('../assets/illustrations/topics/*.webp', { eager: true, import: 'default' });
+
+export function artOf(topic: string): ImageMetadata {
+  const art = topicArt[`../assets/illustrations/topics/${topic}.webp`];
+  if (!art) throw new Error(`No illustration for "${topic}". Add it to scripts/illustrations/build.mjs`);
+  return art;
+}
+
+/** The article's own image, or its topic's illustration. */
+export const imageOf = (a: Article) =>
+  a.data.image ?? { src: artOf(a.data.topic), alt: `Illustration of ${placeOf(a).topic.name.toLowerCase()}`, credit: undefined };

@@ -1,22 +1,19 @@
 ---
-// Topics turn into links once they have at least one published article.
-import { getArticles } from '../lib/articles';
+import Icon from './Icon.astro';
 import type { Category } from '../data/categories';
 interface Props { category: Category; current?: string }
 const { category, current } = Astro.props;
-const used = new Set((await getArticles()).map((a) => a.data.topic));
 ---
 <ul role="list">
   {category.topics.map((t) => (
-    <li>
-      {used.has(t.slug)
-        ? <a href={`/${category.slug}/topics/${t.slug}/`} aria-current={t.slug === current ? 'page' : undefined}>{t.name}</a>
-        : <span>{t.name}</span>}
-    </li>
+    <li><a href={t.href} aria-current={t.slug === current ? 'page' : undefined}><Icon name={t.slug} /><span>{t.name}</span></a></li>
   ))}
 </ul>
 <style>
   ul { list-style: none; padding: 0; margin: 0; }
-  span { color: var(--muted); }
-  a[aria-current] { font-weight: 700; text-decoration: none; }
+  a { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
+  a :global(svg) { color: var(--blue); }
+  a:hover { color: var(--blue); }
+  a:hover span { text-decoration: underline; }
+  a[aria-current] { font-weight: 700; color: var(--ink); }
 </style>

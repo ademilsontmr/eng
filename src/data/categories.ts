@@ -1,70 +1,51 @@
 // The site's whole taxonomy. Category slugs are the first URL segment;
 // topic slugs must be unique across all categories.
-// `color` draws on light backgrounds, `onDark` on the navy covers.
-const palette = {
-  blue: { color: '#1e63c6', onDark: '#8ab8ff' },
-  red: { color: '#d62839', onDark: '#ff7b86' },
-  navy: { color: '#0b2d5b', onDark: '#ffffff' },
-};
-
-const define = (slug: string, name: string, ink: keyof typeof palette, description: string, topics: [string, string][]) => ({
+const define = (slug: string, name: string, description: string, topics: [string, string, string][], folder = `/${slug}/topics/`) => ({
   slug,
+  href: `/${slug}/`,
   name,
-  ...palette[ink],
   description,
-  topics: topics.map(([slug, name]) => ({ slug, name })),
+  topics: topics.map(([slug, name, description]) => ({ slug, name, description, href: `${folder}${slug}/` })),
 });
 
 export const categories = [
-  define('engineering', 'Engineering', 'blue', 'How machines, circuits, structures and materials work, and how they are made.', [
-    ['mechanical-engineering', 'Mechanical Engineering'],
-    ['electrical-engineering', 'Electrical Engineering'],
-    ['civil-engineering', 'Civil Engineering'],
-    ['materials-engineering', 'Materials Engineering'],
-    ['manufacturing-engineering', 'Manufacturing Engineering'],
+  define('engineering', 'Engineering & Manufacturing', 'How machines, circuits, structures and materials work, and how they are made.', [
+    ['mechanical-engineering', 'Mechanical Engineering', 'Gears, hydraulics, engines and the mechanics behind moving machines.'],
+    ['electrical-engineering', 'Electrical Engineering', 'Motors, power, circuits and the systems that deliver electricity.'],
+    ['civil-engineering', 'Civil Engineering', 'Bridges, buildings, roads and the structures that hold them up.'],
+    ['materials-engineering', 'Materials Engineering', 'Metals, polymers, ceramics and composites, and how to choose between them.'],
+    ['manufacturing-engineering', 'Manufacturing Engineering', 'CNC machining, casting, forming and the processes that turn designs into parts.'],
   ]),
-  define('technology-ai', 'Technology & AI', 'red', 'The models, chips, data centers and defenses behind modern computing.', [
-    ['artificial-intelligence', 'Artificial Intelligence'],
-    ['machine-learning', 'Machine Learning'],
-    ['computer-hardware', 'Computer Hardware'],
-    ['semiconductors', 'Semiconductors'],
-    ['cloud-data-centers', 'Cloud Computing & Data Centers'],
-    ['cybersecurity', 'Cybersecurity'],
+  define('technology', 'Technology & Computing', 'The chips, computers, networks and models behind modern technology.', [
+    ['artificial-intelligence', 'Artificial Intelligence', 'How AI and machine learning work, and where engineers use them.'],
+    ['computer-hardware', 'Computer Hardware', 'Processors, graphics cards, memory and what sets them apart.'],
+    ['semiconductors', 'Semiconductors', 'Transistors, chip manufacturing and the materials that make them possible.'],
+    ['cloud-data-centers', 'Cloud & Data Centers', 'Cloud and edge computing, and the buildings and networks that run them.'],
+    ['cybersecurity', 'Cybersecurity', 'How systems are attacked and how to protect them, from office networks to factories.'],
   ]),
-  define('renewable-energy', 'Renewable Energy', 'navy', 'How clean power is generated, stored and moved through the grid.', [
-    ['solar-energy', 'Solar Energy'],
-    ['wind-energy', 'Wind Energy'],
-    ['hydropower', 'Hydropower'],
-    ['green-hydrogen', 'Green Hydrogen'],
-    ['battery-energy-storage', 'Battery Energy Storage'],
-    ['smart-grids', 'Smart Grids'],
-    ['energy-efficiency', 'Energy Efficiency'],
+  define('robotics-automation', 'Robotics & Automation', 'Robots, controllers and the systems that run modern factories.', [
+    ['industrial-robotics', 'Industrial Robotics', 'Types of industrial robots, how they move and the work they do.'],
+    ['factory-automation', 'Factory Automation', 'How automated production lines work, from sensors to conveyors.'],
+    ['plc-systems', 'PLC Systems', 'Programmable logic controllers: how they work and how to program them.'],
+    ['smart-manufacturing', 'Smart Manufacturing', 'Connected machines, industrial data and the digital factory.'],
   ]),
-  define('electric-vehicles', 'Electric Vehicles', 'blue', 'Batteries, motors, charging and the engineering of electric mobility.', [
-    ['electric-cars', 'Electric Cars'],
-    ['ev-batteries', 'EV Batteries'],
-    ['charging-technology', 'Charging Technology'],
-    ['hybrid-vehicles', 'Hybrid Vehicles'],
-    ['autonomous-vehicles', 'Autonomous Vehicles'],
-    ['ev-motors-powertrains', 'EV Motors & Powertrains'],
-    ['charging-infrastructure', 'Charging Infrastructure'],
-  ]),
-  define('robotics-automation', 'Robotics & Automation', 'red', 'Robots, controllers and sensors, from the single cell to the whole factory.', [
-    ['industrial-robotics', 'Industrial Robotics'],
-    ['factory-automation', 'Factory Automation'],
-    ['plc-control-systems', 'PLC & Control Systems'],
-    ['smart-manufacturing', 'Smart Manufacturing'],
-    ['industrial-iot', 'Industrial IoT'],
-    ['sensors-machine-vision', 'Sensors & Machine Vision'],
-  ]),
-  define('engineering-software', 'Engineering Software', 'navy', 'The tools engineers use to draw, simulate, build and check their work.', [
-    ['cad-software', 'CAD Software'],
-    ['cae-simulation', 'CAE & Simulation'],
-    ['bim-software', 'BIM Software'],
-    ['cam-software', 'CAM Software'],
-    ['engineering-tools', 'Engineering Tools'],
+  define('engineering-software', 'Engineering Software', 'The tools engineers use to draw, simulate, build and check their work.', [
+    ['cad-software', 'CAD Software', 'AutoCAD, SolidWorks and other tools for drawing and 3D modeling.'],
+    ['simulation-software', 'Simulation Software', 'Finite element analysis, fluid dynamics and tools such as MATLAB.'],
+    ['bim-software', 'BIM Software', 'Revit and other tools for modeling and managing buildings.'],
+    ['engineering-tools', 'Engineering Tools', 'Software comparisons and practical advice for choosing the right tool.'],
   ]),
 ];
+
+// Reference pages. Shown in the menus next to the categories, but articles are not filed here:
+// add `guide: true` to an article to list it under How Things Work.
+export const guide = define('guide', 'Guide', 'The basics of engineering in one place: how things work, unit conversions and the words engineers use.', [
+  ['how-things-work', 'How Things Work', 'Clear explanations of the machines and systems behind everyday technology.'],
+  ['unit-converter', 'Unit Converter', 'Convert metric and US units for length, pressure, torque, power and more.'],
+  ['glossary', 'Glossary', 'Engineering terms explained in plain language, from actuator to yield strength.'],
+], '/guide/');
+
+export const menu = [...categories, guide];
 
 export type Category = (typeof categories)[number];
 

@@ -1,8 +1,12 @@
 ---
 title: "How PLCs Work: Inside the Scan Cycle"
 description: "A programmable logic controller reads inputs, runs its program and updates outputs, over and over. Here is why that loop runs factories."
-topic: plc-control-systems
+topic: plc-systems
 pubDate: 2026-12-27
+guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-plcs-work.webp
+  alt: "A push button wired to a programmable logic controller, which is wired to an electric motor"
 ---
 
 A programmable logic controller, or PLC, is an industrial computer built to do one thing dependably: watch a machine and react to it. PLCs run conveyors, packaging lines, pumps and presses, often for many years at a time.

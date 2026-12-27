@@ -3,6 +3,10 @@ title: "CAD vs CAE vs CAM vs BIM: What Is the Difference?"
 description: "Four acronyms, four jobs: drawing a design, testing it, making it, and managing a whole building. See how the tools fit together."
 topic: engineering-tools
 pubDate: 2026-12-27
+guide: true
+image:
+  src: ../../../assets/illustrations/articles/cad-vs-cae-vs-cam-vs-bim.webp
+  alt: "Four tiles showing a technical drawing, a stress simulation, a part being machined and a building model"
 ---
 
 Engineering software comes with a lot of similar acronyms. The easiest way to tell them apart is to ask what question each one answers.

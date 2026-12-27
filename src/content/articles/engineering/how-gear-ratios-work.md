@@ -3,6 +3,10 @@ title: "How Gear Ratios Work: Torque, Speed and Efficiency"
 description: "A gear ratio trades speed for torque. Learn how to calculate one, how gear trains multiply ratios, and where the losses go."
 topic: mechanical-engineering
 pubDate: 2026-12-27
+guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-gear-ratios-work.webp
+  alt: "A small red gear with 12 teeth driving a large blue gear with 36 teeth, with arrows showing opposite rotation"
 ---
 
 An electric motor might spin happily at 3,000 revolutions per minute while the conveyor it drives needs only 100. Gears close that gap. They slow the shaft down, and in return they raise its turning force.

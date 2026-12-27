@@ -1,8 +1,12 @@
 ---
 title: "How Fast EV Charging Works"
 description: "Why DC fast chargers bypass the car's onboard charger, what limits charging power, and why the last 20% takes so long."
-topic: charging-technology
+topic: electrical-engineering
 pubDate: 2026-12-27
+guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-fast-ev-charging-works.webp
+  alt: "An electric car connected by a red cable to a DC fast-charging station"
 ---
 
 Every EV battery stores energy as direct current, but the grid delivers alternating current. Something has to convert one to the other. Where that conversion happens is the main difference between slow and fast charging.

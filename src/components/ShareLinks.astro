@@ -1,0 +1,47 @@
+---
+import { brandIcons } from '../data/icons';
+interface Props { title: string }
+const { title } = Astro.props;
+const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
+const text = encodeURIComponent(title);
+const links = [
+  { name: 'Share on WhatsApp', href: `https://wa.me/?text=${text}%20${url}`, line: true, icon: 'M3.5 20.5 4.8 16A8.7 8.7 0 1 1 8 19.3zM8.6 8.2c-.5 3 4.2 7.7 7.2 7.2l.6-1.7-2.2-1.2-1 .9c-1.1-.4-2.2-1.5-2.6-2.6l.9-1-1.2-2.2z' },
+  { name: 'Share on LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`, icon: brandIcons.linkedin },
+  { name: 'Share on Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${url}`, icon: brandIcons.facebook },
+  { name: 'Share on X', href: `https://x.com/intent/post?url=${url}&text=${text}`, icon: brandIcons.x },
+  { name: 'Share by email', href: `mailto:?subject=${text}&body=${url}`, line: true, icon: 'M2.5 5h19v14h-19zM2.5 6l9.5 7 9.5-7' },
+];
+---
+<div role="group" aria-label="Share this page">
+  {links.map((l) => (
+    <a href={l.href} aria-label={l.name} title={l.name} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+      <svg viewBox="0 0 24 24" class:list={{ line: l.line }} aria-hidden="true"><path d={l.icon} /></svg>
+    </a>
+  ))}
+  <button type="button" aria-label="Copy link" title="Copy link">
+    <svg viewBox="0 0 24 24" class="line" aria-hidden="true"><path d="M10 7H7a5 5 0 0 0 0 10h3M14 7h3a5 5 0 0 1 0 10h-3M8 12h8" /></svg>
+  </button>
+  <span role="status"></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[aria-label="Copy link"]').forEach((button) => {
+    const status = button.nextElementSibling!;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = 'Link copied';
+      } catch {
+        status.textContent = 'Copy the link from the address bar';
+      }
+      setTimeout(() => (status.textContent = ''), 2500);
+    });
+  });
+</script>
+<style>
+  div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin: 0.9rem 0 0 -0.7rem; }
+  a, button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  a:hover, button:hover { color: var(--blue); }
+  svg { width: 1.25rem; fill: currentColor; }
+  .line { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  span { font-size: 0.9rem; color: var(--muted); }
+</style>

@@ -1,0 +1,55 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { guide } from '../../data/categories';
+import { glossary, slugOf, type Term } from '../../data/glossary';
+import { getArticles, urlOf } from '../../lib/articles';
+const { name, description } = guide.topics[2];
+const articles = await getArticles();
+const articleOf = (t: Term) => {
+  if (!t.article) return;
+  const article = articles.find((a) => a.id === t.article);
+  if (!article) throw new Error(`Glossary term "${t.term}" links to a missing article: ${t.article}`);
+  return article;
+};
+const letters = [...new Set(glossary.map((t) => t.term[0].toUpperCase()))];
+const page = new URL('/guide/glossary/', Astro.site).href;
+const jsonLd = {
+  '@type': 'DefinedTermSet', name: 'Engineering Glossary', url: page,
+  hasDefinedTerm: glossary.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.text, url: `${page}#${slugOf(t)}` })),
+};
+---
+<Guide title="Engineering Glossary" description={description} section={name} jsonLd={jsonLd}>
+  <nav class="letters" aria-label="Letters">{letters.map((l) => <a href={`#letter-${l.toLowerCase()}`}>{l}</a>)}</nav>
+  {letters.map((l) => (
+    <section aria-labelledby={`letter-${l.toLowerCase()}`}>
+      <h2 id={`letter-${l.toLowerCase()}`}>{l}</h2>
+      <dl>
+        {glossary.filter((t) => t.term[0].toUpperCase() === l).map((t) => {
+          const article = articleOf(t);
+          return (
+            <div id={slugOf(t)}>
+              <dt>{t.term}</dt>
+              <dd>{t.text}{article && <> <span>Read more: <a href={urlOf(article)}>{article.data.title}</a></span></>}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+  ))}
+</Guide>
+<style>
+  .letters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .letters a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); font-weight: 650; text-decoration: none; }
+  .letters a:hover { border-color: var(--blue); color: var(--blue); }
+  section { display: grid; gap: 0.5rem 2rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  h2 { font-size: 2rem; color: var(--blue); }
+  h2, dl div { scroll-margin-top: calc(var(--bar) + 1rem); }
+  dl { margin: 0; max-width: 46rem; }
+  dl div { padding: 0.7rem 0.9rem; margin-inline: -0.9rem; border-radius: 10px; }
+  dl div:target { background: var(--tint); }
+  dt { color: var(--ink); font-size: 1.15rem; font-weight: 700; }
+  dd { margin: 0.2rem 0 0; font-size: 1.06rem; line-height: 1.6; }
+  dd span { display: block; margin-top: 0.3rem; font-size: 0.95rem; }
+  dd a { color: var(--blue); }
+  @media (min-width: 800px) { section { grid-template-columns: 4rem 1fr; } }
+</style>

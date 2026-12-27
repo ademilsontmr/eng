@@ -3,6 +3,10 @@ title: "AI vs Machine Learning vs Deep Learning"
 description: "Deep learning is a kind of machine learning, which is a kind of AI. Here is what separates the three and when each one fits."
 topic: artificial-intelligence
 pubDate: 2026-12-27
+guide: true
+image:
+  src: ../../../assets/illustrations/articles/ai-vs-machine-learning-vs-deep-learning.webp
+  alt: "Three stacked platforms: AI at the base, machine learning on it, and a deep neural network on top"
 ---
 
 The three terms are often used as if they were interchangeable. They are better understood as nested sets: deep learning sits inside machine learning, and machine learning sits inside artificial intelligence.

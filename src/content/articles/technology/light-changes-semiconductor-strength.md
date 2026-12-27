@@ -1,0 +1,48 @@
+---
+title: "Shine a Light on This Semiconductor and It Gets Stronger"
+description: "Violet light made zinc oxide crystals up to 2.2 times harder to deform, and changed how they bend. The cause lies in moving defects."
+topic: semiconductors
+pubDate: 2026-12-27T22:45:00Z
+sources:
+  - title: "University of Osaka: news release"
+    url: https://www.eurekalert.org/news-releases/1156840
+  - title: "Advanced Materials: the research paper"
+    url: https://doi.org/10.1002/adma.76168
+  - title: "Phys.org: coverage of the study"
+    url: https://phys.org/news/2026-12-semiconductors-deform.html
+---
+
+The strength of a part is normally settled in the factory. You choose the material, treat it, and live with the result. Researchers in Japan and China have shown an exception: a crystal whose strength depends on whether the light is on.
+
+## The experiment
+
+A team led by the University of Osaka, with Nagoya University and Tsinghua University, deformed small single crystals of zinc oxide, a common semiconductor. Some tests took place in darkness and others under light of different colors.
+
+Under violet light with a wavelength of 405 nanometers, crystals cut in one particular direction needed up to 2.2 times as much stress before they deformed permanently. For crystals cut in another direction, the light made no measurable difference.
+
+## Why direction matters
+
+Crystals do not bend like clay. Layers of atoms slide over one another, and they do so only along certain planes.
+
+Zinc oxide has a hexagonal structure. Picture a six-sided pencil. Layers can slip parallel to the flat end of the pencil, called basal slip, or parallel to its sides, called prismatic slip.
+
+The sliding is carried by dislocations, which are line-shaped faults in the atomic pattern. Move the fault and the layer shifts one step, much as you can move a heavy rug by pushing a wrinkle across it.
+
+Light made certain basal dislocations much harder to move. Prismatic slip hardly noticed.
+
+## Changing which plane gives way
+
+The most interesting result came from crystals cut so that both kinds of slip were about equally likely. In the dark, deformation began on the basal planes. With the light on, it began on the prismatic ones.
+
+So light changed not only *how strong* the crystal was but also *how* it failed. As deformation continued, both systems became active, which means the light decides which one goes first.
+
+## What it could be used for
+
+Light can be switched in an instant, aimed at one spot and applied without contact. The researchers suggest two uses:
+
+- **Manufacturing:** choose lighting that lets a brittle semiconductor deform more easily, so it cracks less while being shaped
+- **Use:** choose lighting that helps the finished part resist deformation
+
+There is also a warning here for test engineers. A strength value measured in the dark may be wrong for a part that works in the light, and the reverse is true as well.
+
+This is still laboratory science on crystals a few millimeters long. Whether other semiconductors behave the same way, and how the effect holds up in a real device, remains to be tested.

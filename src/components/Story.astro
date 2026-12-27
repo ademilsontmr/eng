@@ -1,0 +1,57 @@
+---
+// One article teaser. "lead" is the wide card that opens a page,
+// "card" is for grids, "row" for sidebars.
+import { Image } from 'astro:assets';
+import { formatDate, imageOf, placeOf, urlOf, type Article } from '../lib/articles';
+interface Props { article: Article; variant?: 'lead' | 'card' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean }
+const { article, variant = 'card', heading: Heading = 'h3', showTopic = true } = Astro.props;
+const { topic } = placeOf(article);
+const { title, description, pubDate } = article.data;
+const widths = { lead: [480, 800, 1200], card: [320, 480, 800], row: [120, 240] }[variant];
+const sizes = {
+  lead: '(min-width: 1280px) 610px, (min-width: 800px) 50vw, 100vw',
+  card: '(min-width: 1280px) 390px, (min-width: 640px) 45vw, 100vw',
+  row: '120px',
+}[variant];
+---
+<article class={variant}>
+  <Image src={imageOf(article).src} alt="" widths={widths} sizes={sizes} width={widths.at(-1)} loading={variant === 'lead' ? 'eager' : 'lazy'} fetchpriority={variant === 'lead' ? 'high' : 'auto'} />
+  <div>
+    <p class="meta">{showTopic && <b>{topic.name}</b>} <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></p>
+    <Heading><a href={urlOf(article)}>{title}</a></Heading>
+    {variant !== 'row' && <p class="standfirst">{description}</p>}
+  </div>
+</article>
+<style>
+  article { position: relative; }
+  img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--tint); }
+  a { text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  article:hover a { color: var(--blue); }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .meta { font-size: 0.88rem; color: var(--muted); }
+  .meta b { color: var(--red); font-weight: 650; margin-right: 0.35rem; }
+  time { white-space: nowrap; }
+
+  .lead, .card { background: #fff; border: 1px solid var(--rule); border-radius: var(--round); }
+  .lead a::after, .card a::after { border-radius: var(--round); }
+  .lead:hover, .card:hover { border-color: var(--blue); }
+  .lead img, .card img { border-radius: calc(var(--round) - 1px) calc(var(--round) - 1px) 0 0; }
+  .card div { padding: 1rem 1.15rem 1.4rem; }
+  .card h2, .card h3 { font-size: 1.25rem; margin-top: 0.4rem; }
+  .card .standfirst { margin-top: 0.45rem; }
+
+  .lead div { padding: 1.25rem 1.35rem 1.75rem; }
+  .lead h2, .lead h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; margin-top: 0.5rem; }
+  .lead .standfirst { font-size: 1.08rem; margin-top: 0.7rem; }
+  @media (min-width: 800px) {
+    .lead { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .lead img { height: 100%; border-radius: calc(var(--round) - 1px) 0 0 calc(var(--round) - 1px); }
+    .lead div { padding: 1.5rem 2rem; }
+  }
+
+  .row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.9rem; align-items: start; }
+  .row img { aspect-ratio: 4 / 3; border-radius: 6px; }
+  .row h2, .row h3 { font-size: 1.02rem; line-height: 1.25; margin-top: 0.15rem; }
+</style>

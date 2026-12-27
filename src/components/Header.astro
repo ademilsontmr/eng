@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import MobileMenu from './MobileMenu.astro';
+import TopicLinks from './TopicLinks.astro';
+import { menu } from '../data/categories';
+const section = Astro.url.pathname.split('/')[1];
+---
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/" aria-label="EngiScope home"><Logo /></a>
+    <form action="/search/" role="search">
+      <input type="search" name="q" aria-label="Search articles" placeholder="Search articles" autocomplete="off" />
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 20 20" /></svg></button>
+    </form>
+    <a class="find" href="/search/" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 20 20" /></svg>
+    </a>
+    <MobileMenu />
+  </div>
+  <nav aria-label="Categories">
+    <div class="wrap items">
+      {menu.map((c) => (
+        <div class="item">
+          <a href={c.href} aria-current={c.slug === section ? 'true' : undefined}><Icon name={c.slug} />{c.name}</a>
+          <div class="drop"><TopicLinks category={c} /></div>
+        </div>
+      ))}
+    </div>
+  </nav>
+</header>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--rule); }
+  .top { display: flex; align-items: center; gap: 0.6rem; height: var(--bar); }
+  .brand { display: flex; margin-right: auto; text-decoration: none; }
+  .find { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); }
+  .find:hover { color: var(--blue); border-color: var(--blue); }
+  .find svg, button svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  form, nav { display: none; }
+  @media (max-width: 1239px) { .brand :global(.logo) { height: 2.1rem; } }
+  @media (max-width: 349px) { .top { gap: 0.4rem; } .brand :global(.logo) { height: 1.75rem; } }
+
+  /* Wide screens: the logo row scrolls away and the category bar stays. */
+  @media (min-width: 1240px) {
+    header { --row: 5rem; top: calc(-1 * var(--row)); border-bottom: 0; }
+    .top { height: var(--row); }
+    .find { display: none; }
+    form { display: flex; width: 20rem; border: 1px solid #b9c6da; border-radius: 10px; }
+    form:focus-within { border-color: var(--blue); outline: 2px solid var(--blue); }
+    input { flex: 1; min-width: 0; height: 2.75rem; padding: 0 0 0 1rem; border: 0; outline: 0; background: none; font: inherit; color: var(--ink); }
+    input::placeholder { color: var(--muted); }
+    button { display: grid; place-items: center; width: 2.9rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+    button:hover { color: var(--blue); }
+
+    nav { display: block; background: var(--ink); }
+    .items { display: flex; gap: 0.25rem; height: var(--bar); }
+    .item { position: relative; }
+    .item:first-child { margin-left: -0.9rem; }
+    .item > a { display: flex; align-items: center; gap: 0.5rem; height: 100%; padding-inline: 0.9rem; border-block: 3px solid transparent; color: #fff; font-weight: 600; white-space: nowrap; text-decoration: none; }
+    .item > a :global(svg) { color: #9cc0f5; }
+    .item:hover > a, .item:focus-within > a { background: #164179; }
+    .item > a[aria-current] { border-bottom-color: #ff5a68; }
+    .item > a:focus-visible { outline-color: #fff; outline-offset: -4px; }
+    /* Hidden until hover or keyboard focus reaches the category */
+    .drop { position: absolute; left: 0; top: 100%; min-width: 17.5rem; padding: 0.5rem; background: #fff; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 var(--round) var(--round); box-shadow: 0 18px 30px -18px rgb(11 27 55 / 0.45); visibility: hidden; }
+    .item:hover .drop, .item:focus-within .drop { visibility: visible; }
+    .drop :global(a) { padding: 0.6rem 0.7rem; border-radius: 8px; color: var(--ink); font-weight: 550; }
+    .drop :global(a:hover) { background: var(--tint); color: var(--blue); text-decoration: none; }
+  }
+  /* The last menu has less room beside it */
+  @media (min-width: 1240px) and (max-width: 1339px) { .item:last-child .drop { min-width: 13rem; } }
+</style>

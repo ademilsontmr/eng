@@ -1,0 +1,12 @@
+---
+import { subjectIcons } from '../data/icons';
+/** The slug of a category or topic. */
+interface Props { name: string }
+const icon = subjectIcons[Astro.props.name];
+if (!icon) throw new Error(`No icon for "${Astro.props.name}". Add it to src/data/icons.ts`);
+---
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tone" d={icon[1]} /><path d={icon[0]} /></svg>
+<style>
+  svg { flex: none; width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tone { fill: currentColor; fill-opacity: 0.18; fill-rule: evenodd; stroke: none; }
+</style>

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search every EngiScope article and glossary term." noindex>
+  <div class="column">
+    <h1>Search</h1>
+    <form role="search">
+      <input type="search" name="q" aria-label="Search articles" placeholder="Try “battery” or “gear ratio”" autocomplete="off" />
+    </form>
+    <p id="status" role="status"></p>
+    <ol id="results" role="list"></ol>
+    <noscript><p>Search needs JavaScript. You can also browse the categories in the menu.</p></noscript>
+  </div>
+</Base>
+<script>
+  type Item = { url: string; title: string; description: string; topic: string; category: string; date: string; words: string };
+  const input = document.querySelector<HTMLInputElement>('.column input')!;
+  const list = document.querySelector<HTMLOListElement>('#results')!;
+  const status = document.querySelector<HTMLParagraphElement>('#status')!;
+  const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let index: Promise<Item[]> | undefined;
+
+  async function run() {
+    const query = input.value.trim();
+    history.replaceState(null, '', query ? `?q=${encodeURIComponent(query)}` : location.pathname);
+    const words = normalize(query).split(/\s+/).filter(Boolean);
+    if (!words.length) { list.replaceChildren(); status.textContent = ''; return; }
+    let items: Item[];
+    try {
+      index ??= fetch('/search.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+      items = await index;
+    } catch {
+      index = undefined;
+      status.textContent = 'Search could not load. Check your connection and try again.';
+      return;
+    }
+    if (query !== input.value.trim()) return;
+    // Every word must appear; words in the title count most.
+    const found = items
+      .map((item) => {
+        const title = normalize(item.title);
+        const all = normalize(`${item.title} ${item.topic} ${item.category} ${item.description} ${item.words}`);
+        return { item, score: words.every((w) => all.includes(w)) ? 1 + words.filter((w) => title.includes(w)).length : 0 };
+      })
+      .filter((r) => r.score)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 50);
+    status.textContent = found.length
+      ? `${found.length} ${found.length === 1 ? 'result' : 'results'} found`
+      : `Nothing found for “${query}”. Try a shorter or more general word.`;
+    list.replaceChildren(...found.map(({ item }) => {
+      const li = document.createElement('li');
+      const link = Object.assign(document.createElement('a'), { href: item.url, textContent: item.title });
+      const text = Object.assign(document.createElement('p'), { textContent: item.description });
+      const meta = Object.assign(document.createElement('p'), { textContent: [item.topic, item.date].filter(Boolean).join(', '), className: 'meta' });
+      li.append(link, text, meta);
+      return li;
+    }));
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', run);
+  input.form!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  run();
+  if (!input.value) input.focus();
+</script>
+<style>
+  .column { max-width: 48rem; margin-inline: auto; padding: 2.5rem var(--gutter) 0; min-height: 55vh; }
+  input { width: 100%; height: 3.25rem; margin-top: 1.25rem; padding-inline: 1rem; border: 1px solid #8fa1bb; border-radius: 4px; font: inherit; font-size: 1.15rem; color: var(--ink); }
+  #status { margin-top: 1rem; color: var(--muted); min-height: 1.5rem; }
+  ol { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  ol :global(li) { padding-block: 1.1rem; border-top: 1px solid var(--rule); }
+  ol :global(a) { font-size: 1.2rem; font-weight: 720; color: var(--ink); text-decoration: none; }
+  ol :global(a:hover) { color: var(--blue); text-decoration: underline; }
+  ol :global(.meta) { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+</style>
