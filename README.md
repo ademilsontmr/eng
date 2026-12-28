@@ -10,6 +10,7 @@ Engineering, Technology and the Future of Innovation. Static site built with [As
 | `npm run dev` | Local site at http://localhost:4321, drafts included |
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Serve the built site |
+| `node scripts/check-dist.mjs` | Check links, titles and share images of the built site |
 
 ## Adding an article
 
@@ -39,6 +40,10 @@ Each article should also have `keyPoints` (three short sentences, shown above th
 The build fails if the category or topic does not exist. Topics live at `/<category>/<topic>/`, so an article cannot use a topic's name or a bare number as its slug; the build checks the first. An article without `image` uses its subcategory's illustration. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
 
 On the front page, a category gets its own section once it has three articles beyond the six at the top. A subcategory without articles has a page, but search engines are told to skip it until the first one is published.
+
+## Publishing
+
+Cloudflare Pages builds `main`. A scheduled task writes new articles on its own: see `docs/automation.md`.
 
 ## Where things live
 

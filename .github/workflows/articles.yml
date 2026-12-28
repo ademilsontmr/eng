@@ -1,0 +1,53 @@
+# Receives an article from a claude/ branch, checks it, builds the whole site with it and puts it in main.
+# Cloudflare Pages then publishes main. A refused article changes nothing (docs/automation.md).
+name: New article
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["src/content/articles/**"]
+permissions:
+  contents: write
+concurrency: articles
+jobs:
+  accept:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Take only the new article from the branch
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          git diff --no-renames --name-status "$(git merge-base HEAD "$SHA")" "$SHA" > "$RUNNER_TEMP/changes"
+          cat "$RUNNER_TEMP/changes"
+          [ "$(wc -l < "$RUNNER_TEMP/changes")" -eq 1 ] || { echo "The branch must change exactly one file"; exit 1; }
+          file=$(sed -nE 's/^A\t(src\/content\/articles\/[a-z-]+\/[a-z0-9-]+\.md)$/\1/p' "$RUNNER_TEMP/changes")
+          [ -n "$file" ] || { echo "The change must be one new article"; exit 1; }
+          [ ! -e "$file" ] || { echo "This article is already on the site"; exit 1; }
+          git checkout "$SHA" -- "$file"
+          echo "FILE=$file" >> "$GITHUB_ENV"
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/article.mjs check "$FILE"
+      - name: Date it and build the whole site
+        run: |
+          node scripts/article.mjs stamp "$FILE" > "$RUNNER_TEMP/title"
+          npm run build
+          node scripts/check-dist.mjs
+      - name: Put it in main
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git reset -q && git add "$FILE"
+          { printf 'New article: '; cat "$RUNNER_TEMP/title"; } > "$RUNNER_TEMP/message"
+          git commit -qF "$RUNNER_TEMP/message"
+          git restore . && git pull -q --rebase origin main && git push origin HEAD:main
+          git push -q origin --delete "$BRANCH"

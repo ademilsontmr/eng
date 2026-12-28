@@ -1,0 +1,105 @@
+// Tools for the daily article (docs/article-routine.md):
+//   node scripts/article.mjs next          what the site has, and which topic comes next
+//   node scripts/article.mjs check <file>  every rule that the build does not check itself
+//   node scripts/article.mjs stamp <file>  sets the publication time to now and prints the title
+import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { categories, guide } from '../src/data/categories.ts';
+
+const FOLDER = 'src/content/articles/';
+const idOf = (file) => file.replaceAll('\\', '/').replace(FOLDER, '').replace(/\.md$/, '');
+function read(file) {
+  const [, head, body] = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+  if (!head) throw new Error(`${file}: the file must begin with a block between --- lines`);
+  return { id: idOf(file), head, body, ...parse(head) };
+}
+const all = () => globSync(FOLDER + '*/*.md').map(read);
+const [command, file] = process.argv.slice(2);
+
+if (command === 'next') {
+  const articles = all().sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+  const topics = categories.flatMap((c) => c.topics.map((t) => {
+    const own = articles.filter((a) => a.topic === t.slug);
+    return { category: c.slug, topic: t.slug, count: own.length, last: own[0] ? +new Date(own[0].pubDate) : 0 };
+  })).sort((a, b) => a.count - b.count || a.last - b.last);
+  const today = new Date().toISOString().slice(0, 10);
+  console.log(`Today (UTC): ${today}`);
+  console.log(`Articles published today: ${articles.filter((a) => new Date(a.pubDate).toISOString().startsWith(today)).length}`);
+  console.log('\nTopics, the ones that need an article first:');
+  for (const t of topics) console.log(`  ${t.category} / ${t.topic}: ${t.count}`);
+  console.log('\nArticles on the site, newest first:');
+  for (const a of articles) console.log(`  /${a.id}/ [${a.topic}] ${a.title}`);
+} else if (command === 'check') {
+  const problems = [], bad = (text) => problems.push(text);
+  if (!/^src\/content\/articles\/[a-z-]+\/[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(file ?? '')) bad('The file must be src/content/articles/<category>/<slug>.md, in lowercase letters, numbers and hyphens');
+  const a = read(file), text = a.body.trim(), others = all().filter((o) => o.id !== a.id);
+  const [folder, slug] = a.id.split('/');
+  const category = categories.find((c) => c.slug === folder);
+  if (!category) bad(`"${folder}" is not a category`);
+  else if (!category.topics.some((t) => t.slug === a.topic)) bad(`topic "${a.topic}" does not belong to ${folder}`);
+  if (slug.length > 60) bad('The slug is longer than 60 characters');
+
+  // Only these keys: a picture or a draft needs the owner
+  const known = ['title', 'description', 'topic', 'pubDate', 'guide', 'science', 'sources', 'keyPoints', 'faq'];
+  for (const k of Object.keys(parse(a.head))) if (!known.includes(k)) bad(`The key "${k}" is not allowed here`);
+  if (!a.title || a.title.length < 20 || a.title.length > 65) bad(`The title must have 20 to 65 characters (${a.title?.length})`);
+  if (!a.description || a.description.length < 110 || a.description.length > 160) bad(`The description must have 110 to 160 characters (${a.description?.length})`);
+  if (a.keyPoints?.length !== 3) bad('keyPoints needs exactly three sentences');
+  if (!(a.faq?.length >= 3 && a.faq.length <= 5) || a.faq.some((f) => !f.q?.endsWith('?') || !f.a)) bad('faq needs three to five questions with q (ending in a question mark) and a');
+  const hosts = new Set((a.sources ?? []).map((s) => URL.canParse(s.url) && new URL(s.url).protocol === 'https:' ? new URL(s.url).hostname.replace(/^www\./, '') : bad(`Source without a valid https address: ${s.title}`)));
+  if (!(a.sources?.length >= 2 && a.sources.length <= 8) || hosts.size < 2) bad('sources needs two to eight pages, from at least two different sites');
+
+  const words = [text, ...(a.faq ?? []).flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+  if (words < 800 || words > 1600) bad(`The article must have 800 to 1,600 words, counting the questions and answers (${words})`);
+  const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  if (headings.length < 5) bad(`The text needs at least five ## headings (${headings.length})`);
+  if (new Set(headings).size !== headings.length) bad('Two headings are equal');
+  if (/^# /m.test(text)) bad('Do not use a # heading: the title is already the h1');
+  if (/<\/?[a-z!]/i.test(a.head + text)) bad('HTML is not allowed, only Markdown');
+  if (/!\[/.test(text)) bad('Images are not allowed: the site draws them');
+  const everything = a.head + '\n' + text;
+  if (/[—–]/.test(everything)) bad('Do not use long dashes. Write a comma, a period or "to"');
+  if (/\b(as an ai|language model|this article was (written|generated)|in conclusion|delve|game.changer|ever-evolving|in today's (fast|world))\b/i.test(everything)) bad('The text has a filler phrase or talks about how it was written');
+
+  const pages = new Set(['/', '/about/', guide.href, ...guide.topics.map((t) => t.href), ...categories.flatMap((c) => [c.href, ...c.topics.map((t) => t.href)]),
+    ...others.map((o) => `/${o.id}/`), ...globSync('src/content/degrees/*.md').map((f) => `/guide/engineering-degrees/${f.split(/[\\/]/).pop().replace('.md', '')}/`)]);
+  const links = [...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]), internal = new Set();
+  for (const link of links) {
+    if (!link.startsWith('/')) { bad(`Outside links go in "sources", not in the text: ${link}`); continue; }
+    const page = link.split('#')[0];
+    if (pages.has(page)) internal.add(page); else bad(`There is no page ${page}`);
+  }
+  if (internal.size < 2) bad('The text needs links to at least two other pages of the site');
+
+  // Too close to something that is already there
+  const bag = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !/^(how|the|and|why|what|for|from|with|works?|are|explained|inside|does|into|its|you|your)$/.test(w)));
+  const mine = bag(a.title);
+  for (const o of others) {
+    const theirs = bag(o.title), same = [...mine].filter((w) => theirs.has(w)).length;
+    if (o.id.split('/')[1] === slug || (same > 1 && same / Math.min(mine.size, theirs.size) >= 0.75)) bad(`Too similar to /${o.id}/ (${o.title})`);
+  }
+  const sentences = new Set(others.flatMap((o) => o.body.split(/(?<=[.?!])\s+/)).filter((s) => s.length > 70));
+  for (const s of text.split(/(?<=[.?!])\s+/)) if (sentences.has(s)) bad(`This sentence is already in another article: ${s}`);
+
+  // A source that does not exist stops the article. One that only refuses robots does not.
+  await Promise.all((a.sources ?? []).filter((s) => URL.canParse(s.url)).map(async (s) => {
+    try {
+      const { status } = await fetch(s.url, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; link check)' } });
+      if (status === 404 || status === 410) bad(`Source not found (${status}): ${s.url}`);
+    } catch (e) {
+      if (e.cause?.code === 'ENOTFOUND') bad(`The site of this source does not exist: ${s.url}`);
+      else console.log(`Could not test ${s.url}`);
+    }
+  }));
+  if (problems.length) { console.log(problems.map((p) => `- ${p}`).join('\n')); process.exit(1); }
+  console.log(`OK: ${words} words, ${internal.size} internal links, ${a.sources.length} sources`);
+} else if (command === 'stamp') {
+  if (!existsSync(file)) throw new Error(`${file} does not exist`);
+  const source = readFileSync(file, 'utf8'), now = new Date().toISOString().slice(0, 19) + 'Z';
+  if (!/^pubDate: .+$/m.test(source)) throw new Error('The article has no pubDate');
+  writeFileSync(file, source.replace(/^pubDate: .+$/m, `pubDate: ${now}`));
+  console.log(read(file).title.replace(/[\r\n]+/g, ' '));
+} else {
+  console.log('Use: next, check <file> or stamp <file>');
+  process.exit(1);
+}
