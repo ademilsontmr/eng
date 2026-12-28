@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
-import circuitArt from '../assets/illustrations/articles/f1-circuits.webp';
 import { categories, type Category } from '../data/categories';
 
 export type Article = CollectionEntry<'articles'>;
@@ -20,8 +19,11 @@ export function placeOf(a: Article): { category: Category; topic: Category['topi
 /** Newest first. Drafts show in `npm run dev` only. */
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection('articles', (a) => import.meta.env.DEV || !a.data.draft);
+  const pictures = new Map<string, string>();
   for (const a of all) {
-    const { category } = placeOf(a);
+    const { category } = placeOf(a), twin = pictures.get(a.data.image.src.src);
+    if (twin) throw new Error(`${a.id}: uses the same picture as ${twin}. Each article needs its own, on the subject of its title`);
+    pictures.set(a.data.image.src.src, a.id);
     if (category.topics.some((t) => `${category.slug}/${t.slug}` === a.id)) throw new Error(`${a.id}: this address belongs to a topic`);
   }
   return all.sort((a, b) => +b.data.pubDate - +a.data.pubDate || a.id.localeCompare(b.id));
@@ -47,9 +49,5 @@ export function artOf(topic: string): ImageMetadata {
   return art;
 }
 
-/** Articles on Formula 1 circuits, whose address starts with "f1-", share one drawing. */
-export const isCircuit = (id: string) => id.split('/')[1].startsWith('f1-');
-
-/** The article's own image, the drawing of its series, or its topic's illustration. */
-export const imageOf = (a: Article) =>
-  a.data.image ?? (isCircuit(a.id) ? { src: circuitArt, alt: 'Illustration of a banked race track corner, cut open to show the layers under the asphalt', credit: undefined } : undefined) ?? { src: artOf(a.data.topic), alt: `Illustration of ${placeOf(a).topic.name.toLowerCase()}`, credit: undefined };
+/** The article's own picture. */
+export const imageOf = (a: Article) => a.data.image;

@@ -4,6 +4,9 @@ description: "Headers replace a shared exhaust manifold with separate tubes. Lea
 topic: mechanical-engineering
 pubDate: 2026-12-27T22:40:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-exhaust-headers-work.webp
+  alt: "Four curved tubes leaving an engine and joining in one collector, with a pulse of exhaust gas in red"
 sources:
   - title: "HowStuffWorks: exhaust headers"
     url: https://auto.howstuffworks.com/question172.htm

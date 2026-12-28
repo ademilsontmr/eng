@@ -4,6 +4,9 @@ description: "Bacteria exploring a maze of tiny channels can test many answers a
 topic: computer-hardware
 pubDate: 2026-12-27T22:35:00Z
 news: true
+image:
+  src: ../../../assets/illustrations/articles/bacteria-powered-computer.webp
+  alt: "Bacteria swimming through a maze of tiny channels on a chip, with one route to an exit marked in red"
 sources:
   - title: "Microsystems & Nanoengineering: the research paper"
     url: https://doi.org/10.1038/s41378-026-01341-x

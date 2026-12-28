@@ -4,6 +4,9 @@ description: "A new Siemens freight locomotive runs on overhead wires or its own
 topic: mechanical-engineering
 pubDate: 2026-12-27T22:31:00Z
 news: true
+image:
+  src: ../../../assets/illustrations/articles/dual-mode-locomotive-electric-diesel.webp
+  alt: "A locomotive with its red roof arm on an overhead wire that ends, and an open side that shows the diesel engine"
 sources:
   - title: "Siemens: press release of December 23, 2026"
     url: https://press.siemens.com/global/en/pressrelease/ell-opts-vectron-x-dual-mode-light-framework-agreement-60-locomotives

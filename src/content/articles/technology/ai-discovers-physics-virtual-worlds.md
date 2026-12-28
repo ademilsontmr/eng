@@ -5,6 +5,9 @@ topic: artificial-intelligence
 pubDate: 2026-12-27T22:37:00Z
 news: true
 science: true
+image:
+  src: ../../../assets/illustrations/articles/ai-discovers-physics-virtual-worlds.webp
+  alt: "An AI chip above 22 small worlds with different orbits, one of which has a hidden red mass"
 sources:
   - title: "arXiv: the DiscoverPhysics paper"
     url: https://arxiv.org/abs/2605.26087

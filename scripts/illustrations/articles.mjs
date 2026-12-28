@@ -1,5 +1,6 @@
 import { Scene, circle, curve, gear, lift, onX, onY, palette as c, range, rect } from './iso.mjs';
 import { controller } from './robotics.mjs';
+import { CAR_WIDTH as W, car } from './parts.mjs';
 import { beam, building } from './software.mjs';
 
 // 12-tooth gear driving a 36-tooth gear: a 3:1 ratio
@@ -49,20 +50,7 @@ export function evCharging() {
   s.box(-13, -4, 4, 4.4, 0, 0.6, c.steel); s.box(-12.5, -3.5, 3, 3.4, 0.6, 9.4, c.pale);
   s.panel(onY(-12.1, -0.09, 6, 2.2, 2.4), '#0d2f60'); s.panel([[-10.8, -0.08, 8.1], [-11.6, -0.08, 7], [-11.05, -0.08, 7], [-11.3, -0.08, 6.3], [-10.4, -0.08, 7.4], [-10.95, -0.08, 7.4]], '#ff5a68', 0);
   s.panel(onX(-9.49, -3, 1.6, 2.4, 3), '#4d8cf0');
-  // Car
-  s.shadow(lift(rect(-5.6, -2, 15, 5.4), 0), 0.75);
-  const W = 2.5, wheel = (x, y0, y1) => { s.solid(circle(x, 1.15, 1.15), y0, y1, c.navy, P); s.solid(circle(x, 1.15, 0.68), y1, y1 + 0.06, c.steel, P); };
-  for (const x of [-3, 6]) wheel(x, -W, -W + 0.8);
-  const body = [[-5.6, 1], [-4.4, 1], ...range(13).map((i) => { const a = Math.PI - (i * Math.PI) / 12; return [-3 + 1.4 * Math.cos(a), 1 + 1.4 * Math.sin(a)]; }), ...range(13).map((i) => { const a = Math.PI - (i * Math.PI) / 12; return [6 + 1.4 * Math.cos(a), 1 + 1.4 * Math.sin(a)]; }), [8.9, 1], [9.2, 2.3], [8.4, 3], [5, 3.5], [-5.2, 3.6], [-5.8, 3]];
-  s.solid(body, -W, W, c.blue, P);
-  const roof = [[-5, 3.6], [4.6, 3.5], [2, 5.4], [0.6, 5.7], [-2.2, 5.7], [-3.8, 5.1]];
-  s.solid(roof, -W + 0.35, W - 0.35, c.blue, P);
-  const g = '#0d2f60', y = W - 0.34;
-  s.panel([[-4, y, 3.75], [-0.9, y, 3.75], [-0.9, y, 5.4], [-2.1, y, 5.4], [-3.4, y, 4.9]], g); s.panel([[-0.5, y, 3.75], [3.7, y, 3.75], [1.7, y, 5.15], [0.5, y, 5.4], [-0.5, y, 5.4]], g);
-  const wind = (t, v) => [4.6 - 2.6 * t + 0.02, v, 3.5 + 1.9 * t + 0.02]; s.panel([wind(0.12, -1.8), wind(0.12, 1.8), wind(0.92, 1.6), wind(0.92, -1.6)], g);
-  s.line([[-0.7, W + 0.01, 3.5], [-0.7, W + 0.01, 1.4]], { opacity: 0.6 }); s.line([[2.9, W + 0.01, 3.4], [2.9, W + 0.01, 1.4]], { opacity: 0.6 });
-  s.panel([[8.5, 1.3, 2.95], [8.5, 2.3, 2.95], [9.1, 2.3, 2.45], [9.1, 1.3, 2.45]], '#ffffff'); s.panel([[8.5, -2.3, 2.95], [8.5, -1.3, 2.95], [9.1, -1.3, 2.45], [9.1, -2.3, 2.45]], '#ffffff');
-  for (const x of [-3, 6]) wheel(x, W - 0.8, W + 0.02);
+  car(s);
   // Cable and connector
   s.solid(circle(-4.7, 3, 0.42, 40), W, W + 0.12, c.pale, P); s.solid(circle(-4.7, 3, 0.3, 40), W + 0.1, W + 1.1, c.red, P);
   s.tube(curve([-10.6, 0, 4.4], [-10.4, 6, -1.6], [-5.2, 7.4, -1], [-4.7, W + 1.1, 3]), 0.24, c.red);

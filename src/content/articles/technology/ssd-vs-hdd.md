@@ -4,6 +4,9 @@ description: "One drive spins a magnetic disk and the other traps electrons in a
 topic: computer-hardware
 pubDate: 2026-12-28T02:21:35Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/ssd-vs-hdd.webp
+  alt: "An open hard drive with a spinning disk and a red arm, beside a solid-state drive with memory chips"
 sources:
   - title: "Backblaze: SSD drive stats, mid-year review of 2023"
     url: https://www.backblaze.com/blog/ssd-edition-2023-mid-year-drive-stats-review/

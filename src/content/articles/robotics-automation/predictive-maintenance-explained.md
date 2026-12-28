@@ -4,6 +4,9 @@ description: "Vibration, heat and oil can reveal a failing bearing weeks early. 
 topic: smart-manufacturing
 pubDate: 2026-12-27T23:35:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/predictive-maintenance-explained.webp
+  alt: "A machine whose motor turns a shaft through a red bearing, with a sensor wired to a screen where the vibration grows"
 sources:
   - title: "Pacific Northwest National Laboratory: maintenance approaches"
     url: https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches

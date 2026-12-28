@@ -1,6 +1,9 @@
-// Draws every illustration: node scripts/illustrations/build.mjs [name...]
+// Draws every illustration: node scripts/illustrations/build.mjs [name...] [--view]
+// --view also makes a PNG with the drawing as the article, a phone and a list show it.
 // Subcategory drawings are named after the topic slug, article drawings after the article.
-import { mkdirSync } from 'node:fs';
+// Every file in drawings/ is the drawing of one article and is found by its name: there is no list to edit.
+import { mkdirSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import * as aerospace from './aerospace.mjs';
@@ -58,10 +61,21 @@ const drawings = {
   'articles/f1-circuits': circuits.bankedCorner,
 };
 
+const folder = new URL('./drawings/', import.meta.url);
+for (const file of readdirSync(folder).filter((f) => f.endsWith('.mjs'))) drawings[`articles/${file.replace('.mjs', '')}`] = (await import(new URL(file, folder).href)).default;
+
 const out = fileURLToPath(new URL('../../src/assets/illustrations/', import.meta.url));
 for (const dir of ['topics', 'articles']) mkdirSync(out + dir, { recursive: true });
-const only = process.argv.slice(2);
-await Promise.all(Object.entries(drawings)
-  .filter(([name]) => !only.length || only.some((o) => name.endsWith(o)))
-  .map(([name, draw]) => sharp(Buffer.from(draw()), { limitInputPixels: false }).webp({ quality: 92 }).toFile(`${out}${name}.webp`)
-    .then((f) => console.log(name, `${f.width}x${f.height}`, `${Math.round(f.size / 1024)} KB`))));
+const only = process.argv.slice(2).filter((a) => a !== '--view'), view = process.argv.includes('--view');
+const wanted = Object.entries(drawings).filter(([name]) => !only.length || only.some((o) => name.endsWith(o)));
+if (!wanted.length) throw new Error(`There is no drawing called ${only.join(', ')}`);
+await Promise.all(wanted.map(async ([name, draw]) => {
+  const f = await sharp(Buffer.from(draw()), { limitInputPixels: false }).webp({ quality: 92 }).toFile(`${out}${name}.webp`);
+  console.log(name, `${f.width}x${f.height}`, `${Math.round(f.size / 1024)} KB`);
+  if (!view) return;
+  // The site shows 16:9, so a little of the top and bottom is cut
+  const at = async (width, left, top) => ({ input: await sharp(`${out}${name}.webp`).resize(width, Math.round((width * 9) / 16), { fit: 'cover' }).png().toBuffer(), left, top });
+  const file = `${tmpdir()}/${name.split('/').pop()}.png`;
+  await sharp({ create: { width: 1420, height: 540, channels: 3, background: '#ffffff' } }).composite([await at(960, 0, 0), await at(358, 1000, 0), await at(112, 1000, 240)]).png().toFile(file);
+  console.log(`  look at it: ${file}`);
+}));

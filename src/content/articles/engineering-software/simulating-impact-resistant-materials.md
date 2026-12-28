@@ -4,6 +4,9 @@ description: "NIST and the US Army simulated a tiny projectile hitting a polymer
 topic: simulation-software
 pubDate: 2026-12-27T22:44:00Z
 news: true
+image:
+  src: ../../../assets/illustrations/articles/simulating-impact-resistant-materials.webp
+  alt: "A small red projectile striking a thin sheet drawn as a computer mesh, with waves spreading from the impact"
 sources:
   - title: "NIST: announcement, via EIN Presswire"
     url: https://www.einnews.com/pr_news/960314014/nist-s-nanoscale-simulations-could-help-manufacturers-develop-stronger-materials-for-aerospace-body-armor-smartphones

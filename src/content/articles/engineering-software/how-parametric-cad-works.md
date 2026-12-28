@@ -4,6 +4,9 @@ description: "Change one dimension and the whole part updates, or falls apart. L
 topic: cad-software
 pubDate: 2026-12-27T23:31:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/topics/cad-software.webp
+  alt: "A 3D CAD part above the drawing it comes from, with one dimension marked in red"
 sources:
   - title: "Wikipedia: computer-aided design"
     url: https://en.wikipedia.org/wiki/Computer-aided_design

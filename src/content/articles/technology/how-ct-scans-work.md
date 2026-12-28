@@ -4,6 +4,9 @@ description: "A CT scanner turns X-ray shadows into slices of the body. See how 
 topic: health-technology
 pubDate: 2026-12-28T02:21:34Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-ct-scans-work.webp
+  alt: "The open ring of a CT scanner, with a red X-ray source sending a fan of rays through a person to the detectors"
 sources:
   - title: "NIBIB, US National Institutes of Health: computed tomography"
     url: https://www.nibib.nih.gov/science-education/science-topics/computed-tomography-ct

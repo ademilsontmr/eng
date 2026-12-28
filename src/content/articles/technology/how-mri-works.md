@@ -4,6 +4,9 @@ description: "An MRI scanner makes images without X-rays. Here is how a strong m
 topic: health-technology
 pubDate: 2026-12-27T23:00:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/topics/health-technology.webp
+  alt: "An MRI scanner with its table outside the tunnel and red receiver coils on it"
 sources:
   - title: "NIBIB, US National Institutes of Health: magnetic resonance imaging"
     url: https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri

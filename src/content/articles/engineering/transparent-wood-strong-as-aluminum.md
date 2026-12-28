@@ -5,6 +5,9 @@ topic: materials-engineering
 pubDate: 2026-12-27T22:36:00Z
 news: true
 science: true
+image:
+  src: ../../../assets/illustrations/articles/transparent-wood-strong-as-aluminum.webp
+  alt: "A block of balsa with its hollow tubes in view, and a clear curved film with a red ball visible through it"
 sources:
   - title: "Advanced Functional Materials: the research paper"
     url: https://doi.org/10.1002/adfm.79780

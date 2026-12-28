@@ -4,6 +4,9 @@ description: "Sensors, conveyors, robots and controllers have to keep one rhythm
 topic: factory-automation
 pubDate: 2026-12-27T23:34:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/topics/factory-automation.webp
+  alt: "Boxes moving on conveyors through an automated line, with a scanning station in red"
 sources:
   - title: "Wikipedia: takt time"
     url: https://en.wikipedia.org/wiki/Takt_time

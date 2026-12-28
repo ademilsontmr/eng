@@ -4,7 +4,13 @@ The scheduled task at claude.ai/code/routines follows this file. Change it here 
 
 You write one new article for engiscope.com (EngiScope), an independent English-language site that explains engineering, energy, technology, robotics and engineering software. The owner has authorized you to do this without asking questions. Nobody reviews the article before it goes live, so accuracy matters more than anything else.
 
-You deliver exactly one new file, `src/content/articles/<category>/<slug>.md`, in a `claude/` branch. A GitHub Action checks it, builds the site and puts it in `main`, and the site updates by itself a few minutes later. Never push to `main`, never open a pull request and never change any other file.
+You deliver exactly three new files in a `claude/` branch, all with the same `<slug>`:
+
+- `src/content/articles/<category>/<slug>.md`: the article
+- `scripts/illustrations/drawings/<slug>.mjs`: the drawing of its subject, in code (section 5)
+- `src/assets/illustrations/articles/<slug>.webp`: the picture that the drawing makes
+
+A GitHub Action checks them, builds the site and puts it in `main`, and the site updates by itself a few minutes later. Never push to `main`, never open a pull request and never change any other file.
 
 ## 1. Prepare
 
@@ -70,7 +76,7 @@ One article every five days, inside the seven, explains the engineering of the t
 - Include one short calculation or worked example that the reader can repeat, whenever the subject allows. Check it with a script. Say clearly when a value is only an example.
 - Say what the technology cannot do, or where it goes wrong.
 - Two to five links to other pages of this site, in the sentence where they help. The words of the link say where it goes.
-- No long dashes, no HTML, no images and no outside links in the text. Outside pages go in `sources`.
+- No long dashes, no HTML, no images and no outside links in the text. Outside pages go in `sources`. The only picture is the one in `image`.
 - Never use he, she, his or her for a real person. Repeat the name or the role.
 - Do not write about how the text was produced, and do not claim that anyone reviewed it.
 
@@ -85,6 +91,9 @@ pubDate: 2027-01-01T00:00:00Z     # any date: the robot writes the real one
 guide: true                       # only if it explains how something works
 science: true                     # only if it is about a scientific discovery
 news: true                        # only if it is news, for the News page
+image:                            # the article's own drawing, see section 5
+  src: ../../../assets/illustrations/articles/<slug>.webp
+  alt: "40 to 140 characters: what the picture shows, with a word of the title"
 sources:                          # two to eight pages, from at least two sites
   - title: "Organization: what the page is"
     url: https://example.org/page
@@ -96,16 +105,25 @@ faq:                              # three to five, answered with facts from the 
 ---
 ```
 
-The site draws the picture and the share image from the topic, so do not add an image.
+## 5. Draw the picture
 
-## 5. Check
+Every article has its own picture, and it shows the subject of the **title**, not the topic. A reader who sees only the picture should guess the title. An article on GPS shows satellites and a phone, not an airplane because its topic is aviation. The same picture is the one on the lists and in the share image.
+
+- **Choose the scene:** write one sentence that says which objects are in the picture and what happens between them, such as "four satellites, each with a clock, send signals to a phone". If that sentence would also fit another article of the same topic, it is too general: choose again. The Formula 1 articles also need a different scene each.
+- **Only what the article says:** the number of parts, the order and the shape must agree with the text. No logos, no brands, no real people, no flags, no words and no numbers.
+- **Draw it in code**, in `scripts/illustrations/drawings/<slug>.mjs`, with `export default function () { ... return s.render(); }`. Read `scripts/illustrations/iso.mjs` (the drawing kit) and `parts.mjs` (phone, car, padlock and other pieces) and two drawings of that folder, for example `how-gps-works.mjs` and `ssd-vs-hdd.mjs`. The reference is `bankedCorner` in `circuits.mjs` (picture `f1-circuits.webp`): look at it first and aim for its level. It is known at a glance, it is cut open to show how the thing works and it has fine detail. Import only from the files of `scripts/illustrations/`. Do not change those files or copy another drawing.
+- **Style:** one main object, large, on a floor, with few other things. Use the colors of `palette`. Red marks only the main point. Draw from back to front, because later shapes cover earlier ones. Leave the top left corner empty, for the logo.
+- **Make it and look at it:** run `npm run illustrations -- <slug> --view` and open the PNG that it names with the Read tool. It shows the picture as the article, a phone and a list show it. Check that nothing is cut, that no shape passes through another by mistake and that the subject is clear even in the smallest size. Fix it and look again, at least once. Do not deliver a picture that you have not looked at.
+- **Describe it** in `image.alt`: what is in the picture, in one sentence, naming the subject. Do not begin with "Illustration of".
+
+## 6. Check
 
 - Reread the article one fact at a time against the pages you opened. Fix or remove whatever does not match exactly. Do every calculation again.
 - Run `node scripts/article.mjs check <file>`. Fix every problem and run it again until it prints OK. Never edit the checkers.
-- Run `npm run build && node scripts/check-dist.mjs`. Then make sure with `git status` that only your article is new.
+- Run `npm run build && node scripts/check-dist.mjs`. Then make sure with `git status` that only your three files are new.
 
-## 6. Deliver
+## 7. Deliver
 
-- Create the branch `claude/article-<date>-<hour and minute>` (from `date -u +%Y-%m-%d-%H%M`) from `origin/main` with one commit that adds only your article. Check with `git diff --stat origin/main HEAD`. Commit message: `[CF-Pages-Skip] Article: <title>`. The prefix stops Cloudflare from building the branch. Push it and confirm that the push worked.
+- Create the branch `claude/article-<date>-<hour and minute>` (from `date -u +%Y-%m-%d-%H%M`) from `origin/main` with one commit that adds only your three files. Check with `git diff --stat origin/main HEAD`. Commit message: `[CF-Pages-Skip] Article: <title>`. The prefix stops Cloudflare from building the branch. Push it and confirm that the push worked.
 - Wait for the robot: every 60 seconds, up to 10 times, run `git fetch -q origin main && git cat-file -e origin/main:<file>`. If the file does not arrive, say so clearly.
-- Finish with a short report in Brazilian Portuguese: title, address, why the subject was chosen, the sources you opened, the internal links, the number of words and whether the article reached `main`. If you could not deliver, say exactly why in the first line.
+- Finish with a short report in Brazilian Portuguese: title, address, why the subject was chosen, the sources you opened, what the picture shows, the internal links, the number of words and whether the article reached `main`. If you could not deliver, say exactly why in the first line.

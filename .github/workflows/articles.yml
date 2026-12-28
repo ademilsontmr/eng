@@ -1,4 +1,4 @@
-# Receives an article from a claude/ branch, checks it, builds the whole site with it and puts it in main.
+# Receives an article and its drawing from a claude/ branch, checks them, builds the whole site with it and puts it in main.
 # Cloudflare Pages then publishes main. A refused article changes nothing (docs/automation.md).
 name: New article
 on:
@@ -21,18 +21,23 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      - name: Take only the new article from the branch
+      - name: Take only the new article and its drawing from the branch
         env:
           SHA: ${{ github.sha }}
         run: |
           git diff --no-renames --name-status "$(git merge-base HEAD "$SHA")" "$SHA" > "$RUNNER_TEMP/changes"
           cat "$RUNNER_TEMP/changes"
-          [ "$(wc -l < "$RUNNER_TEMP/changes")" -eq 1 ] || { echo "The branch must change exactly one file"; exit 1; }
           file=$(sed -nE 's/^A\t(src\/content\/articles\/[a-z-]+\/[a-z0-9-]+\.md)$/\1/p' "$RUNNER_TEMP/changes")
-          [ -n "$file" ] || { echo "The change must be one new article"; exit 1; }
+          [ "$(printf '%s\n' "$file" | grep -c .)" -eq 1 ] || { echo "The change must be one new article"; exit 1; }
           [ ! -e "$file" ] || { echo "This article is already on the site"; exit 1; }
-          git checkout "$SHA" -- "$file"
-          echo "FILE=$file" >> "$GITHUB_ENV"
+          slug=$(basename "$file" .md)
+          drawing="scripts/illustrations/drawings/$slug.mjs"
+          picture="src/assets/illustrations/articles/$slug.webp"
+          printf 'A\t%s\n' "$file" "$drawing" "$picture" | sort > "$RUNNER_TEMP/expected"
+          sort "$RUNNER_TEMP/changes" | cmp -s - "$RUNNER_TEMP/expected" || { echo "The branch must add exactly three files: $file, $drawing and $picture"; exit 1; }
+          git checkout "$SHA" -- "$file" "$drawing" "$picture"
+          { echo "FILE=$file"; echo "DRAWING=$drawing"; echo "PICTURE=$picture"; } >> "$GITHUB_ENV"
+      # The drawing's code is read by the check and never run here: the picture comes ready.
       - run: npm ci --no-audit --no-fund
       - run: node scripts/article.mjs check "$FILE"
       - name: Date it and build the whole site
@@ -46,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git reset -q && git add "$FILE"
+          git reset -q && git add "$FILE" "$DRAWING" "$PICTURE"
           { printf 'New article: '; cat "$RUNNER_TEMP/title"; } > "$RUNNER_TEMP/message"
           git commit -qF "$RUNNER_TEMP/message"
           git restore . && git pull -q --rebase origin main && git push origin HEAD:main

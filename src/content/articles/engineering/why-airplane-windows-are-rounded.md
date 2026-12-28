@@ -4,6 +4,9 @@ description: "Rounded corners keep stress from building up in the skin of an air
 topic: aviation-space
 pubDate: 2026-12-27T23:20:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/why-airplane-windows-are-rounded.webp
+  alt: "A section of an airliner cabin with rounded windows and red lines of stress flowing around one of them"
 sources:
   - title: "Wikipedia: de Havilland Comet, accidents and inquiry"
     url: https://en.wikipedia.org/wiki/De_Havilland_Comet

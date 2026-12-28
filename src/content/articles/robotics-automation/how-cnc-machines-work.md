@@ -4,6 +4,9 @@ description: "A CNC machine follows coordinates to cut metal within hundredths o
 topic: manufacturing-engineering
 pubDate: 2026-12-27T23:33:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/topics/manufacturing-engineering.webp
+  alt: "A CNC milling machine cutting a metal part with a red tool"
 sources:
   - title: "Wikipedia: history of numerical control"
     url: https://en.wikipedia.org/wiki/History_of_numerical_control

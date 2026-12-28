@@ -3,6 +3,9 @@ title: "How Zandvoort's Banked F1 Corners Were Built"
 description: "Two corners at Zandvoort tilt like a bowl. See how crews paved a 32% slope beside the sea in winter, layer by layer, and what the banking does to a car."
 topic: civil-engineering
 pubDate: 2026-12-28T10:56:24Z
+image:
+  src: ../../../assets/illustrations/articles/f1-circuits.webp
+  alt: "A red race car on a steeply banked corner, cut open to show the layers under the asphalt"
 sources:
   - title: "Cobouw: the paving of Zandvoort, told by the contractor VolkerWessels (in Dutch)"
     url: https://www.cobouw.nl/283218/volkerwessels-heeft-haar-grand-prix-allang-verreden

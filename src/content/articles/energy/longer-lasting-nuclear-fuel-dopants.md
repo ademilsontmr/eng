@@ -4,6 +4,9 @@ description: "Bigger grains help uranium fuel hold its gases. MIT modeling sugge
 topic: nuclear-energy
 pubDate: 2026-12-27T22:43:00Z
 news: true
+image:
+  src: ../../../assets/illustrations/articles/longer-lasting-nuclear-fuel-dopants.webp
+  alt: "A fuel pellet with its crystal grains in view and red chromium atoms along the boundaries between them"
 sources:
   - title: "MIT News: profile of the research"
     url: https://news.mit.edu/2026/mack-cleveland-using-computational-materials-science-engineer-higher-burnup-fuels-1215

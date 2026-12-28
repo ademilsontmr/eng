@@ -4,6 +4,9 @@ description: "Agents asked to optimize chip software wrote poems and planned a w
 topic: artificial-intelligence
 pubDate: 2026-12-27T22:41:00Z
 news: true
+image:
+  src: ../../../assets/illustrations/articles/openai-agents-wedding-goal-drift.webp
+  alt: "Small robots at a wedding on top of a computer chip, with a couple under an arch and a red heart"
 sources:
   - title: "OpenAI: full report on EIM-1"
     url: https://openai.com/index/surprising-agent-behavior-in-eim1/

@@ -6,7 +6,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import { categories, guide } from '../data/categories';
 import { site } from '../data/site';
-import { getArticles, isCircuit, placeOf } from './articles';
+import { getArticles, placeOf } from './articles';
 
 export interface Card { path: string; label: string; title: string; /** File under src/assets */ art: string }
 
@@ -40,14 +40,13 @@ const degreeArt: Record<string, string[]> = {
 };
 const artOfDegree = (id: string) => Object.entries(degreeArt).find(([, ids]) => ids.includes(id))?.[0] ?? topic('engineering-degrees');
 
-const illustrations = Object.keys(import.meta.glob('../assets/illustrations/articles/*.webp')).map((f) => f.split('/').pop()!.replace('.webp', ''));
-
 export async function getCards(): Promise<Card[]> {
   const articles = await getArticles();
-  // An article's own drawing is found through the file it names, since the image module only gives its final address.
+  // An article's picture is found through the file it names, since the image module only gives its final address.
   const own = (id: string) => {
-    const name = readFileSync(`src/content/articles/${id}.md`, 'utf8').match(/^\s+src:.*\/articles\/([\w-]+)\.webp/m)?.[1];
-    return name && illustrations.includes(name) ? drawn(name) : undefined;
+    const file = readFileSync(`src/content/articles/${id}.md`, 'utf8').match(/^\s+src: .*\/assets\/(\S+)$/m)?.[1];
+    if (!file) throw new Error(`${id}: the share image needs the picture of the article`);
+    return file;
   };
   const cover: Record<string, string> = { engineering: drawn('how-gear-ratios-work'), technology: topic('semiconductors'), 'robotics-automation': topic('industrial-robotics'), 'engineering-software': topic('cad-software'), energy: topic('solar-power') };
   return [
@@ -64,7 +63,7 @@ export async function getCards(): Promise<Card[]> {
     { path: guide.href, label: 'Guide', title: 'The Engineering Guide', art: topic('how-things-work') },
     ...guide.topics.map((t) => ({ path: t.href, label: 'Guide', title: t.name, art: topic(t.slug) })),
     ...(await getCollection('degrees')).map((d) => ({ path: `/guide/engineering-degrees/${d.id}/`, label: 'Engineering Degrees', title: `${d.data.name} Degree`, art: artOfDegree(d.id) })),
-    ...articles.map((a) => ({ path: `/${a.id}/`, label: placeOf(a).topic.name, title: a.data.title, art: own(a.id) ?? (isCircuit(a.id) ? drawn('f1-circuits') : topic(a.data.topic)) })),
+    ...articles.map((a) => ({ path: `/${a.id}/`, label: placeOf(a).topic.name, title: a.data.title, art: own(a.id) })),
   ];
 }
 
@@ -74,14 +73,18 @@ const logo = readFileSync('src/components/Logo.astro', 'utf8').match(/<svg[\s\S]
   .replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="276" height="50"').replace('class="text"', 'fill="#fff"').replace('class="accent"', 'fill="#9cc0f5"');
 
 // These fill their canvas from side to side, so they are drawn smaller to leave room for the title.
-const wide = new Set(['illustrations/home.webp', drawn('how-gear-ratios-work'), drawn('cad-vs-cae-vs-cam-vs-bim'), drawn('how-plcs-work'), drawn('how-wind-turbines-work'), drawn('f1-circuits'), ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation', 'solar-power', 'batteries-storage', 'nuclear-energy', 'electric-vehicles'].map(topic)]);
+const wide = new Set(['illustrations/home.webp', ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation', 'solar-power', 'batteries-storage', 'nuclear-energy', 'electric-vehicles'].map(topic)]);
+
+// Article drawings do too, except these.
+const narrow = new Set(['how-the-webb-telescope-works', 'how-fast-ev-charging-works', 'molten-salt-solar-plant-china', 'ai-vs-machine-learning-vs-deep-learning'].map(drawn));
+const isWide = (file: string) => wide.has(file) || (file.startsWith('illustrations/articles/') && !narrow.has(file));
 
 /** The drawing, faded into the card's background at its edges. */
 const art = new Map<string, Promise<Buffer>>();
 function artLayer(file: string) {
   if (!art.has(file)) art.set(file, (async () => {
     const photo = file.startsWith('authors/');
-    const [w, h] = photo ? [430, 430] : wide.has(file) ? [672, 420] : [800, 500];
+    const [w, h] = photo ? [430, 430] : isWide(file) ? [672, 420] : [800, 500];
     const mask = photo
       ? `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><circle cx="215" cy="215" r="215"/></svg>`
       : `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><radialGradient id="g"><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/></svg>`;
@@ -91,7 +94,7 @@ function artLayer(file: string) {
 }
 
 export async function drawCard({ label, title, art: file }: Card) {
-  const small = wide.has(file);
+  const small = isWide(file);
   const size = small ? (title.length > 24 ? 43 : title.length > 17 ? 46 : 52) : title.length > 58 ? 44 : title.length > 40 ? 50 : title.length > 24 ? 56 : 62;
   const div = (style: object, children: unknown) => ({ type: 'div', props: { style, children } });
   const text = await satori(div({ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: small ? 535 : 560, height: H, paddingLeft: 64, paddingTop: 40, fontFamily: 'Montserrat' }, [

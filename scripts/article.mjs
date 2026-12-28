@@ -2,7 +2,8 @@
 //   node scripts/article.mjs next          what the site has, and which topic comes next
 //   node scripts/article.mjs check <file>  every rule that the build does not check itself
 //   node scripts/article.mjs stamp <file>  sets the publication time to now and prints the title
-import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import sharp from 'sharp';
 import { parse } from 'yaml';
 import { categories, guide } from '../src/data/categories.ts';
 
@@ -19,6 +20,41 @@ const DEEP = 1500, isDeep = (a) => Boolean(a.guide) && wordsOf(a) >= DEEP;
 /** The article on Formula 1 circuits, every five days, is told apart by its address. */
 const isCircuit = (a) => a.id.split('/')[1].startsWith('f1-'), EVERY = 5;
 const all = () => globSync(FOLDER + '*/*.md').map(read);
+const stem = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => (w.length > 2 || /\d/.test(w)) && !/^(how|the|and|why|what|for|from|with|works?|are|explained|inside|does|into|its|you|your|one|two|before|after|that|this|which)$/.test(w)).map((w) => w.slice(0, 5)));
+const ART = 'src/assets/illustrations/';
+/** How different two pictures are, from 0 (the same) upwards. */
+const small = (f) => sharp(f).resize(64, 40, { fit: 'fill' }).removeAlpha().raw().toBuffer();
+const distance = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+/** The picture must be the article's own, drawn for its title: not the one of the topic or of another article. */
+async function pictureProblems(a) {
+  const slug = a.id.split('/')[1], webp = `${ART}articles/${slug}.webp`, drawing = `scripts/illustrations/drawings/${slug}.mjs`, bad = [];
+  const { src, alt, ...rest } = a.image ?? {};
+  if (!a.image) return [`The article has no picture of its own. Draw the subject of the title in ${drawing} and add "image" (section 5 of docs/article-routine.md)`];
+  if (src !== `../../../assets/illustrations/articles/${slug}.webp`) bad.push(`image.src must be ../../../assets/illustrations/articles/${slug}.webp, a drawing made for this article`);
+  if (Object.keys(rest).length) bad.push('image takes only src and alt');
+  if (typeof alt !== 'string' || alt.length < 40 || alt.length > 140) bad.push(`image.alt must have 40 to 140 characters (${alt?.length ?? 0})`);
+  else {
+    if (/^(an? |the )?(illustration|image|picture|drawing)\b/i.test(alt)) bad.push('image.alt must say what the picture shows, without "Illustration of"');
+    const words = stem(alt);
+    if (![...stem(a.title)].some((w) => [...words].some((o) => o.startsWith(w) || w.startsWith(o)))) bad.push('image.alt has no word of the title. The picture must show the subject of the title, and alt must name it');
+  }
+  if (!existsSync(drawing)) bad.push(`The drawing is missing: ${drawing}`);
+  else {
+    const code = readFileSync(drawing, 'utf8');
+    if (!/^export default function/m.test(code)) bad.push(`${drawing} must have "export default function ()"`);
+    if ([...code.matchAll(/\bfrom\s*['"]([^'"]+)['"]/g)].some((m) => !/^\.\.\/[a-z]+\.mjs$/.test(m[1])) || /\bimport\s*(\(|['"])|\b(process|globalThis|require|eval|Function|fetch|constructor)\b/.test(code)) bad.push(`${drawing} may only draw: import from ../iso.mjs, ../parts.mjs and the other drawing files, and nothing else`);
+    if (/<text|<image/i.test(code)) bad.push('No words and no photos inside the drawing');
+  }
+  if (!existsSync(webp)) return [...bad, `The picture is missing: run npm run illustrations -- ${slug}`];
+  const { format, width, height } = await sharp(webp).metadata();
+  if (format !== 'webp' || width !== 1600 || height !== 1000 || statSync(webp).size > 600e3) bad.push(`${webp} must be the file that npm run illustrations writes: WebP, 1600 x 1000`);
+  const mine = await small(webp);
+  for (const other of globSync(`${ART}**/*.webp`).map((f) => f.replaceAll('\\', '/')).filter((f) => f !== webp))
+    if (distance(mine, await small(other)) < SAME) bad.push(`The picture is almost the same as ${other}. Draw the subject of this title`);
+  return bad;
+}
+// The two closest of the first 63 drawings are 12 apart
+const SAME = 6;
 const [command, file] = process.argv.slice(2);
 
 if (command === 'next') {
@@ -52,8 +88,8 @@ if (command === 'next') {
   else if (!category.topics.some((t) => t.slug === a.topic)) bad(`topic "${a.topic}" does not belong to ${folder}`);
   if (slug.length > 60) bad('The slug is longer than 60 characters');
 
-  // Only these keys: a picture or a draft needs the owner
-  const known = ['title', 'description', 'topic', 'pubDate', 'guide', 'science', 'news', 'sources', 'keyPoints', 'faq'];
+  // Only these keys: a draft needs the owner
+  const known = ['title', 'description', 'topic', 'pubDate', 'guide', 'science', 'news', 'image', 'sources', 'keyPoints', 'faq'];
   for (const k of Object.keys(parse(a.head))) if (!known.includes(k)) bad(`The key "${k}" is not allowed here`);
   if (!a.title || a.title.length < 20 || a.title.length > 65) bad(`The title must have 20 to 65 characters (${a.title?.length})`);
   if (!a.description || a.description.length < 110 || a.description.length > 160) bad(`The description must have 110 to 160 characters (${a.description?.length})`);
@@ -61,6 +97,8 @@ if (command === 'next') {
   if (!(a.faq?.length >= 3 && a.faq.length <= 5) || a.faq.some((f) => !f.q?.endsWith('?') || !f.a)) bad('faq needs three to five questions with q (ending in a question mark) and a');
   const hosts = new Set((a.sources ?? []).map((s) => URL.canParse(s.url) && new URL(s.url).protocol === 'https:' ? new URL(s.url).hostname.replace(/^www\./, '') : bad(`Source without a valid https address: ${s.title}`)));
   if (!(a.sources?.length >= 2 && a.sources.length <= 8) || hosts.size < 2) bad('sources needs two to eight pages, from at least two different sites');
+
+  for (const p of await pictureProblems(a)) bad(p);
 
   const words = wordsOf(a), most = a.guide ? 2200 : 1600;
   if (words < 800 || words > most) bad(`The article must have 800 to ${most} words, counting the questions and answers (${words})`);
@@ -71,7 +109,7 @@ if (command === 'next') {
   if (new Set(headings).size !== headings.length) bad('Two headings are equal');
   if (/^# /m.test(text)) bad('Do not use a # heading: the title is already the h1');
   if (/<\/?[a-z!]/i.test(a.head + text)) bad('HTML is not allowed, only Markdown');
-  if (/!\[/.test(text)) bad('Images are not allowed: the site draws them');
+  if (/!\[/.test(text)) bad('No images in the text: the only one goes in "image"');
   const everything = a.head + '\n' + text;
   if (/[—–]/.test(everything)) bad('Do not use long dashes. Write a comma, a period or "to"');
   if (/\b(as an ai|language model|this article was (written|generated)|in conclusion|delve|game.changer|ever-evolving|in today's (fast|world))\b/i.test(everything)) bad('The text has a filler phrase or talks about how it was written');

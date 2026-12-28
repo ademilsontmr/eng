@@ -4,6 +4,9 @@ description: "The first HBM4E stacks hold 32 GB and run above 16 Gbps per pin. H
 topic: semiconductors
 pubDate: 2026-12-27T22:48:00Z
 news: true
+image:
+  src: ../../../assets/illustrations/articles/sk-hynix-hbm4e-mass-production.webp
+  alt: "Memory stacks around a processor, one of them opened to show its eight layers with one in red"
 sources:
   - title: "SK hynix: announcement of HBM4E mass production"
     url: https://news.skhynix.com/en/mass-production-hbm4e/

@@ -4,6 +4,9 @@ description: "Passkeys replace passwords with a pair of cryptographic keys. See 
 topic: cybersecurity
 pubDate: 2026-12-28T01:13:03Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-passkeys-work.webp
+  alt: "A passkey drawn as a red key above a phone, pointing at the real web page and not at the faded copy beside it"
 sources:
   - title: "W3C: Web Authentication (WebAuthn) Level 3"
     url: https://www.w3.org/TR/webauthn-3/

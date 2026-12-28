@@ -5,6 +5,9 @@ topic: artificial-intelligence
 pubDate: 2026-12-27T22:34:00Z
 news: true
 science: true
+image:
+  src: ../../../assets/illustrations/articles/ai-riemann-hypothesis-proof-lean.webp
+  alt: "White points lined up on one straight red line, in front of pages of computer code with a check mark"
 sources:
   - title: "ScienceDaily: article by Melissa Lee, from The Conversation"
     url: https://www.sciencedaily.com/releases/2026/12/261220235615.htm

@@ -5,6 +5,9 @@ topic: semiconductors
 pubDate: 2026-12-27T22:45:00Z
 news: true
 science: true
+image:
+  src: ../../../assets/illustrations/articles/light-changes-semiconductor-strength.webp
+  alt: "A six-sided crystal pressed between two plates, with red arrows for the force and a lamp shining violet light on it"
 sources:
   - title: "University of Osaka: news release"
     url: https://www.eurekalert.org/news-releases/1156840

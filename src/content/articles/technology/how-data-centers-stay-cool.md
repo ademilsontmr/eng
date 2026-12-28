@@ -4,6 +4,9 @@ description: "Every watt a server uses becomes heat. Here is how data centers re
 topic: cloud-data-centers
 pubDate: 2026-12-27T23:30:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-data-centers-stay-cool.webp
+  alt: "Two rows of servers with cool air entering at the front in white, hot air leaving at the back in red and a cooling unit"
 sources:
   - title: "Lawrence Berkeley National Laboratory: US data center energy usage report, 2025 update"
     url: https://escholarship.org/uc/item/33m6w3x0

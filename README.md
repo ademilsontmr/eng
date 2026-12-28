@@ -30,7 +30,7 @@ draft: true                                       # optional, keeps it out of th
 sources:                                          # optional, listed under the article
   - title: "NIST: the original report"
     url: https://example.com/report
-image:                                            # optional, see Illustrations
+image:                                            # its own picture, see Illustrations
   src: ../../../assets/illustrations/articles/how-cnc-machines-work.webp
   alt: "What the image shows"
 ---
@@ -38,7 +38,7 @@ image:                                            # optional, see Illustrations
 
 Each article should also have `keyPoints` (three short sentences, shown above the text) and `faq` (a list of `q` and `a`, shown below it and added to the page's structured data). Aim for more than 700 words, counting the questions and answers.
 
-The build fails if the category or topic does not exist. Topics live at `/<category>/<topic>/`, so an article cannot use a topic's name or a bare number as its slug; the build checks the first. An article without `image` uses its subcategory's illustration. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
+The build fails if the category or topic does not exist. Topics live at `/<category>/<topic>/`, so an article cannot use a topic's name or a bare number as its slug; the build checks the first. It also fails if an article has no `image` or uses the same one as another article. To use a third-party photo, add `credit` with `author`, `license`, `licenseUrl` and `source`; it is shown under the image.
 
 On the front page, a category gets its own section once it has three articles beyond the six at the top. A subcategory without articles has a page, but search engines are told to skip it until the first one is published.
 
@@ -63,5 +63,9 @@ All drawings come from code in `scripts/illustrations/`, so they share one angle
 
 - `iso.mjs`: the drawing kit
 - `guide.mjs`, `engineering.mjs`, `energy.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
-- `articles.mjs`: drawings for single articles
-- `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one
+- `drawings/<slug>.mjs`: one drawing per article, found by its name
+- `articles.mjs`, `circuits.mjs`: older drawings for single articles
+- `parts.mjs`: objects that several drawings use
+- `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one. Add `--view` to get a PNG with the sizes that the site uses
+
+The picture of an article shows the subject of its title, not only its category: someone who sees just the picture should guess the title. Section 5 of `docs/article-routine.md` says how to choose the scene, and `scripts/article.mjs check` refuses a new article without a picture of its own.

@@ -5,6 +5,9 @@ topic: materials-engineering
 pubDate: 2026-12-27T22:39:00Z
 news: true
 science: true
+image:
+  src: ../../../assets/illustrations/articles/flexible-nanoparticle-crystals.webp
+  alt: "Round nanoparticles, one of them red, held in an open arrangement by loose, wavy chains"
 sources:
   - title: "Nature Materials: the research paper"
     url: https://www.nature.com/articles/s41563-026-02787-0

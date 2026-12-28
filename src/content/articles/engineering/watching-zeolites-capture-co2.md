@@ -5,6 +5,9 @@ topic: materials-engineering
 pubDate: 2026-12-27T22:38:00Z
 news: true
 science: true
+image:
+  src: ../../../assets/illustrations/articles/watching-zeolites-capture-co2.webp
+  alt: "A crystal with six-sided pores and red and blue carbon dioxide molecules entering the widened one in the middle"
 sources:
   - title: "SciTechDaily: report on the study"
     url: https://scitechdaily.com/new-imaging-technique-reveals-what-happens-when-materials-capture-co2/

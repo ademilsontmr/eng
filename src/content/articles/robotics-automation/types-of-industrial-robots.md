@@ -4,6 +4,9 @@ description: "Articulated, SCARA, delta, Cartesian and collaborative robots each
 topic: industrial-robotics
 pubDate: 2026-12-27T23:36:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/types-of-industrial-robots.webp
+  alt: "Four industrial robots with red tools: an articulated arm, a Cartesian frame, a delta robot and a SCARA"
 sources:
   - title: "International Federation of Robotics: World Robotics 2026, executive summary (PDF)"
     url: https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf

@@ -4,6 +4,9 @@ description: "A nuclear reactor is a way to boil water with splitting atoms. See
 topic: nuclear-energy
 pubDate: 2026-12-28T02:21:33Z
 guide: true
+image:
+  src: ../../../assets/illustrations/topics/nuclear-energy.webp
+  alt: "A nuclear power station with red fuel rods visible inside the reactor building, a turbine hall and two cooling towers"
 sources:
   - title: "US Department of Energy: how does a nuclear reactor work?"
     url: https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work

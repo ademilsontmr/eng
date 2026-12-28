@@ -4,6 +4,9 @@ description: "A pipe that crosses a beam is cheap to move on a screen and expens
 topic: bim-software
 pubDate: 2026-12-27T23:32:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/topics/bim-software.webp
+  alt: "A building model separated floor by floor, with a red duct running through its structure"
 sources:
   - title: "NIST: cost analysis of inadequate interoperability in the US capital facilities industry (PDF)"
     url: https://nvlpubs.nist.gov/nistpubs/gcr/2004/NIST.GCR.04-867.pdf

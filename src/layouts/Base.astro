@@ -17,7 +17,7 @@ const { title, description = site.description, type = 'website', noindex = false
 // Search results cut titles at about 60 characters, so a long one goes without the site's name.
 const fullTitle = title ? (title.length > 52 ? title : `${title} | ${site.name}`) : site.homeTitle;
 // Cloudflare keeps these pictures for a week. Raise the number when a picture that already exists changes.
-const image = new URL(`${ogPath(noindex ? '/' : Astro.url.pathname)}?v=3`, Astro.site).href;
+const image = new URL(`${ogPath(noindex ? '/' : Astro.url.pathname)}?v=4`, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const footer = [
   { name: 'Topics', links: categories },

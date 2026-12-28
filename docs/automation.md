@@ -2,7 +2,7 @@
 
 ```
 Claude scheduled task (cloud) -> branch claude/article-... -> GitHub Action "New article"
-  checks the text, builds the whole site, checks the pages -> main -> Cloudflare Pages -> engiscope.com
+  checks the text and the picture, builds the whole site, checks the pages -> main -> Cloudflare Pages -> engiscope.com
 ```
 
 Nothing here needs a computer of ours to be on. Visitors only ever receive static files: no server, no database.
@@ -14,9 +14,11 @@ Nothing here needs a computer of ours to be on. Visitors only ever receive stati
 | Checks on the finished site | `scripts/check-dist.mjs` |
 | The robot that accepts articles | `.github/workflows/articles.yml` |
 
+- **The picture:** every article needs its own drawing, on the subject of its title. The writer draws it (`docs/article-routine.md`, section 5), and the article is refused if the picture is missing, is the one of its topic, is almost the same as another one or has a description without any word of the title. A program cannot tell whether the drawing is good, so the writer has to look at it before delivering.
+- **The task at claude.ai/code/routines** has its own short text, which must also allow the three files: the article, its drawing and its picture.
 - **An article is refused:** nothing changes on the site. The reason is in the Actions tab of the repository, and the branch stays there. Delete it after reading.
 - **Stop the articles:** pause the task at claude.ai/code/routines.
-- **Take an article down:** delete its file in `main`, along with any link to it.
+- **Take an article down:** delete its file in `main`, along with its drawing, its picture and any link to it.
 - **Go back to an earlier version:** Cloudflare > Pages project > Deployments > Rollback.
 
 ## Cloudflare Pages settings

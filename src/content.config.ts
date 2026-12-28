@@ -26,15 +26,13 @@ const articles = defineCollection({
       keyPoints: z.array(z.string()).default([]),
       // Shown under the text and in the page's structured data.
       faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
-      // Without an image, the article uses its topic's illustration.
-      image: z
-        .object({
-          src: image(),
-          alt: z.string().min(10),
-          // Only for third-party photos: shown under the image, as most free licenses require.
-          credit: z.object({ author: z.string(), license: z.string(), licenseUrl: z.url().optional(), source: z.url() }).optional(),
-        })
-        .optional(),
+      // Every article needs a picture of the subject in its title (README.md, Illustrations).
+      image: z.object({
+        src: image(),
+        alt: z.string().min(40),
+        // Only for third-party photos: shown under the image, as most free licenses require.
+        credit: z.object({ author: z.string(), license: z.string(), licenseUrl: z.url().optional(), source: z.url() }).optional(),
+      }),
     }),
 });
 

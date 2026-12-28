@@ -4,6 +4,9 @@ description: "How a phone finds its position from satellite clocks: the fourth s
 topic: aviation-space
 pubDate: 2026-12-28T12:10:14Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/how-gps-works.webp
+  alt: "Four satellites, each with a clock, sending radio signals to a phone whose map shows its position with a red pin"
 sources:
   - title: "GPS.gov: IS-GPS-200N, the GPS signal interface specification"
     url: https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf

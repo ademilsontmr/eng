@@ -5,8 +5,8 @@ topic: electric-vehicles
 pubDate: 2026-12-27T22:33:00Z
 news: true
 image:
-  src: ../../../assets/illustrations/topics/electric-vehicles.webp
-  alt: "The platform of an electric car, with a motor on each axle and one red module in its battery pack"
+  src: ../../../assets/illustrations/articles/byd-flash-charging-cold-weather.webp
+  alt: "An electric car covered in snow, connected by a thick red cable to a fast charger with a battery cabinet behind it"
 sources:
   - title: "BYD: flash charging and Blade Battery 2.0"
     url: https://media.byd.com/byd-breaksdown-finalbarriers-toelectrification-withblade-battery20-andflash-charging/?lang=eng

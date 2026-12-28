@@ -4,6 +4,9 @@ description: "The NSA wants national security systems to switch faster. What pos
 topic: cybersecurity
 pubDate: 2026-12-27T22:42:00Z
 guide: true
+image:
+  src: ../../../assets/illustrations/articles/post-quantum-cryptography-explained.webp
+  alt: "An open gray padlock being replaced by a closed red one, with a translucent quantum computer behind them"
 sources:
   - title: "NSA: press release of December 2, 2026"
     url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
