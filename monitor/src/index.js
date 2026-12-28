@@ -17,7 +17,7 @@ const HEAD = {
 
 const digest = async (s) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 
-/** Basic sign-in: any user name with the ADMIN_PASSWORD secret. Compares hashes in constant time. */
+/** Basic sign-in: the user "admin" (in any case) with the ADMIN_PASSWORD secret. Compares hashes in constant time. */
 async function allowed(header, password) {
   let given;
   try {
@@ -25,7 +25,8 @@ async function allowed(header, password) {
   } catch {
     return false;
   }
-  const [a, b] = await Promise.all([digest(given.slice(given.indexOf(":") + 1)), digest(password)]);
+  const colon = given.indexOf(":");
+  const [a, b] = await Promise.all([digest(given.slice(0, colon).toLowerCase() + given.slice(colon)), digest(`admin:${password}`)]);
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
