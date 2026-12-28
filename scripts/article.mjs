@@ -16,6 +16,8 @@ function read(file) {
 const wordsOf = (a) => [a.body, ...(a.faq ?? []).flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
 /** The deep How Things Work of the day is told apart by its length. */
 const DEEP = 1500, isDeep = (a) => Boolean(a.guide) && wordsOf(a) >= DEEP;
+/** The article on Formula 1 circuits, every five days, is told apart by its address. */
+const isCircuit = (a) => a.id.split('/')[1].startsWith('f1-'), EVERY = 5;
 const all = () => globSync(FOLDER + '*/*.md').map(read);
 const [command, file] = process.argv.slice(2);
 
@@ -32,8 +34,10 @@ if (command === 'next') {
   console.log(`Articles published today: ${articles.filter((a) => day(a.pubDate) === today).length}`);
   const now = articles.filter((a) => day(a.pubDate) === today), deep = now.filter(isDeep).length, news = now.filter((a) => a.news).length;
   console.log(`Deep How Things Work today: ${deep} of 1`);
+  const circuit = articles.find(isCircuit), since = circuit ? Math.round((Date.parse(today) - Date.parse(day(circuit.pubDate))) / 864e5) : EVERY;
+  console.log(`Formula 1 circuit: ${circuit ? `last one ${since} days ago (/${circuit.id}/), ` : 'none yet, '}${since >= EVERY ? 'due now' : `next in ${EVERY - since} days`}`);
   console.log(`News today: ${news} of 1 or 2`);
-  console.log(`This run: ${!deep ? 'write the deep How Things Work (section 2.1)' : !news ? 'look for news first' : 'an article that stays useful for years'}`);
+  console.log(`This run: ${!deep ? 'write the deep How Things Work (section 2.1)' : since >= EVERY ? 'write the Formula 1 circuit (section 2.2)' : !news ? 'look for news first' : 'an article that stays useful for years'}`);
   console.log('\nTopics, the ones that need an article first:');
   for (const t of topics) console.log(`  ${t.category} / ${t.topic}: ${t.count}`);
   console.log('\nArticles on the site, newest first:');
@@ -61,6 +65,7 @@ if (command === 'next') {
   const words = wordsOf(a), most = a.guide ? 2200 : 1600;
   if (words < 800 || words > most) bad(`The article must have 800 to ${most} words, counting the questions and answers (${words})`);
   if (isDeep(a) && a.sources?.length < 3) bad('A deep How Things Work needs at least three sources');
+  if (isCircuit(a) && !(a.sources?.length >= 3 && a.sources.some((s) => s.url?.startsWith('https://gridandlap.com/circuits/')))) bad('An article on a Formula 1 circuit needs at least three sources, one of them the page on https://gridandlap.com/circuits/');
   const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   if (headings.length < 5) bad(`The text needs at least five ## headings (${headings.length})`);
   if (new Set(headings).size !== headings.length) bad('Two headings are equal');

@@ -16,8 +16,8 @@ You deliver exactly one new file, `src/content/articles/<category>/<slug>.md`, i
 
 ## 2. Choose the subject
 
-- `node scripts/article.mjs next` shows what today still needs. Follow this order: first the deep How Things Work of the day (section 2.1), then news, then the other articles.
-- Take one of the first five topics of the list, the ones with fewest articles. The deep article and the news may use any topic.
+- `node scripts/article.mjs next` shows what today still needs. Follow this order: first the deep How Things Work of the day (section 2.1), then the Formula 1 circuit when it is due (section 2.2), then news, then the other articles.
+- Take one of the first five topics of the list, the ones with fewest articles. The deep article, the circuit and the news may use any topic.
 - Choose one specific question that people really search for and that no article answers yet. Use WebSearch to see what people ask. Prefer subjects that stay useful for years: how something works, how to choose between two things, what a term means in practice.
 - Every day needs one or two news articles, out of the seven. If there is none yet, look for one: recent, important for engineers and confirmed by the organization behind it. If today already has two, or nothing is confirmed, write an article that stays useful for years.
 - No rumors, politics, investment advice, medical advice, rankings of products you cannot test, or instructions for something dangerous or illegal, such as attacking systems or making weapons.
@@ -38,6 +38,20 @@ One article a day goes deeper than the others. It is the best page of the day: a
 - These are ingredients, not headings. Do not use the same order or the same headings every day.
 - 1,500 to 2,000 words, counting the questions and answers, with `guide: true` and at least three sources. The length comes from explaining more, never from repeating.
 - Before you deliver, read it as a curious 15-year-old and then as an engineer of that field. Rewrite every place where the first would get lost or the second would object.
+
+### 2.2 The Formula 1 circuit, every five days
+
+One article every five days, inside the seven, explains the engineering of the tracks where Formula 1 races or has raced. `node scripts/article.mjs next` says when it is due and which ones exist. It is about how a track is designed and built, not about races, drivers or results.
+
+- **Subject:** a circuit with a real construction problem, or one technology that many circuits share. Alternate between the two. Ideas: asphalt mixes and grip, laying and leveling the surface, banked corners, drainage, foundations on sand, marsh or reclaimed land, street circuits built and removed each year, kerbs, barriers and run-off areas, tunnels and bridges, floodlights, timing loops and cameras, simulation of a layout before it is built, resurfacing, and the FIA rules for a track.
+- **Choose the circuit** in the list of 78 at https://gridandlap.com/circuits/ and open its page there. Do not repeat a circuit or a technology that already has an article.
+- **Go into the construction:** the ground, the layers from the soil to the surface with their thickness and purpose, the machines and the order of the work, the tolerances, and why each choice was made. Explain what the cars do to the track: load, heat, braking and suction.
+- **Show one calculation** that the reader can repeat, such as the sideways force in a corner, the effect of banking or the volume of asphalt.
+- **Sources:** at least three. Prefer the FIA, the circuit, the engineering firm or contractor, the asphalt or barrier maker and scientific papers. One of them is the page of the circuit on Grid & Lap, for its map, length and turns, or the list of circuits when the subject is a technology. Give it the title "Grid & Lap: <what the page is> (same owner as EngiScope)". It never replaces an original source, and what it says about construction needs another one. That page often has a short section on how the circuit was built: do not copy or paraphrase it, go further than it does.
+- Dates, costs and thicknesses that only fan pages repeat stay out.
+- **Address:** the slug begins with `f1-`, such as `f1-zandvoort-banked-corners`. The task counts the five days by it. Topic: `civil-engineering`, or `materials-engineering` when the subject is the asphalt or another material.
+- Titles must differ in words from one circuit to the next, because the checker refuses similar ones.
+- Do not suggest that the site is official or connected to Formula 1 or the FIA.
 
 ## 3. Get the facts
 
