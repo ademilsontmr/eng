@@ -1,6 +1,6 @@
 // The site's whole taxonomy. Category slugs are the first URL segment and topic slugs the second.
 // Topic slugs must be unique across all categories. Every category has exactly five topics, and the
-// menu exactly five entries, so that each row on the site is full.
+// menu exactly six entries (three to a row on the front page), so that each row on the site is full.
 const define = (slug: string, name: string, description: string, topics: [string, string, string][], folder = `/${slug}/`) => ({
   slug,
   href: `/${slug}/`,
@@ -38,6 +38,13 @@ export const categories = [
     ['engineering-tools', 'Engineering Tools', 'Software comparisons and practical advice for choosing the right tool.'],
     ['cybersecurity', 'Cybersecurity', 'How systems are attacked and how to protect them, from office networks to factories.'],
   ]),
+  define('energy', 'Energy & Climate', 'How the world makes, stores and uses energy, from wind and sunlight to electric cars.', [
+    ['wind-power', 'Wind Power', 'Turbines on land and at sea, and the engineering that turns wind into electricity.'],
+    ['solar-power', 'Solar Power', 'Solar panels, solar towers and the plants that turn sunlight into electricity.'],
+    ['nuclear-energy', 'Nuclear Energy', 'Reactors, nuclear fuel and the engineering that keeps them safe.'],
+    ['electric-vehicles', 'Electric Vehicles', 'Electric cars, their motors and batteries, and how charging works.'],
+    ['batteries-storage', 'Batteries & Storage', 'How batteries and other systems keep energy for later, from cars to power grids.'],
+  ]),
 ];
 
 // Reference pages. Shown in the menus next to the categories, but articles are not filed here:
@@ -51,7 +58,7 @@ export const guide = define('guide', 'Guide', 'The basics of engineering in one 
 ], '/guide/');
 
 export const menu = [...categories, guide];
-for (const c of menu) if (menu.length !== 5 || c.topics.length !== 5) throw new Error(`The menu and "${c.name}" must have five entries each`);
+for (const c of menu) if (menu.length !== 6 || c.topics.length !== 5) throw new Error(`The menu needs six entries and "${c.name}" five topics`);
 
 /** Name and description of one of the guide's sections. */
 export function guideTopic(slug: string) {

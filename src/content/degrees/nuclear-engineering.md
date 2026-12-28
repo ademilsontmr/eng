@@ -71,7 +71,7 @@ You will also have conversations at family dinners. Many people have strong feel
 
 ## Neighboring degrees
 
-**Engineering physics** gives a wider base in modern physics. **Mechanical engineering** covers heat and machines. **Materials engineering** studies fuels and metals under radiation, as in our article on [longer-lasting nuclear fuel](/engineering/longer-lasting-nuclear-fuel-dopants/). **Physics** goes deeper into theory.
+**Engineering physics** gives a wider base in modern physics. **Mechanical engineering** covers heat and machines. **Materials engineering** studies fuels and metals under radiation, as in our article on [longer-lasting nuclear fuel](/energy/longer-lasting-nuclear-fuel-dopants/). **Physics** goes deeper into theory.
 
 ## A way to begin
 

@@ -19,7 +19,7 @@ const terms: Term[] = [
   { term: 'Creep', text: 'Slow, permanent stretching of a material under a steady load, even one below its yield strength. In metals it matters mostly at high temperature.' },
   { term: 'Degrees of freedom', text: 'The number of independent ways something can move. An object in space has six: three for position and three for rotation. That is why a robot arm needs at least six joints to place a tool at any position and angle within its reach.' },
   { term: 'Digital twin', text: 'A computer model of a real object or system that is kept up to date with data from it and can predict how it will behave. Many definitions also require information to flow back, so that the model helps to control the real thing.' },
-  { term: 'Direct current (DC)', text: 'Electric current that flows in one direction only. Batteries and solar panels supply it, and electronics run on it.', article: 'engineering/hornsea-3-offshore-wind-farm' },
+  { term: 'Direct current (DC)', text: 'Electric current that flows in one direction only. Batteries and solar panels supply it, and electronics run on it.', article: 'energy/hornsea-3-offshore-wind-farm' },
   { term: 'Ductility', text: 'How far a material can stretch before it breaks. Copper is ductile, which is why it can be drawn into thin wire.' },
   { term: 'Efficiency', text: 'Useful output divided by input, usually given as a percentage. A motor that takes in 1,000 W and delivers 900 W of mechanical power is 90% efficient.' },
   { term: 'Encryption', text: 'Scrambling data so that only someone with the right key can read it.', article: 'engineering-software/post-quantum-cryptography-explained' },

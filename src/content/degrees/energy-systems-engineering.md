@@ -76,4 +76,4 @@ If you would rather design a single device in detail, choose mechanical, electri
 
 Read your electricity meter at the same hour every evening for two weeks. Then try to explain the differences. What happened on the high day? What is still running at night when everyone is asleep?
 
-Turn off devices one by one and watch the meter. Many homes discover that a tenth of their consumption serves nobody. Finding it is energy engineering at its most basic, and it pays immediately. To see how large projects handle the evening problem, read about [storing sunlight in molten salt](/engineering/molten-salt-solar-plant-china/).
+Turn off devices one by one and watch the meter. Many homes discover that a tenth of their consumption serves nobody. Finding it is energy engineering at its most basic, and it pays immediately. To see how large projects handle the evening problem, read about [storing sunlight in molten salt](/energy/molten-salt-solar-plant-china/).

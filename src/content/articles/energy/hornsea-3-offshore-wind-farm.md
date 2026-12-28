@@ -1,11 +1,11 @@
 ---
 title: "Hornsea 3: Inside the World's Largest Offshore Wind Farm"
 description: "The 2.9 GW project has sent its first power to the UK. Why its turbines are so big, and why the electricity travels as direct current."
-topic: electrical-engineering
+topic: wind-power
 pubDate: 2026-12-27T22:32:00Z
 image:
-  src: ../../../assets/illustrations/articles/how-wind-turbines-work.webp
-  alt: "Three wind turbines with dashed circles marking the area swept by their blades"
+  src: ../../../assets/illustrations/topics/wind-power.webp
+  alt: "An offshore wind turbine with a red nacelle, standing on a foundation below the water"
 sources:
   - title: "Electrek: first power at Hornsea 3"
     url: https://electrek.co/2026/12/26/the-worlds-largest-offshore-wind-farm-just-generated-its-first-power/
@@ -85,4 +85,4 @@ The real figure will depend on the wind, maintenance and the grid's ability to t
 
 First power is a milestone, not the finish. Output will rise as more turbines are connected. An Ørsted investor presentation points to full operation in late 2027 or early 2028. The company says the farm will then produce enough for more than 3.3 million UK homes, on average over a year.
 
-To see what happens inside each machine, read [how wind turbines work](/engineering/how-wind-turbines-work/).
+To see what happens inside each machine, read [how wind turbines work](/energy/how-wind-turbines-work/).

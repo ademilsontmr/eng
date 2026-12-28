@@ -86,4 +86,4 @@ If your favorite part is discovering new molecules, a chemistry degree is probab
 
 ## How to prepare
 
-Take chemistry, physics and as much mathematics as you can. Cooking is better practice than it sounds: try to double a recipe, notice what goes wrong and work out why. For a real process that stores the sun's heat in tanks of salt, read about the [molten salt plant in Jilin](/engineering/molten-salt-solar-plant-china/).
+Take chemistry, physics and as much mathematics as you can. Cooking is better practice than it sounds: try to double a recipe, notice what goes wrong and work out why. For a real process that stores the sun's heat in tanks of salt, read about the [molten salt plant in Jilin](/energy/molten-salt-solar-plant-china/).

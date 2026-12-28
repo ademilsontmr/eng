@@ -54,9 +54,10 @@ const section = Astro.url.pathname.split('/')[1];
     button:hover { color: var(--blue); }
 
     nav { display: block; background: var(--ink); }
-    .items { display: flex; gap: 0.25rem; height: var(--bar); }
+    .items { display: flex; justify-content: space-between; height: var(--bar); }
     .item { position: relative; }
     .item:first-child { margin-left: -0.9rem; }
+    .item:last-child { margin-right: -0.9rem; }
     .item > a { display: flex; align-items: center; gap: 0.5rem; height: 100%; padding-inline: 0.9rem; border-block: 3px solid transparent; color: #fff; font-weight: 600; white-space: nowrap; text-decoration: none; }
     .item > a :global(svg) { color: #9cc0f5; }
     .item:hover > a, .item:focus-within > a { background: #164179; }
@@ -68,6 +69,7 @@ const section = Astro.url.pathname.split('/')[1];
     .drop :global(a) { padding: 0.6rem 0.7rem; border-radius: 8px; color: var(--ink); font-weight: 550; }
     .drop :global(a:hover) { background: var(--tint); color: var(--blue); text-decoration: none; }
   }
-  /* The last menu has less room beside it */
-  @media (min-width: 1240px) and (max-width: 1339px) { .item:last-child .drop { min-width: 13rem; } }
+  /* The last menus open towards the left, so they stay on the page */
+  @media (min-width: 1240px) { .item:nth-last-child(-n + 2) .drop { left: auto; right: 0; } }
+  @media (min-width: 1240px) and (max-width: 1299px) { .item > a { gap: 0.4rem; padding-inline: 0.6rem; } .item:first-child { margin-left: -0.6rem; } .item:last-child { margin-right: -0.6rem; } }
 </style>

@@ -1,7 +1,7 @@
 ---
 title: "How Wind Turbines Work"
 description: "From lift on the blades to power on the grid: how a wind turbine captures energy, and why wind speed matters more than anything else."
-topic: mechanical-engineering
+topic: wind-power
 pubDate: 2026-12-27
 guide: true
 image:
@@ -81,4 +81,4 @@ Most large turbines start generating at around 3 to 5 m/s (7 to 11 mph). Output 
 
 Because wind varies, a turbine's average output is well below its rated power. The ratio between the two is called the capacity factor, and it depends heavily on the site.
 
-For example, a 4 MW turbine with a capacity factor of 35% produces 4 × 8,760 hours × 0.35, or about 12,300 MWh a year. At sea, winds are stronger, which is one reason for projects such as [Hornsea 3](/engineering/hornsea-3-offshore-wind-farm/).
+For example, a 4 MW turbine with a capacity factor of 35% produces 4 × 8,760 hours × 0.35, or about 12,300 MWh a year. At sea, winds are stronger, which is one reason for projects such as [Hornsea 3](/energy/hornsea-3-offshore-wind-farm/).

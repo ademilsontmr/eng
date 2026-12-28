@@ -28,6 +28,7 @@ function pick(slug: string, count: number): { category: Category; stories: Artic
   return { category, stories: stories.slice(0, count) };
 }
 const engineering = pick('engineering', 3);
+const energy = pick('energy', 3);
 const technology = pick('technology', 5);
 const pair = [pick('robotics-automation', 3), pick('engineering-software', 3)];
 const jsonLd = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', '@id': abs('/#website'), name: site.name, url: abs('/'), description: site.description, inLanguage: 'en', publisher: { '@id': publisher['@id'] } }, { ...publisher, founder: person }] };
@@ -85,6 +86,13 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSit
         </section>
       ))}
     </div>
+    <section>
+      <div class="head">
+        <h2><a class="named" href={energy.category.href}><Icon name={energy.category.slug} />{energy.category.name}</a></h2>
+        <a href={energy.category.href} aria-label={`See all ${energy.category.name}`}>See all</a>
+      </div>
+      <div class="cards trio">{energy.stories.map((a) => <Story article={a} time />)}</div>
+    </section>
   </div>
 
   <section class="band">
@@ -132,12 +140,12 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSit
     .pair { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   }
 
-  .subjects { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .subjects { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(3, 1fr); }
   .subjects h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
   .subjects h3 a { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
   .subjects h3 a:hover { color: var(--blue); }
   .subjects :global(ul) { font-size: 0.95rem; }
   .subjects :global(li) { padding-block: 0.25rem; }
-  @media (max-width: 1139px) { .subjects { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
+  @media (max-width: 1139px) { .subjects { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 359px) { .subjects { grid-template-columns: 1fr; } }
 </style>

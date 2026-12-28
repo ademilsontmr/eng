@@ -1,11 +1,11 @@
 ---
 title: "BYD's 1,500 kW Chargers Take On Winter in China"
 description: "BYD has opened its 3,000th highway flash-charging station, in freezing Jilin. Why cold slows charging, and how the grid copes with 1.5 MW."
-topic: electrical-engineering
+topic: electric-vehicles
 pubDate: 2026-12-27T22:33:00Z
 image:
-  src: ../../../assets/illustrations/articles/how-fast-ev-charging-works.webp
-  alt: "An electric car connected by a red cable to a DC fast-charging station"
+  src: ../../../assets/illustrations/topics/electric-vehicles.webp
+  alt: "The platform of an electric car, with a motor on each axle and one red module in its battery pack"
 sources:
   - title: "BYD: flash charging and Blade Battery 2.0"
     url: https://media.byd.com/byd-breaksdown-finalbarriers-toelectrification-withblade-battery20-andflash-charging/?lang=eng
@@ -78,4 +78,4 @@ The 3,000 stations are only those beside highways. In March, BYD said it already
 
 BYD plans another 3,000 highway stations in 2027. For drivers, the open question is compatibility, since the highest speeds need a car and battery designed for them. An ordinary EV will charge only as fast as its own battery allows.
 
-For the basics, see [how fast EV charging works](/engineering/how-fast-ev-charging-works/).
+For the basics, see [how fast EV charging works](/energy/how-fast-ev-charging-works/).

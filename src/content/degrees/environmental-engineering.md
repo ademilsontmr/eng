@@ -83,4 +83,4 @@ If your interest is mainly in animals, plants or climate research, environmental
 
 ## How to prepare
 
-Take chemistry, biology and mathematics. Find out where your own water comes from and where it goes after the drain, since many treatment plants welcome visitors. For a project where an old polluted site was put to new use, read about the [solar farm on a coal ash dump](/engineering/solar-farm-on-coal-ash-dump/).
+Take chemistry, biology and mathematics. Find out where your own water comes from and where it goes after the drain, since many treatment plants welcome visitors. For a project where an old polluted site was put to new use, read about the [solar farm on a coal ash dump](/energy/solar-farm-on-coal-ash-dump/).

@@ -1,7 +1,7 @@
 ---
 title: "Building a Solar Farm on a Coal Ash Dump"
 description: "An 85 MW solar park in Romania stands on ash and slag from a closed coal plant. The ground itself was the main engineering problem."
-topic: civil-engineering
+topic: solar-power
 pubDate: 2026-12-27T22:46:00Z
 sources:
   - title: "The Diplomat Bucharest: Enevo completes Helios"

@@ -10,11 +10,11 @@ const jsonLd = {
   about: { ...person, description: author.bio }, publisher,
 };
 ---
-<Base title="About" description={`${site.name} explains engineering, aviation, science, health technology, robotics and software in plain language. Meet Ademilson Ramos, who runs it.`} jsonLd={jsonLd}>
+<Base title="About" description={`${site.name} explains engineering, energy, aviation, science, health technology, robotics and software in plain language. Meet Ademilson Ramos, who runs it.`} jsonLd={jsonLd}>
   <div class="column">
     <h1>About {site.name}</h1>
     <div class="prose">
-      <p>{site.name} explains how technology works, from motors, circuits and machines to aircraft, medical scanners, computer chips and industrial robots. We write for students, working engineers and anyone curious about how things are built.</p>
+      <p>{site.name} explains how technology works, from motors, circuits and machines to aircraft, wind farms, medical scanners, computer chips and industrial robots. We write for students, working engineers and anyone curious about how things are built.</p>
       <h2>What we cover</h2>
       <ul>{categories.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a>: {c.description}</li>)}</ul>
       <p>The <a href="/guide/">Guide</a> adds science, engineering degrees, a unit converter and a glossary.</p>

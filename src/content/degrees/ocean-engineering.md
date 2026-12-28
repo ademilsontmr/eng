@@ -57,7 +57,7 @@ An offshore wind turbine must last around 25 years. Which wave should it be desi
 
 What is the chance of meeting it during 25 years? The probability of escaping it every year is 0.98 multiplied by itself 25 times, which is about 0.60. So there is a 40% chance that it will come. Something called a 50-year event is more likely than most people would guess, and for that reason designers add a margin on top.
 
-You can see such structures at work in our article on [Hornsea 3](/engineering/hornsea-3-offshore-wind-farm/).
+You can see such structures at work in our article on [Hornsea 3](/energy/hornsea-3-offshore-wind-farm/).
 
 ## Who employs ocean engineers
 

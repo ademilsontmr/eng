@@ -31,10 +31,12 @@ const degreeArt: Record<string, string[]> = {
   [topic('materials-engineering')]: ['materials-engineering', 'ceramic-engineering', 'polymer-engineering'],
   [topic('mechanical-engineering')]: ['mechanical-engineering', 'mechanical-engineering-technology', 'naval-architecture-marine-engineering'],
   [topic('health-technology')]: ['biomedical-engineering'],
-  [topic('science')]: ['chemical-engineering', 'biochemical-engineering', 'nuclear-engineering', 'engineering-physics', 'engineering-science'],
+  [topic('science')]: ['chemical-engineering', 'biochemical-engineering', 'engineering-physics', 'engineering-science'],
   [topic('simulation-software')]: ['engineering-mechanics'],
   [topic('smart-manufacturing')]: ['systems-engineering', 'operations-research'],
-  [drawn('how-wind-turbines-work')]: ['energy-systems-engineering', 'environmental-engineering', 'environmental-engineering-technology'],
+  [topic('nuclear-energy')]: ['nuclear-engineering'],
+  [topic('solar-power')]: ['energy-systems-engineering'],
+  [drawn('how-wind-turbines-work')]: ['environmental-engineering', 'environmental-engineering-technology'],
 };
 const artOfDegree = (id: string) => Object.entries(degreeArt).find(([, ids]) => ids.includes(id))?.[0] ?? topic('engineering-degrees');
 
@@ -47,7 +49,7 @@ export async function getCards(): Promise<Card[]> {
     const name = readFileSync(`src/content/articles/${id}.md`, 'utf8').match(/^\s+src:.*\/articles\/([\w-]+)\.webp/m)?.[1];
     return name && illustrations.includes(name) ? drawn(name) : undefined;
   };
-  const cover: Record<string, string> = { engineering: drawn('how-gear-ratios-work'), technology: topic('semiconductors'), 'robotics-automation': topic('industrial-robotics'), 'engineering-software': topic('cad-software') };
+  const cover: Record<string, string> = { engineering: drawn('how-gear-ratios-work'), technology: topic('semiconductors'), 'robotics-automation': topic('industrial-robotics'), 'engineering-software': topic('cad-software'), energy: topic('solar-power') };
   return [
     { path: '/', label: site.name, title: site.tagline.replace(/\.$/, ''), art: 'illustrations/home.webp' },
     { path: '/about/', label: 'About', title: 'Who writes EngiScope', art: 'authors/ademilson-ramos.webp' },
@@ -68,7 +70,7 @@ const logo = readFileSync('src/components/Logo.astro', 'utf8').match(/<svg[\s\S]
   .replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="276" height="50"').replace('class="text"', 'fill="#fff"').replace('class="accent"', 'fill="#9cc0f5"');
 
 // These fill their canvas from side to side, so they are drawn smaller to leave room for the title.
-const wide = new Set(['illustrations/home.webp', drawn('how-gear-ratios-work'), drawn('cad-vs-cae-vs-cam-vs-bim'), drawn('how-plcs-work'), drawn('how-wind-turbines-work'), ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation'].map(topic)]);
+const wide = new Set(['illustrations/home.webp', drawn('how-gear-ratios-work'), drawn('cad-vs-cae-vs-cam-vs-bim'), drawn('how-plcs-work'), drawn('how-wind-turbines-work'), ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation', 'solar-power', 'batteries-storage', 'nuclear-energy', 'electric-vehicles'].map(topic)]);
 
 /** The drawing, faded into the card's background at its edges. */
 const art = new Map<string, Promise<Buffer>>();
@@ -86,7 +88,7 @@ function artLayer(file: string) {
 
 export async function drawCard({ label, title, art: file }: Card) {
   const small = wide.has(file);
-  const size = small ? (title.length > 24 ? 43 : 52) : title.length > 58 ? 44 : title.length > 40 ? 50 : title.length > 24 ? 56 : 62;
+  const size = small ? (title.length > 24 ? 43 : title.length > 17 ? 46 : 52) : title.length > 58 ? 44 : title.length > 40 ? 50 : title.length > 24 ? 56 : 62;
   const div = (style: object, children: unknown) => ({ type: 'div', props: { style, children } });
   const text = await satori(div({ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: small ? 535 : 560, height: H, paddingLeft: 64, paddingTop: 40, fontFamily: 'Montserrat' }, [
     div({ fontSize: 24, fontWeight: 600, color: '#9cc0f5', marginBottom: 18 }, label),

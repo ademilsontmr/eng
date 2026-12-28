@@ -55,7 +55,7 @@ You need to deliver 10 kW through a cable whose resistance is 0.1 ohm. Does the 
 - At 230 volts, the current is about 43.5 amperes. The cable wastes 43.5² × 0.1, or roughly 190 watts, as heat.
 - At 400 volts, the current is 25 amperes. The waste falls to about 63 watts.
 
-The voltage rose by 74%, and the loss dropped to a third. The same reasoning explains high-voltage power lines and [800-volt electric cars](/engineering/how-fast-ev-charging-works/). A few lines of algebra can shape a national grid.
+The voltage rose by 74%, and the loss dropped to a third. The same reasoning explains high-voltage power lines and [800-volt electric cars](/energy/how-fast-ev-charging-works/). A few lines of algebra can shape a national grid.
 
 ## Where graduates work
 
@@ -89,4 +89,4 @@ It may not suit you if you need to see things move to understand them. In that c
 
 Study mathematics and physics, and learn some programming. Then buy an inexpensive microcontroller board and make a light blink, a motor turn or a sensor report the temperature. Work with batteries and low voltages only. Mains electricity can kill, and it is not a place to experiment.
 
-For a taste of what the field does on a large scale, read about [Hornsea 3](/engineering/hornsea-3-offshore-wind-farm/), a wind farm that sends its power ashore as direct current.
+For a taste of what the field does on a large scale, read about [Hornsea 3](/energy/hornsea-3-offshore-wind-farm/), a wind farm that sends its power ashore as direct current.

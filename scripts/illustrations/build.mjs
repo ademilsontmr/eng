@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import * as aerospace from './aerospace.mjs';
 import * as articles from './articles.mjs';
+import * as energy from './energy.mjs';
 import * as engineering from './engineering.mjs';
 import * as guide from './guide.mjs';
 import * as health from './health.mjs';
@@ -35,6 +36,11 @@ const drawings = {
   'topics/simulation-software': software.simulationSoftware,
   'topics/bim-software': software.bimSoftware,
   'topics/engineering-tools': software.engineeringTools,
+  'topics/wind-power': energy.windPower,
+  'topics/solar-power': energy.solarPower,
+  'topics/nuclear-energy': energy.nuclearEnergy,
+  'topics/electric-vehicles': energy.electricVehicles,
+  'topics/batteries-storage': energy.batteriesStorage,
   'topics/how-things-work': guide.howThingsWork,
   'topics/science': guide.science,
   'topics/engineering-degrees': guide.degrees,
@@ -44,6 +50,7 @@ const drawings = {
   'articles/how-gear-ratios-work': articles.gearRatio,
   'articles/how-wind-turbines-work': articles.windTurbine,
   'articles/how-fast-ev-charging-works': articles.evCharging,
+  'articles/molten-salt-solar-plant-china': energy.solarTower,
   'articles/how-plcs-work': articles.plcScan,
   'articles/ai-vs-machine-learning-vs-deep-learning': articles.nestedAi,
   'articles/cad-vs-cae-vs-cam-vs-bim': articles.fourTools,

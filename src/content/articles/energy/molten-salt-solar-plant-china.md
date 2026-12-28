@@ -1,7 +1,10 @@
 ---
 title: "How a Molten Salt Solar Plant Makes Power After Dark"
 description: "A new 100 MW plant in northeast China uses 19,720 mirrors and hot salt to keep a turbine running after sunset. Here is how it works."
-topic: mechanical-engineering
+topic: solar-power
+image:
+  src: ../../../assets/illustrations/articles/molten-salt-solar-plant-china.webp
+  alt: "A solar tower with a red receiver, surrounded by rings of mirrors and two salt tanks"
 pubDate: 2026-12-27T22:47:00Z
 sources:
   - title: "Interesting Engineering: report on the Tongyu plant"

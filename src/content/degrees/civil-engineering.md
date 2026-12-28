@@ -89,4 +89,4 @@ If you prefer to build ten versions of something in a week, a branch with quicke
 
 ## How to prepare
 
-Mathematics and physics come first. Beyond that, look around. Notice how a bridge meets the ground, where rainwater goes and why a crack runs in the direction it does. Our article on [building a solar farm on coal ash](/engineering/solar-farm-on-coal-ash-dump/) shows how much the ground can decide.
+Mathematics and physics come first. Beyond that, look around. Notice how a bridge meets the ground, where rainwater goes and why a crack runs in the direction it does. Our article on [building a solar farm on coal ash](/energy/solar-farm-on-coal-ash-dump/) shows how much the ground can decide.

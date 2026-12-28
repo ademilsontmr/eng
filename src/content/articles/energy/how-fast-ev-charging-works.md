@@ -1,7 +1,7 @@
 ---
 title: "How Fast EV Charging Works"
 description: "Why DC fast chargers bypass the car's onboard charger, what limits charging power, and why the last 20% takes so long."
-topic: electrical-engineering
+topic: electric-vehicles
 pubDate: 2026-12-27
 guide: true
 image:
@@ -35,7 +35,7 @@ At home, the wall unit mostly provides a safe connection and tells the car how m
 
 ## DC fast charging: the station converts
 
-A DC fast charger holds the heavy power electronics in the station itself. It sends direct current straight to the battery and bypasses the onboard charger. Free of the car's size and weight limits, stations commonly offer from 50 kW to 350 kW, and some reach 500 kW. A few systems in China [go much higher](/engineering/byd-flash-charging-cold-weather/).
+A DC fast charger holds the heavy power electronics in the station itself. It sends direct current straight to the battery and bypasses the onboard charger. Free of the car's size and weight limits, stations commonly offer from 50 kW to 350 kW, and some reach 500 kW. A few systems in China [go much higher](/energy/byd-flash-charging-cold-weather/).
 
 The car stays in charge throughout. Its battery management system continually tells the station what voltage and current to supply, based on temperature, cell voltages and state of charge.
 

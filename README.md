@@ -42,7 +42,7 @@ On the front page, a category gets its own section once it has three articles be
 
 ## Where things live
 
-- `src/data/categories.ts`: categories and topics, always five of each (the build checks)
+- `src/data/categories.ts`: categories and topics: six menu entries, five topics in each (the build checks)
 - `src/content/degrees/`: the pages of Guide > Engineering Degrees
 - `src/data/author.ts`: author name, photo, bio and links
 - `src/data/icons.ts`: one icon per category and topic; a new topic needs one
@@ -56,6 +56,6 @@ On the front page, a category gets its own section once it has three articles be
 All drawings come from code in `scripts/illustrations/`, so they share one angle, light, palette and line weight. Red marks only the main point of each drawing.
 
 - `iso.mjs`: the drawing kit
-- `guide.mjs`, `engineering.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
+- `guide.mjs`, `engineering.mjs`, `energy.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
 - `articles.mjs`: drawings for single articles
 - `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one
