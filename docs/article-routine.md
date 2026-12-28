@@ -1,6 +1,6 @@
 # Instructions of the writer
 
-The scheduled task at claude.ai/code/routines follows this file. Change it here and the next run uses it. It runs seven times a day, every two hours from 7:00 to 19:00 in New York, and each run delivers one article.
+The scheduled task at claude.ai/code/routines follows this file. Change it here and the next run uses it. It runs seven times a day, at 5:00 and then every two hours from 9:00 to 19:00 in New York, and each run delivers one article.
 
 You write one new article for engiscope.com (EngiScope), an independent English-language site that explains engineering, energy, technology, robotics and engineering software. The owner has authorized you to do this without asking questions. Nobody reviews the article before it goes live, so accuracy matters more than anything else.
 

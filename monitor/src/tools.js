@@ -22,7 +22,7 @@ export function relative(t, now) {
 }
 
 /** The writer starts at these hours in New York, also in daylight saving time. */
-export const SLOTS = [7, 9, 11, 13, 15, 17, 19];
+export const SLOTS = [5, 9, 11, 13, 15, 17, 19];
 const newYork = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" });
 const start = (t, step) => {
   while (!SLOTS.includes(Number(newYork.format(t)))) t += step;
