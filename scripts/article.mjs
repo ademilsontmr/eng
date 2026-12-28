@@ -22,9 +22,11 @@ if (command === 'next') {
     const own = articles.filter((a) => a.topic === t.slug);
     return { category: c.slug, topic: t.slug, count: own.length, last: own[0] ? +new Date(own[0].pubDate) : 0 };
   })).sort((a, b) => a.count - b.count || a.last - b.last);
-  const today = new Date().toISOString().slice(0, 10);
-  console.log(`Today (UTC): ${today}`);
-  console.log(`Articles published today: ${articles.filter((a) => new Date(a.pubDate).toISOString().startsWith(today)).length}`);
+  // The day in Brasília, where the task's schedule is set
+  const day = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  const today = day(Date.now());
+  console.log(`Today (Brasília): ${today}`);
+  console.log(`Articles published today: ${articles.filter((a) => day(a.pubDate) === today).length}`);
   console.log('\nTopics, the ones that need an article first:');
   for (const t of topics) console.log(`  ${t.category} / ${t.topic}: ${t.count}`);
   console.log('\nArticles on the site, newest first:');
