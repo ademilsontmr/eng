@@ -18,7 +18,7 @@ sources:
     url: https://www.formula1.com/en/latest/article/first-look-images-of-zandvoorts-new-banked-corners-revealed.5BXXjRKQadkAX35ZOIWR2F.html
   - title: "Motor Sport: the designer explains the layout"
     url: https://www.motorsportmagazine.com/articles/single-seaters/f1/zandvoorts-all-about-big-bks-not-drs-passes-says-circuit-designer
-  - title: "Grid & Lap: map and data of Circuit Zandvoort (same owner as EngiScope)"
+  - title: "Grid & Lap: map and data of Circuit Zandvoort"
     url: https://gridandlap.com/circuits/zandvoort/
 keyPoints:
   - "The dunes left no room for longer straights, so the designers tilted two corners to raise the speed."
