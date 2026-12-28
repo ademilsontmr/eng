@@ -1,0 +1,42 @@
+---
+// Every article marked `news: true`, newest first, ten to a page: a large one and nine cards.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Pagination from '../../components/Pagination.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import Stories from '../../components/Stories.astro';
+import { getArticles, urlOf } from '../../lib/articles';
+import { abs, breadcrumb } from '../../lib/seo';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate((await getArticles()).filter((a) => a.data.news), { pageSize: 10 })) satisfies GetStaticPaths;
+const { page } = Astro.props;
+const first = page.currentPage === 1;
+const name = 'Engineering and Tech News';
+const title = first ? `${name}: The Latest Stories` : `${name}, page ${page.currentPage}`;
+const description = 'The latest stories on engineering, energy, AI, chips, materials and space, with the original sources and what each one means.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name, description, url: abs(Astro.url.pathname), inLanguage: 'en', isPartOf: { '@id': abs('/#website') }, mainEntity: { '@type': 'ItemList', itemListElement: page.data.map((a, i) => ({ '@type': 'ListItem', position: page.start + i + 1, name: a.data.title, url: abs(urlOf(a)) })) } },
+    breadcrumb(['Home', '/'], ['News']),
+  ],
+};
+---
+<Base title={title} description={first ? description : `${description} Page ${page.currentPage}.`} jsonLd={jsonLd}>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="up" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+      <h1>{name}</h1>
+      <p class="about">{description}</p>
+      <ShareLinks title={name} />
+    </div>
+  </header>
+  <div class="wrap">
+    <Stories articles={page.data} lead={first} />
+    <Pagination page={page} />
+  </div>
+</Base>
+<style>
+  .up { margin-bottom: 0.9rem; font-size: 0.95rem; color: var(--muted); }
+</style>
