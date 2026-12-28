@@ -30,6 +30,12 @@ Nothing here needs a computer of ours to be on. Visitors only ever receive stati
 
 The free plan allows 500 builds a month for the whole account. Seven articles a day use about 213. The writer runs every two hours from 7:00 to 19:00 in New York. To change that, edit the task at claude.ai/code/routines and `SLOTS` in `monitor/src/panel.js`.
 
+## IndexNow
+
+`.github/workflows/indexnow.yml` runs after each article and each push that changes the site. It waits for Cloudflare, compares the text of each page with what was already sent, and sends only the new and changed ones, plus the lists where a new article appears. A change of layout sends nothing. What was sent is kept on the `indexnow-status` branch, and the Control Center shows the last notices. A notice that fails is sent again the next time.
+
+The key is the file `public/<32 characters>.txt`. It is public by design and must stay there. Google does not take part in IndexNow.
+
 ## Control Center
 
 A private page with the state of the site, the articles that arrived from the cloud task (accepted or refused, and why), the pages changed in the last 7 days and the number of articles per topic.

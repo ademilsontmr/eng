@@ -90,9 +90,10 @@ function pagesSection({ events, repo, site, now }) {
 ${a + b ? `<fieldset class="filter"><legend>Mostrar</legend><label><input type="radio" name="f" id="f-all" checked>Todas</label><label><input type="radio" name="f" id="f-new">Novas</label><label><input type="radio" name="f" id="f-upd">Atualizadas</label></fieldset>${list}` : '<p class="box empty">Nenhuma página criada ou atualizada nos últimos 7 dias.</p>'}`;
 }
 
-export function panel({ report: r, error, home, newest, repo, site, now }) {
+export function panel({ report: r, error, indexnow, home, newest, repo, site, now }) {
   const report = `https://github.com/${repo}/actions/workflows/panel.yml`;
   const runs = r?.runs ?? [];
+  const notices = indexnow?.log ?? [];
   const lastRobot = r?.lastRobot ? Date.parse(r.lastRobot) : 0;
   // A refused article matters until the robot publishes the next one
   const refused = runs.filter((x) => x.result === "recusado" && Date.parse(x.t) > lastRobot);
@@ -108,6 +109,7 @@ export function panel({ report: r, error, home, newest, repo, site, now }) {
     r && now - Date.parse(r.t) > 27 * HOUR && `O relatório está atrasado, de ${when(r.t)}. ${link(report, "Ver no GitHub")}`,
     unpublished && `O artigo mais novo ainda não está no site. Veja a publicação no Cloudflare: “${e(r.last.title)}”`,
     late && `O artigo das ${clock(lastRun(now - 1.5 * HOUR))} não chegou. ${lastRobot ? `O último foi em ${when(lastRobot)}.` : "Nenhum foi publicado ainda."} ${link(ROUTINES, "Ver a rotina")}`,
+    notices[0] && notices[0].result !== "ok" && `O último aviso ao IndexNow falhou, em ${when(notices[0].t)} (${e(notices[0].answer)}). O próximo envio tenta de novo.`,
     ...refused.map((x) => `O artigo “${e(x.title)}” não foi publicado: ${e(x.why)} ${link(x.url, "Ver no GitHub")}`),
   ].filter(Boolean);
   const kpi = (label, value, note, bad) => `<div${bad ? ' class="bad"' : ""}><span>${label}</span><b>${value}</b><small>${note}</small></div>`;
@@ -123,6 +125,16 @@ ${r ? pagesSection({ events: r.events, repo, site, now }) : ""}
     ["Quando", "Artigo", "Resultado", "Motivo"],
     runs.map((x) => [when(x.t), x.path ? link(site + x.path, x.title) : `<b>${e(x.title)}</b>`, tag(x.result), x.result === "recusado" ? `${e(x.why)} ${link(x.url, "Ver no GitHub")}` : link(x.url, "Ver a conferência")]),
     "Nenhum artigo ainda.",
+  )}
+<h2 id="indexnow">Avisos ao IndexNow</h2><p class="sub">Páginas novas ou com texto alterado, enviadas ao Bing e aos outros buscadores do IndexNow depois de irem ao ar. O Google não participa e usa o sitemap.</p>${table(
+    ["Quando", "Páginas", "Resultado", "Quais"],
+    notices.slice(0, 10).map((x) => [
+      when(x.t),
+      x.count,
+      x.result === "ok" ? '<span class="tag new">Recebido</span>' : `<span class="tag red">Falhou</span> ${e(x.answer)}`,
+      `<details><summary>Ver</summary><ul>${x.pages.map((p) => `<li>${link(site + p, p)}</li>`).join("")}${x.count > x.pages.length ? `<li>e mais ${x.count - x.pages.length}</li>` : ""}</ul></details>`,
+    ]),
+    "Nenhum aviso ainda.",
   )}
 <h2 id="assuntos">Artigos por subcategoria</h2><p class="sub">O robô começa pelas que têm menos artigos, na ordem desta lista.</p>${table(
     ["Subcategoria", "Categoria", "Artigos", "Último"],

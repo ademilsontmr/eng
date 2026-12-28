@@ -1,4 +1,4 @@
-// Read-only Control Center (docs/automation.md). It shows the report on the panel-status branch and tests the site when opened.
+// Read-only Control Center (docs/automation.md). It shows the reports on the panel-status and indexnow-status branches and tests the site when opened.
 import { panel } from "./panel.js";
 
 const PLAIN = {
@@ -32,8 +32,8 @@ async function allowed(header, password) {
   return diff === 0;
 }
 
-async function readReport(repo) {
-  const r = await fetch(`https://raw.githubusercontent.com/${repo}/panel-status/report.json`, { cf: { cacheTtl: 60 }, signal: AbortSignal.timeout(8000) });
+async function read(repo, file) {
+  const r = await fetch(`https://raw.githubusercontent.com/${repo}/${file}`, { cf: { cacheTtl: 60 }, signal: AbortSignal.timeout(8000) });
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
@@ -61,11 +61,15 @@ export default {
     }
     let report = null, error;
     try {
-      report = await readReport(env.REPO);
+      report = await read(env.REPO, "panel-status/report.json");
     } catch (e) {
       error = e.message;
     }
-    const [home, newest] = await Promise.all([test(`${env.SITE}/`), report?.last ? test(env.SITE + report.last.path) : null]);
-    return new Response(panel({ report, error, home, newest, repo: env.REPO, site: env.SITE, now: Date.now() }), { headers: HEAD });
+    const [indexnow, home, newest] = await Promise.all([
+      read(env.REPO, "indexnow-status/status.json").catch(() => null),
+      test(`${env.SITE}/`),
+      report?.last ? test(env.SITE + report.last.path) : null,
+    ]);
+    return new Response(panel({ report, error, indexnow, home, newest, repo: env.REPO, site: env.SITE, now: Date.now() }), { headers: HEAD });
   },
 };

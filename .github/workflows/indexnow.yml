@@ -1,0 +1,57 @@
+# Tells Bing and the other IndexNow engines which pages are new or changed, once they are on the air.
+# "New article" is listed because its own push does not start other workflows.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "public/**", "scripts/indexnow.mjs", ".github/workflows/indexnow.yml"]
+  workflow_run:
+    workflows: ["New article"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  checks: read
+concurrency: indexnow
+jobs:
+  announce:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Wait for Cloudflare Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          for i in $(seq 1 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs" --jq '[.check_runs[]|select(.name=="Cloudflare Pages")]|last|.conclusion // "waiting"')
+            [ "$state" = success ] && { sleep 20; exit 0; }
+            [ "$state" = failure ] && { echo "The site build failed"; exit 1; }
+            sleep 10
+          done
+          echo "The site build did not finish in time"; exit 1
+      - name: Send and remember what was sent
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          file="$RUNNER_TEMP/status.json"
+          git fetch -q --depth 1 origin indexnow-status && git show FETCH_HEAD:status.json > "$file" || rm -f "$file"
+          cp "$file" "$RUNNER_TEMP/before.json" 2>/dev/null || true
+          node scripts/indexnow.mjs "$file"
+          [ -f "$file" ] || exit 0
+          cmp -s "$file" "$RUNNER_TEMP/before.json" && exit 0
+          git switch -q --orphan indexnow-status
+          cp "$file" status.json
+          git add status.json
+          git commit -qm "[CF-Pages-Skip] IndexNow notice"
+          git push -qf origin indexnow-status
+          node -e 'process.exit(JSON.parse(require("fs").readFileSync("status.json")).log[0].result === "ok" ? 0 : 1)'
