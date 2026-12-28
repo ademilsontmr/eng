@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Campus from '../components/Campus.astro';
 import GuidePanel from '../components/GuidePanel.astro';
 import Icon from '../components/Icon.astro';
-import ShareLinks from '../components/ShareLinks.astro';
 import Story from '../components/Story.astro';
 import TopicLinks from '../components/TopicLinks.astro';
 import { categories, guide, menu, type Category } from '../data/categories';
@@ -39,7 +38,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: sit
         <h1>{site.tagline.replace(/\.$/, '')}</h1>
         <p class="about">{site.description}</p>
         <p class="go"><a class="main" href="#latest">Read the latest</a><a href={guide.href}>Open the guide</a></p>
-        <ShareLinks title={site.name} />
       </div>
       <Campus />
     </div>
@@ -113,8 +111,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: sit
   .go .main { background: #fff; border-color: #fff; color: var(--ink); }
   .go .main:hover { background: #dbe6f7; }
   .top :focus-visible { outline-color: #fff; }
-  .top :global([role='group'] > :is(a, button, span)) { color: #b9cdec; }
-  .top :global([role='group'] > :is(a, button):hover) { color: #fff; }
   @media (min-width: 1000px) { .top .wrap { grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr); gap: 1.5rem; } }
 
   #latest { scroll-margin-top: calc(var(--bar) + 1rem); }
