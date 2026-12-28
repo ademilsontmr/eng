@@ -29,3 +29,17 @@ Nothing here needs a computer of ours to be on. Visitors only ever receive stati
 | Preview branches | None |
 
 The free plan allows 500 builds a month for the whole account. One article a day uses about 30.
+
+## Control Center
+
+A private page with the state of the site, the articles that arrived from the cloud task (accepted or refused, and why), the pages changed in the last 7 days and the number of articles per topic.
+
+```
+GitHub Action "Panel report" -> panel-status branch (report.json) -> Cloudflare Worker engiscope-monitor (monitor/)
+```
+
+- The report is made after each article, after each push that changes content and twice a day. It is public, like the repository: the password protects only the panel.
+- The Worker only reads. It stores nothing, and it tests the site each time the panel is opened.
+- **Password:** Cloudflare > Workers & Pages > engiscope-monitor > Settings > Variables and Secrets > type Secret, name `ADMIN_PASSWORD`, 12 characters or more. Any user name works with it. Without it the panel stays closed (503).
+- To explain an editorial change in the panel, add a line `Motivo: ...` to the commit message.
+- Worker build settings: root directory `monitor`, no build command, deploy command `npx wrangler deploy`, watch path `monitor/*`.
