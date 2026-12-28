@@ -4,11 +4,11 @@
 // The front page shows reading time in place of the date.
 import { Image } from 'astro:assets';
 import { formatDate, imageOf, placeOf, readingMinutes, urlOf, type Article } from '../lib/articles';
-interface Props { article: Article; variant?: 'lead' | 'feature' | 'card' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean; time?: boolean }
-const { article, variant = 'card', heading: Heading = 'h3', showTopic = true, time = false } = Astro.props;
+interface Props { article: Article; variant?: 'lead' | 'feature' | 'card' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean; time?: boolean; /** Visible without scrolling */ eager?: boolean }
+const { article, variant = 'card', heading: Heading = 'h3', showTopic = true, time = false, eager = variant === 'lead' } = Astro.props;
 const { topic } = placeOf(article);
 const { title, description, pubDate } = article.data;
-const widths = { lead: [480, 800, 1200], feature: [480, 800, 1200], card: [320, 480, 800], row: [160, 240, 480] }[variant];
+const widths = { lead: [480, 640, 800, 1200], feature: [480, 640, 800, 1200], card: [320, 480, 640, 800], row: [160, 240, 480] }[variant];
 const sizes = {
   lead: '(min-width: 1280px) 610px, (min-width: 800px) 50vw, 100vw',
   feature: '(min-width: 1280px) 690px, (min-width: 900px) 55vw, 100vw',
@@ -17,7 +17,7 @@ const sizes = {
 }[variant];
 ---
 <article class={variant}>
-  <Image src={imageOf(article).src} alt="" widths={widths} sizes={sizes} width={widths.at(-1)} loading={variant === 'lead' ? 'eager' : 'lazy'} fetchpriority={variant === 'lead' ? 'high' : 'auto'} />
+  <Image src={imageOf(article).src} alt="" widths={widths} sizes={sizes} width={widths.at(-1)} quality={70} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
   <div>
     <p class="meta">{showTopic && <b>{topic.name}</b>} {time ? <span>{readingMinutes(article)} min read</span> : <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}</p>
     <Heading><a href={urlOf(article)}>{title}</a></Heading>

@@ -8,15 +8,14 @@ import ShareLinks from '../components/ShareLinks.astro';
 import Tiles from '../components/Tiles.astro';
 import { guide } from '../data/categories';
 import { artOf } from '../lib/articles';
-import { faqData, type Question } from '../lib/seo';
+import { breadcrumb, faqData, type Question } from '../lib/seo';
 interface Props { title: string; description: string; section?: string; parent?: { name: string; href: string }; jsonLd?: object[]; faq?: Question[]; /** Titles on the left and text on the right, on wide screens. */ rows?: boolean }
 const { title, description, section, parent, jsonLd = [], faq = [], rows } = Astro.props;
 // The guide's own sections look like topic pages: drawing at the top, links to the others at the end.
 const topic = parent ? undefined : guide.topics.find((t) => t.name === section);
-const item = (position: number, name: string, path?: string) => ({ '@type': 'ListItem', position, name, ...(path && { item: new URL(path, Astro.site).href }) });
-const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: section ? [item(1, guide.name, guide.href), ...(parent ? [item(2, parent.name, parent.href)] : []), item(parent ? 3 : 2, section)] : [item(1, guide.name)] };
+const trail = section ? breadcrumb([guide.name, guide.href], ...(parent ? [[parent.name, parent.href] as [string, string]] : []), [section]) : breadcrumb(['Home', '/'], [guide.name]);
 ---
-<Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [breadcrumb, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
+<Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [trail, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
   <header class="hero">
     <div class:list={['wrap', { split: topic }]}>
       <div>

@@ -8,6 +8,7 @@ import TopicLinks from '../components/TopicLinks.astro';
 import { categories, guide, menu, type Category } from '../data/categories';
 import { site } from '../data/site';
 import { getArticles, imageOf, placeOf, type Article } from '../lib/articles';
+import { abs, person, publisher } from '../lib/seo';
 
 const articles = await getArticles();
 // Top of the page: the newest article, the newest of each other category and then the next newest.
@@ -29,9 +30,9 @@ function pick(slug: string, count: number): { category: Category; stories: Artic
 const engineering = pick('engineering', 3);
 const technology = pick('technology', 5);
 const pair = [pick('robotics-automation', 3), pick('engineering-software', 3)];
-const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, description: site.description };
+const jsonLd = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', '@id': abs('/#website'), name: site.name, url: abs('/'), description: site.description, inLanguage: 'en', publisher: { '@id': publisher['@id'] } }, { ...publisher, founder: person }] };
 ---
-<Base jsonLd={jsonLd} image="/share.jpg" imageAlt="Drawing of a campus with wind turbines, a robot arm, a data center, an MRI scanner, gears and an airplane">
+<Base jsonLd={jsonLd}>
   <header class="top">
     <div class="wrap">
       <div class="words">

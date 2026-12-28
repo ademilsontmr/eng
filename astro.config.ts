@@ -16,6 +16,7 @@ const published = new Set(
 export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'always' }, // saves a round trip before the first paint
   devToolbar: { enabled: false }, // it covers the phone shortcut bar
   integrations: [
     sitemap({

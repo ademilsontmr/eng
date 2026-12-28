@@ -7,9 +7,8 @@ import AuthorBox from '../../components/AuthorBox.astro';
 import Icon from '../../components/Icon.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import { author } from '../../data/author';
-import { site } from '../../data/site';
 import { formatDate, getArticles, imageOf, placeOf, readingMinutes, urlOf, wordCount, type Article } from '../../lib/articles';
-import { faqData } from '../../lib/seo';
+import { abs, breadcrumb, faqData, person, publisher } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -26,20 +25,14 @@ const { title, description, pubDate, updatedDate, sources, keyPoints, faq } = ar
 const { category, topic } = placeOf(article);
 const { Content, headings } = await render(article);
 const sections = [...headings.filter((h) => h.depth === 2), ...(faq.length ? [{ slug: 'faq', text: 'Frequently asked questions' }] : [])];
-const abs = (path: string) => new URL(path, Astro.site).href;
 const image = imageOf(article);
 const share = await getImage({ src: image.src, width: 1200, format: 'jpg' });
-const publisher = { '@type': 'Organization', name: site.name, url: abs('/') };
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', headline: title, description, image: abs(share.src), datePublished: pubDate.toISOString(), dateModified: (updatedDate ?? pubDate).toISOString(), author: { '@type': 'Person', name: author.name, url: author.website, sameAs: [author.facebook, author.x, author.instagram, author.linkedin] }, publisher, mainEntityOfPage: abs(urlOf(article)), articleSection: category.name, inLanguage: 'en', wordCount: wordCount(article), about: { '@type': 'Thing', name: topic.name }, ...(sources.length && { citation: sources.map((s) => s.url ?? s.title) }) },
+    { '@type': 'Article', headline: title, description, image: abs(share.src), datePublished: pubDate.toISOString(), dateModified: (updatedDate ?? pubDate).toISOString(), author: person, publisher, mainEntityOfPage: abs(urlOf(article)), articleSection: category.name, inLanguage: 'en', wordCount: wordCount(article), about: { '@type': 'Thing', name: topic.name }, ...(sources.length && { citation: sources.map((s) => s.url ?? s.title) }) },
     ...(faq.length ? [faqData(faq)] : []),
-    { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: category.name, item: abs(`/${category.slug}/`) },
-      { '@type': 'ListItem', position: 2, name: topic.name, item: abs(topic.href) },
-      { '@type': 'ListItem', position: 3, name: title },
-    ] },
+    breadcrumb([category.name, `/${category.slug}/`], [topic.name, topic.href], [title]),
   ],
 };
 ---

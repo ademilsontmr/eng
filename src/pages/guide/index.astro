@@ -20,10 +20,10 @@ const terms = featured.map((name) => {
 <Guide title="The Engineering Guide" description={guide.description} faq={faq} rows>
   <section>
     <div class="head"><h2>How things work</h2><a href="/guide/how-things-work/" aria-label="See all of How Things Work">See all</a></div>
-    <div class="cards">{stories.map((a) => <Story article={a} />)}</div>
+    <div class="cards">{stories.map((a, i) => <Story article={a} eager={!i} />)}</div>
   </section>
   <section>
-    <div class="head"><h2>Words worth knowing</h2><a href="/guide/glossary/" aria-label="See the full glossary">See all {glossary.length}</a></div>
+    <div class="head"><h2>Words worth knowing</h2><a href="/guide/glossary/" aria-label={`See all ${glossary.length} glossary terms`}>See all {glossary.length}</a></div>
     <ul class="terms" role="list">{terms.map((t) => <li><a href={`/guide/glossary/#${slugOf(t)}`}>{t.term}</a><p>{t.text}</p></li>)}</ul>
   </section>
   <section class="prose">

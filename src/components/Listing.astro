@@ -9,14 +9,25 @@ import ShareLinks from './ShareLinks.astro';
 import Tiles from './Tiles.astro';
 import MoreTopics from './MoreTopics.astro';
 import { artOf, type Article } from '../lib/articles';
+import { urlOf } from '../lib/articles';
+import { abs, breadcrumb } from '../lib/seo';
 import type { Category } from '../data/categories';
 interface Props { page: Page<Article>; category: Category; topic?: Category['topics'][number] }
 const { page, category, topic } = Astro.props;
 const name = topic?.name ?? category.name;
 const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
 const description = topic?.description ?? category.description;
+// Search results have room for more than the line under the title.
+const summary = `${description} ${topic ? `${name} articles` : 'Articles'} in plain English, with sources and illustrations.`;
+const jsonLd = page.data.length ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name, description, url: abs(Astro.url.pathname), inLanguage: 'en', isPartOf: { '@id': abs('/#website') }, mainEntity: { '@type': 'ItemList', itemListElement: page.data.map((a, i) => ({ '@type': 'ListItem', position: page.start + i + 1, name: a.data.title, url: abs(urlOf(a)) })) } },
+    topic ? breadcrumb([category.name, category.href], [name]) : breadcrumb(['Home', '/'], [name]),
+  ],
+} : undefined;
 ---
-<Base title={name + suffix} description={description + (suffix && ` Page ${page.currentPage}.`)} noindex={!page.data.length}>
+<Base title={name + suffix} description={suffix ? `${description} Page ${page.currentPage}.` : summary.length <= 160 ? summary : description} noindex={!page.data.length} jsonLd={jsonLd}>
   <header class="hero">
     <div class:list={['wrap', { split: topic }]}>
       <div>

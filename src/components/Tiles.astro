@@ -8,9 +8,9 @@ interface Props { category: Category }
 const { category } = Astro.props;
 ---
 <nav class="wrap tiles" aria-label={`${category.name} subjects`}>
-  {category.topics.map((t) => (
+  {category.topics.map((t, i) => (
     <a href={t.href}>
-      <Image src={artOf(t.slug)} alt="" widths={[240, 480]} width={480} sizes="240px" loading="eager" />
+      <Image src={artOf(t.slug)} alt="" widths={[240, 480]} width={480} sizes="(min-width: 1280px) 240px, 160px" loading={i < 2 ? 'eager' : 'lazy'} />
       <span><Icon name={t.slug} />{t.name}</span>
     </a>
   ))}

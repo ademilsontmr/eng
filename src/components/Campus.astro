@@ -29,7 +29,7 @@ const links = plots.map(([i, j, id]) => {
 });
 ---
 <div class="campus">
-  <Image src={art} alt="" widths={[480, 800, 1200, 1600]} width={1600} sizes="(min-width: 1280px) 720px, (min-width: 1000px) 56vw, (min-width: 740px) 736px, 100vw" loading="eager" fetchpriority="high" quality={80} />
+  <Image src={art} alt="" widths={[480, 640, 800, 1200, 1600]} width={1600} sizes="(min-width: 1280px) 720px, (min-width: 1000px) 56vw, (min-width: 740px) 736px, 100vw" loading="eager" fetchpriority="high" quality={70} />
   <svg viewBox="0 0 1600 1000" role="group" aria-label="Explore the drawing">
     {links.map((l) => <a href={l.href} aria-label={l.title} data-title={l.title}><polygon points={l.points} /></a>)}
   </svg>

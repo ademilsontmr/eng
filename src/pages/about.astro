@@ -2,11 +2,12 @@
 import AuthorBox from '../components/AuthorBox.astro';
 import Base from '../layouts/Base.astro';
 import { author } from '../data/author';
+import { person, publisher } from '../lib/seo';
 import { categories } from '../data/categories';
 import { site } from '../data/site';
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${site.name}`, url: new URL('/about/', Astro.site).href,
-  about: { '@type': 'Person', name: author.name, jobTitle: 'Electronic engineer', description: author.bio, url: author.website, sameAs: [author.facebook, author.x, author.instagram, author.linkedin] },
+  about: { ...person, description: author.bio }, publisher,
 };
 ---
 <Base title="About" description={`${site.name} explains engineering, aviation, science, health technology, robotics and software in plain language. Meet Ademilson Ramos, who runs it.`} jsonLd={jsonLd}>

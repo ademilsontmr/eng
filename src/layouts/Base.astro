@@ -12,8 +12,9 @@ import { menu } from '../data/categories';
 import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; image?: string; imageAlt?: string; published?: Date; modified?: Date; section?: string; jsonLd?: object }
-const { title, description = site.description, type = 'website', noindex = false, image, imageAlt, published, modified, section, jsonLd } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const { title, description = site.description, type = 'website', noindex = false, image = '/share.jpg', imageAlt = 'Drawing of a campus with wind turbines, a robot arm, a data center, an MRI scanner, gears and an airplane', published, modified, section, jsonLd } = Astro.props;
+// Search results cut titles at about 60 characters, so a long one goes without the site's name.
+const fullTitle = title ? (title.length > 52 ? title : `${title} | ${site.name}`) : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
@@ -34,13 +35,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
-    {image && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_US" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     {section && <meta property="article:section" content={section} />}
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b2d5b" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
