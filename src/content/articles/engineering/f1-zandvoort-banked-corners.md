@@ -32,7 +32,7 @@ faq:
   - q: "What is Flying Dutch asphalt?"
     a: "It is the mix made for the top layer at Zandvoort, with hard crushed stone for grip and a few additives. The contractor has not published the full recipe."
   - q: "Does Formula 1 still race at Zandvoort?"
-    a: "The Dutch Grand Prix returned in 2021 and ran there until 2026. The circuit is not on the 2027 calendar."
+    a: "The Dutch Grand Prix returned to Zandvoort in 2021, after 36 years away. The 2026 race was the last one in its contract."
 ---
 
 Picture a road roller working on the side of a roof. The asphalt under it is hot and soft, the wind comes straight from the sea, and the surface has to end up smooth enough for a Formula 1 car. That was the job at Zandvoort, in the Netherlands, in February 2020.
@@ -100,8 +100,8 @@ The top layer also had to go down in one go, almost without a stop. So the team 
 
 ## What banking cannot solve
 
-A steep corner brings its own problems. The debris fences had to stand at a right angle to the tilted road, together with barriers that absorb the energy of an impact. Teams must also accept a compromise, since a car set up for the bowl loses grip in the flat corners that follow.
+A steep corner brings its own problems. The debris fences had to stand at a right angle to the tilted road, together with barriers that absorb the energy of an impact.
 
-Banking also did not turn Zandvoort into a new track. KWS and a sister company replaced a little more than half of the racing surface. The lap is 4,259 meters long, with 14 turns.
+Banking also did not turn Zandvoort into a new track. KWS and another contractor, Gebr. Van Kessel, replaced a little more than half of the racing surface. The lap is 4,259 meters long, with 14 turns.
 
 You can see the same idea without a ticket. Look at a curved highway ramp or an indoor cycling track, and notice how the outer edge is higher. If you would like to design roads like that, start with our page on [civil engineering degrees](/guide/engineering-degrees/civil-engineering/).

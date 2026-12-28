@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import * as aerospace from './aerospace.mjs';
 import * as articles from './articles.mjs';
+import * as circuits from './circuits.mjs';
 import * as energy from './energy.mjs';
 import * as engineering from './engineering.mjs';
 import * as guide from './guide.mjs';
@@ -54,6 +55,7 @@ const drawings = {
   'articles/how-plcs-work': articles.plcScan,
   'articles/ai-vs-machine-learning-vs-deep-learning': articles.nestedAi,
   'articles/cad-vs-cae-vs-cam-vs-bim': articles.fourTools,
+  'articles/f1-circuits': circuits.bankedCorner,
 };
 
 const out = fileURLToPath(new URL('../../src/assets/illustrations/', import.meta.url));

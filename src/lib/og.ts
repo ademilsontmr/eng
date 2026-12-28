@@ -6,7 +6,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import { categories, guide } from '../data/categories';
 import { site } from '../data/site';
-import { getArticles, placeOf } from './articles';
+import { getArticles, isCircuit, placeOf } from './articles';
 
 export interface Card { path: string; label: string; title: string; /** File under src/assets */ art: string }
 
@@ -61,7 +61,7 @@ export async function getCards(): Promise<Card[]> {
     { path: guide.href, label: 'Guide', title: 'The Engineering Guide', art: topic('how-things-work') },
     ...guide.topics.map((t) => ({ path: t.href, label: 'Guide', title: t.name, art: topic(t.slug) })),
     ...(await getCollection('degrees')).map((d) => ({ path: `/guide/engineering-degrees/${d.id}/`, label: 'Engineering Degrees', title: `${d.data.name} Degree`, art: artOfDegree(d.id) })),
-    ...articles.map((a) => ({ path: `/${a.id}/`, label: placeOf(a).topic.name, title: a.data.title, art: own(a.id) ?? topic(a.data.topic) })),
+    ...articles.map((a) => ({ path: `/${a.id}/`, label: placeOf(a).topic.name, title: a.data.title, art: own(a.id) ?? (isCircuit(a.id) ? drawn('f1-circuits') : topic(a.data.topic)) })),
   ];
 }
 
@@ -71,7 +71,7 @@ const logo = readFileSync('src/components/Logo.astro', 'utf8').match(/<svg[\s\S]
   .replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="276" height="50"').replace('class="text"', 'fill="#fff"').replace('class="accent"', 'fill="#9cc0f5"');
 
 // These fill their canvas from side to side, so they are drawn smaller to leave room for the title.
-const wide = new Set(['illustrations/home.webp', drawn('how-gear-ratios-work'), drawn('cad-vs-cae-vs-cam-vs-bim'), drawn('how-plcs-work'), drawn('how-wind-turbines-work'), ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation', 'solar-power', 'batteries-storage', 'nuclear-energy', 'electric-vehicles'].map(topic)]);
+const wide = new Set(['illustrations/home.webp', drawn('how-gear-ratios-work'), drawn('cad-vs-cae-vs-cam-vs-bim'), drawn('how-plcs-work'), drawn('how-wind-turbines-work'), drawn('f1-circuits'), ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation', 'solar-power', 'batteries-storage', 'nuclear-energy', 'electric-vehicles'].map(topic)]);
 
 /** The drawing, faded into the card's background at its edges. */
 const art = new Map<string, Promise<Buffer>>();

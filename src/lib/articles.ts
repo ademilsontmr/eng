@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import circuitArt from '../assets/illustrations/articles/f1-circuits.webp';
 import { categories, type Category } from '../data/categories';
 
 export type Article = CollectionEntry<'articles'>;
@@ -42,6 +43,9 @@ export function artOf(topic: string): ImageMetadata {
   return art;
 }
 
-/** The article's own image, or its topic's illustration. */
+/** Articles on Formula 1 circuits, whose address starts with "f1-", share one drawing. */
+export const isCircuit = (id: string) => id.split('/')[1].startsWith('f1-');
+
+/** The article's own image, the drawing of its series, or its topic's illustration. */
 export const imageOf = (a: Article) =>
-  a.data.image ?? { src: artOf(a.data.topic), alt: `Illustration of ${placeOf(a).topic.name.toLowerCase()}`, credit: undefined };
+  a.data.image ?? (isCircuit(a.id) ? { src: circuitArt, alt: 'Illustration of a banked race track corner, cut open to show the layers under the asphalt', credit: undefined } : undefined) ?? { src: artOf(a.data.topic), alt: `Illustration of ${placeOf(a).topic.name.toLowerCase()}`, credit: undefined };

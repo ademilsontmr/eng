@@ -43,7 +43,7 @@ const list = { '@type': 'ItemList', name, itemListElement: degrees.map((d, i) =>
       <thead><tr><th scope="col">Degree</th><th scope="col">5 years after</th><th scope="col">Occupation</th></tr></thead>
       <tbody>{[...comparable, ...rest].map((d) => <tr><td><a href={`${href}${d.id}/`}>{short(d.data.name)}</a></td><td>{d.data.graduatePay ? <>{usd(d.data.graduatePay)}{d.data.graduateYears === 1 && '*'}</> : '–'}</td><td>{d.data.pay ? usd(d.data.pay) : '–'}</td></tr>)}</tbody>
     </table>
-    <p><small>* One year after the degree, because no five-year figure is published yet. A dash means that the source has no separate figure for that field. Some groups of graduates are very small, so their numbers can change a lot from year to year. Sources: <a href="https://collegescorecard.ed.gov/data/">US Department of Education, College Scorecard</a>, national medians for bachelor's graduates who received federal aid and were working, and <a href="https://www.bls.gov/ooh/architecture-and-engineering/home.htm">US Bureau of Labor Statistics</a>, median annual pay in May 2025. Other countries differ.</small></p>
+    <p><small>* One year after the degree, because no five-year figure is published yet. A dash means that the source has no separate figure for that field. Some groups of graduates are very small, so their numbers can change a lot from year to year. Sources: <a href="https://collegescorecard.ed.gov/data/" target="_blank" rel="noopener">US Department of Education, College Scorecard</a>, national medians for bachelor's graduates who received federal aid and were working, and <a href="https://www.bls.gov/ooh/architecture-and-engineering/home.htm" target="_blank" rel="noopener">US Bureau of Labor Statistics</a>, median annual pay in May 2025. Other countries differ.</small></p>
     <p>A median means that half of the people earn more and half earn less. The occupation column includes workers with decades of experience, so a first salary is normally lower.</p>
 
     <h2>What all engineering degrees share</h2>
@@ -81,7 +81,7 @@ const list = { '@type': 'ItemList', name, itemListElement: degrees.map((d, i) =>
     </ol>
 
     <h2>What comes after the degree</h2>
-    <p>Most engineers in the United States start work with a bachelor's degree. Those who offer services directly to the public, especially in civil engineering, usually need a professional license. The first step is the <a href="https://ncees.org/exams/fe-exam/">Fundamentals of Engineering exam</a>, which students often take near graduation.</p>
+    <p>Most engineers in the United States start work with a bachelor's degree. Those who offer services directly to the public, especially in civil engineering, usually need a professional license. The first step is the <a href="https://ncees.org/exams/fe-exam/" target="_blank" rel="noopener">Fundamentals of Engineering exam</a>, which students often take near graduation.</p>
     <p>Rules, titles and degree lengths change from one country to another. In some, a diploma from an approved course is enough to register as an engineer. In others, you need experience and an exam. Check with the professional body of the country where you plan to work.</p>
   </section>
 </Guide>

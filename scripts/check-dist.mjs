@@ -15,6 +15,8 @@ for (const [url, html] of pages) {
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) try { JSON.parse(json); } catch { bad(url, 'broken structured data'); }
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
   if (!image || !existsSync('dist' + new URL(image).pathname)) bad(url, `share image missing (${image})`);
+  for (const [tag, href] of html.matchAll(/<a\s[^>]*href="(https?:\/\/[^"]+)"[^>]*>/g))
+    if (!href.startsWith(site.url) && !tag.includes('target="_blank"')) bad(url, `outside link must open in a new tab: ${href}`);
   for (const [, raw] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const [path, anchor] = plain(raw).split('#'), page = path.split('?')[0];
     if (pages.has(page)) { if (anchor && !pages.get(page).includes(`id="${anchor}"`)) bad(url, `no such place on the page: ${raw}`); }
