@@ -1,23 +1,25 @@
 ---
 // One article teaser. "lead" is the wide card that opens a page,
-// "card" is for grids, "row" for sidebars.
+// "feature" is a large card for the front page, "card" is for grids, "row" for lists.
+// The front page shows reading time in place of the date.
 import { Image } from 'astro:assets';
-import { formatDate, imageOf, placeOf, urlOf, type Article } from '../lib/articles';
-interface Props { article: Article; variant?: 'lead' | 'card' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean }
-const { article, variant = 'card', heading: Heading = 'h3', showTopic = true } = Astro.props;
+import { formatDate, imageOf, placeOf, readingMinutes, urlOf, type Article } from '../lib/articles';
+interface Props { article: Article; variant?: 'lead' | 'feature' | 'card' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean; time?: boolean }
+const { article, variant = 'card', heading: Heading = 'h3', showTopic = true, time = false } = Astro.props;
 const { topic } = placeOf(article);
 const { title, description, pubDate } = article.data;
-const widths = { lead: [480, 800, 1200], card: [320, 480, 800], row: [120, 240] }[variant];
+const widths = { lead: [480, 800, 1200], feature: [480, 800, 1200], card: [320, 480, 800], row: [160, 240, 480] }[variant];
 const sizes = {
   lead: '(min-width: 1280px) 610px, (min-width: 800px) 50vw, 100vw',
+  feature: '(min-width: 1280px) 690px, (min-width: 900px) 55vw, 100vw',
   card: '(min-width: 1280px) 390px, (min-width: 640px) 45vw, 100vw',
-  row: '120px',
+  row: '(min-width: 900px) 220px, 160px',
 }[variant];
 ---
 <article class={variant}>
   <Image src={imageOf(article).src} alt="" widths={widths} sizes={sizes} width={widths.at(-1)} loading={variant === 'lead' ? 'eager' : 'lazy'} fetchpriority={variant === 'lead' ? 'high' : 'auto'} />
   <div>
-    <p class="meta">{showTopic && <b>{topic.name}</b>} <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></p>
+    <p class="meta">{showTopic && <b>{topic.name}</b>} {time ? <span>{readingMinutes(article)} min read</span> : <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}</p>
     <Heading><a href={urlOf(article)}>{title}</a></Heading>
     {variant !== 'row' && <p class="standfirst">{description}</p>}
   </div>
@@ -32,15 +34,19 @@ const sizes = {
   a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
   .meta { font-size: 0.88rem; color: var(--muted); }
   .meta b { color: var(--red); font-weight: 650; margin-right: 0.35rem; }
-  time { white-space: nowrap; }
+  time, .meta span { white-space: nowrap; }
 
-  .lead, .card { background: #fff; border: 1px solid var(--rule); border-radius: var(--round); }
-  .lead a::after, .card a::after { border-radius: var(--round); }
-  .lead:hover, .card:hover { border-color: var(--blue); }
-  .lead img, .card img { border-radius: calc(var(--round) - 1px) calc(var(--round) - 1px) 0 0; }
+  .lead, .feature, .card { background: #fff; border: 1px solid var(--rule); border-radius: var(--round); }
+  .lead a::after, .feature a::after, .card a::after { border-radius: var(--round); }
+  .lead:hover, .feature:hover, .card:hover { border-color: var(--blue); }
+  .lead img, .feature img, .card img { border-radius: calc(var(--round) - 1px) calc(var(--round) - 1px) 0 0; }
   .card div { padding: 1rem 1.15rem 1.4rem; }
   .card h2, .card h3 { font-size: 1.25rem; margin-top: 0.4rem; }
   .card .standfirst { margin-top: 0.45rem; }
+
+  .feature div { padding: 1.25rem 1.4rem 1.5rem; }
+  .feature h2, .feature h3 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); line-height: 1.15; margin-top: 0.4rem; }
+  .feature .standfirst { font-size: 1.05rem; margin-top: 0.55rem; }
 
   .lead div { padding: 1.25rem 1.35rem 1.75rem; }
   .lead h2, .lead h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; margin-top: 0.5rem; }

@@ -1,52 +1,93 @@
 ---
 import Base from '../layouts/Base.astro';
+import Campus from '../components/Campus.astro';
+import GuidePanel from '../components/GuidePanel.astro';
 import Icon from '../components/Icon.astro';
 import ShareLinks from '../components/ShareLinks.astro';
 import Story from '../components/Story.astro';
 import TopicLinks from '../components/TopicLinks.astro';
-import { categories, menu } from '../data/categories';
+import { categories, guide, menu, type Category } from '../data/categories';
 import { site } from '../data/site';
-import { getArticles, placeOf } from '../lib/articles';
+import { getArticles, imageOf, placeOf, type Article } from '../lib/articles';
 
 const articles = await getArticles();
-const [lead, ...rest] = articles;
-const earlier = rest.slice(0, 6);
-const shown = new Set([lead, ...earlier]);
-// A category gets its own section once it can fill a row with articles not shown above.
-const sections = categories
-  .map((category) => ({ category, stories: articles.filter((a) => !shown.has(a) && placeOf(a).category === category).slice(0, 3) }))
-  .filter((s) => s.stories.length >= 3);
+// Top of the page: the newest article, the newest of each other category and then the next newest.
+const latest: Article[] = [articles[0]];
+for (const c of categories) if (placeOf(articles[0]).category !== c) latest.push(...articles.filter((a) => placeOf(a).category === c).slice(0, 1));
+latest.push(...articles.filter((a) => !latest.includes(a)).slice(0, 5 - latest.length));
+latest.sort((a, b) => articles.indexOf(a) - articles.indexOf(b));
+
+/** A category's newest articles that are not above, without repeating a drawing. */
+function pick(slug: string, count: number): { category: Category; stories: Article[] } {
+  const category = categories.find((c) => c.slug === slug)!;
+  const art = new Set<string>();
+  const stories = articles.filter((a) => {
+    const { src } = imageOf(a).src;
+    return !latest.includes(a) && placeOf(a).category === category && !art.has(src) && art.add(src);
+  });
+  return { category, stories: stories.slice(0, count) };
+}
+const engineering = pick('engineering', 3);
+const technology = pick('technology', 5);
+const pair = [pick('robotics-automation', 3), pick('engineering-software', 3)];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, description: site.description };
 ---
-<Base jsonLd={jsonLd}>
-  <header class="hero">
+<Base jsonLd={jsonLd} image="/share.jpg" imageAlt="Drawing of a campus with wind turbines, a robot arm, a data center, an MRI scanner, gears and an airplane">
+  <header class="top">
     <div class="wrap">
-      <h1>{site.tagline.replace(/\.$/, '')}</h1>
-      <p class="about">{site.description}</p>
-      <ShareLinks title={site.name} />
+      <div class="words">
+        <h1>{site.tagline.replace(/\.$/, '')}</h1>
+        <p class="about">{site.description}</p>
+        <p class="go"><a class="main" href="#latest">Read the latest</a><a href={guide.href}>Open the guide</a></p>
+        <ShareLinks title={site.name} />
+      </div>
+      <Campus />
     </div>
   </header>
+
   <div class="wrap">
-    <Story article={lead} variant="lead" heading="h2" />
-
-    {earlier.length > 0 && (
-      <section>
-        <div class="head"><h2>Earlier articles</h2></div>
-        <div class="cards">{earlier.map((a) => <Story article={a} />)}</div>
-      </section>
-    )}
-
-    {sections.map(({ category, stories }) => (
-      <section>
-        <div class="head">
-          <h2><a class="named" href={`/${category.slug}/`}><Icon name={category.slug} />{category.name}</a></h2>
-          <a href={`/${category.slug}/`} aria-label={`See all ${category.name}`}>See all</a>
-        </div>
-        <div class="cards">{stories.map((a) => <Story article={a} />)}</div>
-      </section>
-    ))}
-
+    <section id="latest">
+      <div class="head"><h2>Latest articles</h2></div>
+      <div class="mix">
+        <Story article={latest[0]} variant="feature" time />
+        <div class="rows">{latest.slice(1).map((a) => <Story article={a} variant="row" time />)}</div>
+      </div>
+    </section>
+    <section>
+      <div class="head">
+        <h2><a class="named" href={engineering.category.href}><Icon name={engineering.category.slug} />{engineering.category.name}</a></h2>
+        <a href={engineering.category.href} aria-label={`See all ${engineering.category.name}`}>See all</a>
+      </div>
+      <div class="cards trio">{engineering.stories.map((a) => <Story article={a} time />)}</div>
+    </section>
   </div>
+
+  <GuidePanel />
+
+  <div class="wrap">
+    <section>
+      <div class="head">
+        <h2><a class="named" href={technology.category.href}><Icon name={technology.category.slug} />{technology.category.name}</a></h2>
+        <a href={technology.category.href} aria-label={`See all ${technology.category.name}`}>See all</a>
+      </div>
+      <div class="mix flip">
+        <Story article={technology.stories[0]} variant="feature" time />
+        <div class="rows">{technology.stories.slice(1).map((a) => <Story article={a} variant="row" time />)}</div>
+      </div>
+    </section>
+    <div class="pair">
+      {pair.map(({ category, stories }) => (
+        <section>
+          <div class="head">
+            <h2><a class="named" href={category.href}><Icon name={category.slug} />{category.name}</a></h2>
+            <a href={category.href} aria-label={`See all ${category.name}`}>See all</a>
+          </div>
+          <div class="rows">{stories.map((a) => <Story article={a} variant="row" time />)}</div>
+        </section>
+      ))}
+    </div>
+  </div>
+
   <section class="band">
     <div class="wrap">
       <div class="head"><h2>Browse by subject</h2></div>
@@ -62,8 +103,38 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: sit
   </section>
 </Base>
 <style>
-  .wrap > section { margin-top: 2.75rem; }
-  .named { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .top { background: radial-gradient(60rem 36rem at 74% 42%, #1a4f98, #0b2d5b 72%); color: #dbe6f7; padding-block: clamp(1.5rem, 3vw, 2.5rem); overflow: hidden; }
+  .top .wrap { display: grid; gap: 1.25rem; align-items: center; }
+  .top h1 { color: #fff; font-size: clamp(1.9rem, 3.9vw, 3.1rem); line-height: 1.1; }
+  .top .about { font-size: 1.12rem; margin-top: 1rem; max-width: 34rem; }
+  .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .go a { display: flex; align-items: center; min-height: 3rem; padding-inline: 1.35rem; border: 1px solid #7f9dcb; border-radius: 10px; color: #fff; font-weight: 650; text-decoration: none; }
+  .go a:hover { border-color: #fff; background: rgb(255 255 255 / 0.1); }
+  .go .main { background: #fff; border-color: #fff; color: var(--ink); }
+  .go .main:hover { background: #dbe6f7; }
+  .top :focus-visible { outline-color: #fff; }
+  .top :global([role='group'] > :is(a, button, span)) { color: #b9cdec; }
+  .top :global([role='group'] > :is(a, button):hover) { color: #fff; }
+  @media (min-width: 1000px) { .top .wrap { grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr); gap: 1.5rem; } }
+
+  #latest { scroll-margin-top: calc(var(--bar) + 1rem); }
+  .wrap > section, .pair { margin-top: 2.75rem; }
+  .mix { display: grid; gap: 1.5rem; }
+  @media (min-width: 700px) { .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .rows { display: grid; gap: 1.25rem; align-content: space-between; }
+  .rows :global(.row) { grid-template-columns: clamp(6.5rem, 30%, 10rem) minmax(0, 1fr); gap: 1.1rem; align-items: center; }
+  .rows :global(.row img) { aspect-ratio: 16 / 10; border-radius: 8px; }
+  .rows :global(.row h3) { font-size: 1.12rem; }
+  .pair { display: grid; gap: 2.75rem; }
+  @media (min-width: 900px) {
+    .mix .rows :global(.row) { grid-template-columns: 42% minmax(0, 1fr); }
+    .mix { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; }
+    .flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .flip > :global(.feature) { order: 1; }
+    .pair h2 { font-size: 1.45rem; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  }
+
   .subjects { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(5, auto); justify-content: space-between; }
   .subjects h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
   .subjects h3 a { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }

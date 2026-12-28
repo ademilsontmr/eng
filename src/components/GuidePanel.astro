@@ -1,0 +1,118 @@
+---
+// The guide on the front page: salaries, a small converter, glossary terms and the two article lists.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { guide, guideTopic } from '../data/categories';
+import { glossary, slugOf } from '../data/glossary';
+import { convert, format, quantities, unitOf } from '../data/units';
+import { artOf } from '../lib/articles';
+
+const degrees = (await getCollection('degrees')).sort((a, b) => a.data.order - b.data.order);
+const paid = degrees.filter((d) => d.data.graduatePay && d.data.graduateYears === 5).slice(0, 5).sort((a, b) => b.data.graduatePay! - a.data.graduatePay!);
+const top = paid[0].data.graduatePay!;
+const [degreesTopic, converter, words] = ['engineering-degrees', 'unit-converter', 'glossary'].map(guideTopic);
+const terms = ['Actuator', 'Bearing', 'Creep', 'Fatigue', 'PLC', 'Tolerance', 'Torque', 'Transistor', 'Truss', 'Yield strength'].map((name) => {
+  const term = glossary.find((t) => t.term === name);
+  if (!term) throw new Error(`GuidePanel.astro: "${name}" is not in the glossary`);
+  return term;
+});
+const first = quantities[0];
+const [from, to] = first.start.map((id) => unitOf(first, id));
+---
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2><a class="named" href={guide.href}><Icon name="guide" />Engineering Guide</a></h2><a href={guide.href} aria-label="See all of the guide">See all</a></div>
+    <div class="panels">
+      <div class="panel pay">
+        <h3>What {degrees.length} engineering degrees pay</h3>
+        <p>What you study, where graduates work and what they earn. Here are five of them.</p>
+        <ul role="list">
+          {paid.map((d) => (
+            <li>
+              <a href={`${degreesTopic.href}${d.id}/`}>{d.data.name}</a><b>${d.data.graduatePay!.toLocaleString('en-US')}</b>
+              <i style={`width: ${((100 * d.data.graduatePay!) / top).toFixed(1)}%`}></i>
+            </li>
+          ))}
+        </ul>
+        <p class="note">US median pay five years after a bachelor’s degree. Source: US Department of Education, College Scorecard.</p>
+        <a class="more" href={degreesTopic.href}>Compare all {degrees.length} degrees</a>
+      </div>
+      <form class="panel" id="quick" autocomplete="off">
+        <h3>Convert a unit</h3>
+        <div class="fields">
+          <label>Value <input name="value" type="text" inputmode="decimal" value="1" /></label>
+          <label>Quantity <select name="quantity">{quantities.map((q) => <option value={q.id}>{q.name}</option>)}</select></label>
+        </div>
+        <output name="result">1 {from.symbol} = <b>{format(convert(1, from, to))} {to.symbol}</b></output>
+        <a class="more" href={converter.href}>Open the full converter</a>
+      </form>
+      <div class="panel">
+        <h3>{glossary.length} terms in plain language</h3>
+        <ul class="terms" role="list">{terms.map((t) => <li><a href={`${words.href}#${slugOf(t)}`}>{t.term}</a></li>)}</ul>
+        <a class="more" href={words.href}>Open the glossary</a>
+      </div>
+      {['how-things-work', 'science'].map(guideTopic).map((t) => (
+        <div class="panel drawn">
+          <Image src={artOf(t.slug)} alt="" widths={[240, 480]} width={480} sizes="180px" loading="lazy" />
+          <div><h3><a href={t.href}>{t.name}</a></h3><p>{t.description}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  import { convert, format, parse, quantities, unitOf } from '../data/units';
+  const form = document.querySelector<HTMLFormElement>('#quick')!;
+  const value = form.querySelector('input')!;
+  const quantity = form.querySelector('select')!;
+  const result = form.querySelector('output')!;
+  function show() {
+    const q = quantities.find((x) => x.id === quantity.value)!;
+    const [a, b] = q.start.map((id) => unitOf(q, id));
+    const n = parse(value.value);
+    if (!Number.isFinite(n)) { result.textContent = 'Enter a number, such as 12.5'; return; }
+    if (q.id === 'temperature' && convert(n, a, unitOf(q, 'k')) < 0) { result.textContent = 'That is below absolute zero'; return; }
+    result.replaceChildren(`${format(n)} ${a.symbol} = `, Object.assign(document.createElement('b'), { textContent: `${format(convert(n, a, b))} ${b.symbol}` }));
+  }
+  form.addEventListener('input', show);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  show();
+</script>
+<style>
+  .panels { display: grid; gap: 1.25rem; }
+  .panel { position: relative; display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid var(--rule); border-radius: var(--round); padding: 1.35rem 1.4rem; }
+  h3 { font-size: 1.25rem; }
+  .panel p { margin-top: 0.4rem; }
+  .more { margin-top: auto; padding-top: 0.9rem; color: var(--blue); font-weight: 600; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+
+  .pay ul { width: 100%; list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.95rem; }
+  .pay li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
+  .pay li a { text-decoration: none; }
+  .pay li a:hover { color: var(--blue); text-decoration: underline; }
+  .pay b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pay i { grid-column: 1 / -1; height: 0.5rem; border-radius: 0 4px 4px 0; background: var(--blue); }
+  .panel .note { font-size: 0.85rem; color: var(--muted); margin-top: 1.1rem; }
+
+  .fields { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; width: 100%; margin-top: 0.8rem; }
+  label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+  input, select { display: block; width: 100%; height: 2.75rem; margin-top: 0.25rem; padding: 0 0.7rem; border: 1px solid #b9c6da; border-radius: 8px; background: #fff; color: var(--ink); font: 1rem var(--sans); }
+  output { width: 100%; margin-top: 0.9rem; padding: 0.8rem 1rem; border-radius: 8px; background: var(--tint); font-size: 1.25rem; line-height: 1.35; overflow-wrap: anywhere; }
+  output :global(b), output b { color: var(--ink); white-space: nowrap; }
+
+  .terms { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; padding: 0; }
+  .terms a { display: block; padding: 0.4rem 0.8rem; border-radius: 99px; background: var(--tint); color: var(--ink); font-size: 0.95rem; text-decoration: none; }
+  .terms a:hover { background: var(--ink); color: #fff; }
+
+  .drawn { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem; }
+  .drawn img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .drawn h3 { font-size: 1.1rem; }
+  .drawn h3 a { text-decoration: none; }
+  .drawn h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
+  .drawn:hover { border-color: var(--blue); }
+  .drawn:hover h3 a { color: var(--blue); }
+  .drawn p { font-size: 0.95rem; }
+  @media (min-width: 700px) { .panels { grid-template-columns: 1fr 1fr; } .pay { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .panels { grid-template-columns: 1.15fr 1fr 1fr; } .pay { grid-column: 1; grid-row: span 2; } }
+</style>

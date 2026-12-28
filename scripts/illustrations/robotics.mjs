@@ -5,7 +5,7 @@ export function industrialRobotics() {
   const s = new Scene();
   const disc = (x, z, r, y0, y1, color, holes) => s.solid(circle(x, z, r), y0, y1, color, { plane: 'y', holes });
   const bar = (a, b, y0, y1, color) => s.solid(link(a, b), y0, y1, color, { plane: 'y' });
-  s.loose(() => s.solid(rect(-6, -11, 21, 21), -0.7, 0, c.navy));
+  s.floor(-6, -11, 21, 21);
   for (const w of [-0.6, -0.2]) s.line(lift(circle(0, 0, 3.6 - w), 0.01), { opacity: 0.35, close: true, dash: w === -0.2 ? '8 8' : undefined });
   // Pedestal and turret
   s.shadow(lift(circle(0.5, 0.5, 2.9), 0), 0.7);

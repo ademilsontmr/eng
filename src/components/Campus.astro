@@ -1,0 +1,61 @@
+---
+// The drawing on the front page. Every plot is a link to the article that explains it.
+import { Image } from 'astro:assets';
+import art from '../assets/illustrations/home.webp';
+import { getArticles, urlOf } from '../lib/articles';
+
+// Column and row of each plot in scripts/illustrations/home.mjs, back to front.
+const plots: [number, number, string][] = [
+  [0, 0, 'engineering/how-wind-turbines-work'],
+  [1, 0, 'engineering-software/what-is-bim-clash-detection'],
+  [0, 1, 'technology/how-data-centers-stay-cool'],
+  [2, 0, 'engineering/how-fast-ev-charging-works'],
+  [1, 1, 'robotics-automation/types-of-industrial-robots'],
+  [0, 2, 'technology/how-mri-works'],
+  [2, 1, 'engineering/how-gear-ratios-work'],
+  [1, 2, 'technology/sk-hynix-hbm4e-mass-production'],
+  [2, 2, 'engineering/why-airplane-windows-are-rounded'],
+];
+// The drawing's isometric projection and the scale it was rendered at
+const SCALE = 16.0037, TOP = 53.53, PLOT = 16, STEP = 19;
+const project = (x: number, y: number) => [800 + (x - y) * 0.8660254 * SCALE, TOP + (x + y) * 0.5 * SCALE];
+const articles = await getArticles();
+const links = plots.map(([i, j, id]) => {
+  const article = articles.find((a) => a.id === id);
+  if (!article) throw new Error(`Campus.astro: there is no article "${id}"`);
+  const [x, y] = [i * STEP, j * STEP];
+  const corners = [project(x, y), project(x + PLOT, y), project(x + PLOT, y + PLOT), project(x, y + PLOT)];
+  return { href: urlOf(article), title: article.data.title, points: corners.map((c) => c.map((n) => n.toFixed(1)).join()).join(' ') };
+});
+---
+<div class="campus">
+  <Image src={art} alt="" widths={[480, 800, 1200, 1600]} width={1600} sizes="(min-width: 1280px) 720px, (min-width: 1000px) 56vw, (min-width: 740px) 736px, 100vw" loading="eager" fetchpriority="high" quality={80} />
+  <svg viewBox="0 0 1600 1000" role="group" aria-label="Explore the drawing">
+    {links.map((l) => <a href={l.href} aria-label={l.title} data-title={l.title}><polygon points={l.points} /></a>)}
+  </svg>
+  <p aria-hidden="true">Pick a part of the drawing to see how it works</p>
+</div>
+<script>
+  // The line under the drawing names the article that a plot opens.
+  const label = document.querySelector<HTMLElement>('.campus p')!;
+  const hint = label.textContent;
+  document.querySelectorAll<SVGAElement>('.campus a').forEach((a) => {
+    const name = () => { label.textContent = a.dataset.title!; label.classList.add('named'); };
+    const reset = () => { label.textContent = hint; label.classList.remove('named'); };
+    a.addEventListener('pointerenter', name);
+    a.addEventListener('focus', name);
+    a.addEventListener('pointerleave', reset);
+    a.addEventListener('blur', reset);
+  });
+</script>
+<style>
+  .campus { position: relative; width: 100%; max-width: 46rem; margin-inline: auto; }
+  img { width: 100%; height: auto; }
+  svg { position: absolute; inset: 0; width: 100%; aspect-ratio: 8 / 5; }
+  polygon { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: 0; stroke-width: 5; stroke-linejoin: round; transition: fill-opacity 0.15s, stroke-opacity 0.15s; }
+  a:hover polygon { fill-opacity: 0.1; stroke-opacity: 1; }
+  a:focus { outline: none; }
+  a:focus-visible polygon { fill-opacity: 0.15; stroke-opacity: 1; stroke-width: 9; }
+  p { min-height: 1.5em; text-align: center; font-size: 0.92rem; color: #b9cdec; }
+  .named { color: #fff; font-weight: 600; }
+</style>

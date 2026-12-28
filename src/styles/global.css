@@ -33,6 +33,8 @@ img { display: block; max-width: 100%; }
 .head h2 { font-size: 1.7rem; }
 .head a { text-decoration: none; }
 .head a:hover { color: var(--blue); text-decoration: underline; }
+@media (max-width: 479px) { .head h2 { font-size: clamp(1rem, 5.1vw, 1.5rem); } }
+.head .named { display: inline-flex; align-items: center; gap: 0.6rem; }
 .head > a { font-weight: 600; font-size: 0.95rem; color: var(--blue); white-space: nowrap; }
 
 /* Title area at the top of the front page and of every listing */

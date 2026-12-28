@@ -64,3 +64,11 @@ export function format(value: number): string {
   }
   return n.toLocaleString('en-US', { maximumFractionDigits: 12 }).replace('-', '−');
 }
+
+/** Accepts 1,234.5 as well as a decimal comma (2,5) and scientific notation (1e6). */
+export function parse(text: string): number {
+  let t = text.trim().replace(/\s/g, '').replace('−', '-');
+  if (/^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replaceAll(',', '');
+  else if (/^[-+]?\d*,\d+$/.test(t)) t = t.replace(',', '.');
+  return t ? Number(t) : NaN;
+}

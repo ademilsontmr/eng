@@ -62,8 +62,12 @@ export function gear(cx, cy, teeth, module, angle = 0) {
   return out.map(([r, a]) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]);
 }
 
+let ids = 0, nested = false;
+/** Runs a drawing and returns its shapes, without the floor, to be placed inside a larger scene. */
+export const part = (draw) => { nested = true; try { return draw(); } finally { nested = false; } };
+
 export class Scene {
-  constructor() { this.items = []; this.defs = new Map(); this.bounds = [Infinity, Infinity, -Infinity, -Infinity]; this.ids = 0; }
+  constructor() { this.items = []; this.defs = new Map(); this.bounds = [Infinity, Infinity, -Infinity, -Infinity]; }
   path(points3, close = true) {
     return points3.map((p, i) => {
       const [x, y] = project(p);
@@ -111,7 +115,7 @@ export class Scene {
     };
     let svg = walls(outline, false); // first, so far teeth never show through a hole
     for (const hole of holes) {
-      const id = `h${this.ids++}`, d = this.path(lift(hole, w1));
+      const id = `h${ids++}`, d = this.path(lift(hole, w1));
       svg += `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${walls(hole, true)}</g>`;
     }
     const top = this.path(lift(outline, w1)) + holes.map((h) => this.path(lift(h, w1))).join('');
@@ -121,7 +125,7 @@ export class Scene {
 
   box(x, y, w, d, z0, z1, color, opt) { this.solid(rect(x, y, w, d), z0, z1, color, opt); }
   /** The slab every scene stands on. It may run off the canvas. */
-  floor(x, y, w, d, z = 0) { this.loose(() => this.box(x, y, w, d, z - 0.7, z, palette.navy)); }
+  floor(x, y, w, d, z = 0) { if (!nested) this.loose(() => this.box(x, y, w, d, z - 0.7, z, palette.navy)); }
   gradient(kind, color, stops) {
     const id = `${kind}${color.slice(1)}`;
     if (!this.defs.has(id)) this.defs.set(id, kind === 'ball'
@@ -158,13 +162,23 @@ export class Scene {
     this.raw(`<path d="M${p.map((q) => q.map((n) => n.toFixed(3)).join(' ')).join('L')}Z" fill="${color}"/>`);
   }
 
-  render({ margin = 90, shift = [0, 0], zoom = 1 } = {}) {
+  /** Puts a `part` at a point of this scene. The projection is linear, so moving it in 2D is moving it in 3D. */
+  place(scene, at, k) {
+    const [x, y] = project(at), [x0, y0, x1, y1] = scene.bounds;
+    if (!this.frozen) this.bounds = [Math.min(this.bounds[0], x + x0 * k), Math.min(this.bounds[1], y + y0 * k), Math.max(this.bounds[2], x + x1 * k), Math.max(this.bounds[3], y + y1 * k)];
+    for (const [id, def] of scene.defs) this.defs.set(id, def);
+    const thin = scene.items.join('').replace(/<path[^>]*vector-effect[^>]*>/g, (tag) => tag.replace(/stroke-width="([\d.]+)"/, (_, w) => `stroke-width="${(w * Math.max(0.55, k)).toFixed(2)}"`));
+    this.raw(`<g transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${k})">${thin}</g>`);
+  }
+
+  render({ margin = 90, shift = [0, 0], zoom = 1, backdrop = true } = {}) {
+    if (nested) return this;
     const [x0, y0, x1, y1] = this.bounds;
     const k = Math.min((W - 2 * margin) / (x1 - x0), (H - 2 * margin) / (y1 - y0)) * zoom;
     const tx = W / 2 - ((x0 + x1) / 2) * k + shift[0], ty = H / 2 - ((y0 + y1) / 2) * k + shift[1];
     // Isometric graph paper behind everything
     let grid = '';
     for (let i = -30; i < 60; i++) grid += `M${i * 62} 0l${H * 1.7320508} ${H}M${i * 62} ${H}l${H * 1.7320508} ${-H}`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#15417f"/><stop offset="1" stop-color="#0a2850"/></radialGradient><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(9 / k).toFixed(4)}"/></filter>${[...this.defs.values()].join('')}</defs><rect width="${W}" height="${H}" fill="url(#bg)"/><path d="${grid}" stroke="#8ab8ff" stroke-opacity=".07" fill="none"/><g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(3)})" stroke-linecap="round" stroke-linejoin="round">${this.items.join('')}</g></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#15417f"/><stop offset="1" stop-color="#0a2850"/></radialGradient><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(9 / k).toFixed(4)}"/></filter>${[...this.defs.values()].join('')}</defs>${backdrop ? `<rect width="${W}" height="${H}" fill="url(#bg)"/><path d="${grid}" stroke="#8ab8ff" stroke-opacity=".07" fill="none"/>` : ''}<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(3)})" stroke-linecap="round" stroke-linejoin="round">${this.items.join('')}</g></svg>`;
   }
 }

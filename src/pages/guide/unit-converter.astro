@@ -83,7 +83,7 @@ const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', ur
   </section>
 </Guide>
 <script>
-  import { convert, format, quantities, unitOf } from '../../data/units';
+  import { convert, format, parse, quantities, unitOf } from '../../data/units';
   const form = document.querySelector<HTMLFormElement>('#converter')!;
   const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T;
   const quantity = field<HTMLSelectElement>('quantity');
@@ -91,14 +91,6 @@ const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', ur
   const from = field<HTMLSelectElement>('from');
   const to = field<HTMLSelectElement>('to');
   const result = field<HTMLOutputElement>('result');
-
-  /** Accepts 1,234.5 as well as a decimal comma (2,5) and scientific notation (1e6). */
-  function parse(text: string): number {
-    let t = text.trim().replace(/\s/g, '').replace('−', '-');
-    if (/^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replaceAll(',', '');
-    else if (/^[-+]?\d*,\d+$/.test(t)) t = t.replace(',', '.');
-    return t ? Number(t) : NaN;
-  }
 
   function show() {
     const q = quantities.find((x) => x.id === quantity.value)!;
