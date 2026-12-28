@@ -10,11 +10,13 @@ import Header from '../components/Header.astro';
 import Logo from '../components/Logo.astro';
 import { menu } from '../data/categories';
 import { site } from '../data/site';
+import { ogPath } from '../lib/og';
 
-interface Props { title?: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; image?: string; imageAlt?: string; published?: Date; modified?: Date; section?: string; jsonLd?: object }
-const { title, description = site.description, type = 'website', noindex = false, image = '/share.jpg', imageAlt = 'Drawing of a campus with wind turbines, a robot arm, a data center, an MRI scanner, gears and an airplane', published, modified, section, jsonLd } = Astro.props;
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; published?: Date; modified?: Date; section?: string; jsonLd?: object }
+const { title, description = site.description, type = 'website', noindex = false, published, modified, section, jsonLd } = Astro.props;
 // Search results cut titles at about 60 characters, so a long one goes without the site's name.
 const fullTitle = title ? (title.length > 52 ? title : `${title} | ${site.name}`) : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
+const image = new URL(ogPath(noindex ? '/' : Astro.url.pathname), Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
@@ -35,8 +37,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, Astro.site).href} />
-    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Illustration: ${title ?? site.tagline.replace(/\.$/, '')}`} />
     <meta property="og:locale" content="en_US" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}

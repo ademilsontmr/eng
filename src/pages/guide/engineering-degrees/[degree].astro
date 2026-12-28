@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Guide from '../../../layouts/Guide.astro';
 import Icon from '../../../components/Icon.astro';
 import { guideTopic } from '../../../data/categories';
+import { ogPath } from '../../../lib/og';
 import { abs, person, publisher } from '../../../lib/seo';
 
 export async function getStaticPaths() {
@@ -23,7 +24,7 @@ const parent = guideTopic('engineering-degrees');
 const { Content } = await render(degree);
 const article = {
   '@type': 'Article', headline: `${name} Degree`, description, inLanguage: 'en',
-  image: abs('/share.jpg'), datePublished: '2026-12-27T12:00:00Z',
+  image: abs(ogPath(Astro.url.pathname)), datePublished: '2026-12-27T12:00:00Z',
   author: person, publisher,
   mainEntityOfPage: abs(`${parent.href}${degree.id}/`),
   about: { '@type': 'Thing', name }, citation: sources.map((s) => s.url),

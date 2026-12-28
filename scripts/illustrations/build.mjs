@@ -56,6 +56,3 @@ await Promise.all(Object.entries(drawings)
   .filter(([name]) => !only.length || only.some((o) => name.endsWith(o)))
   .map(([name, draw]) => sharp(Buffer.from(draw()), { limitInputPixels: false }).webp({ quality: 92 }).toFile(`${out}${name}.webp`)
     .then((f) => console.log(name, `${f.width}x${f.height}`, `${Math.round(f.size / 1024)} KB`))));
-
-// The picture that social networks show for the front page
-if (!only.length || only.includes('home')) await sharp(Buffer.from(home.campus())).resize(1200, 630, { fit: 'contain', background: '#0b2d5b' }).flatten({ background: '#0b2d5b' }).jpeg({ quality: 84 }).toFile(fileURLToPath(new URL('../../public/share.jpg', import.meta.url)));

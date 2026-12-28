@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import Icon from '../../components/Icon.astro';
+import Logo from '../../components/Logo.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import { author } from '../../data/author';
 import { formatDate, getArticles, imageOf, placeOf, readingMinutes, urlOf, wordCount, type Article } from '../../lib/articles';
@@ -36,7 +37,7 @@ const jsonLd = {
   ],
 };
 ---
-<Base title={title} description={description} type="article" image={share.src} imageAlt={image.alt} published={pubDate} modified={updatedDate} section={category.name} jsonLd={jsonLd}>
+<Base title={title} description={description} type="article" published={pubDate} modified={updatedDate} section={category.name} jsonLd={jsonLd}>
   <div class="hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -54,6 +55,7 @@ const jsonLd = {
       <ShareLinks title={title} />
       <figure>
         <Image src={image.src} alt={image.alt} widths={[480, 800, 1200, 1600]} width={1200} sizes="(min-width: 800px) 704px, 100vw" loading="eager" fetchpriority="high" />
+        {!image.credit && <span class="signature" aria-hidden="true"><Logo /></span>}
         {image.credit && (
           <figcaption>
             Photo: <a href={image.credit.source}>{image.credit.author}</a>, {image.credit.licenseUrl ? <a href={image.credit.licenseUrl} rel="license">{image.credit.license}</a> : image.credit.license}
@@ -122,7 +124,12 @@ const jsonLd = {
   .page { padding-top: 1.8rem; }
   article { max-width: 44rem; min-width: 0; }
   .by { font-size: 0.95rem; color: var(--muted); }
-  figure { margin-block: 1.2rem 1.6rem; }
+  figure { position: relative; margin-block: 1.2rem 1.6rem; }
+  /* Our logo on our own drawings, in the empty corner */
+  .signature { --logo-ink: #fff; --logo-accent: #9cc0f5; position: absolute; top: 1rem; left: 1.1rem; opacity: 0.8; pointer-events: none; }
+  .signature :global(.logo) { height: 1.3rem; }
+  /* On phones the name would run over the drawing, so only the symbol stays. */
+  @media (max-width: 599px) { .signature { top: 0.65rem; left: 0.7rem; } .signature :global(.logo g) { display: none; } }
   figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); border-radius: var(--round); }
   figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 
