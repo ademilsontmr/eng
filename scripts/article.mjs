@@ -76,7 +76,7 @@ if (command === 'next') {
   if (/[—–]/.test(everything)) bad('Do not use long dashes. Write a comma, a period or "to"');
   if (/\b(as an ai|language model|this article was (written|generated)|in conclusion|delve|game.changer|ever-evolving|in today's (fast|world))\b/i.test(everything)) bad('The text has a filler phrase or talks about how it was written');
 
-  const pages = new Set(['/', '/about/', '/news/', guide.href, ...guide.topics.map((t) => t.href), ...categories.flatMap((c) => [c.href, ...c.topics.map((t) => t.href)]),
+  const pages = new Set(['/', '/about/', '/contact/', '/how-we-work/', '/privacy/', '/news/', guide.href, ...guide.topics.map((t) => t.href), ...categories.flatMap((c) => [c.href, ...c.topics.map((t) => t.href)]),
     ...others.map((o) => `/${o.id}/`), ...globSync('src/content/degrees/*.md').map((f) => `/guide/engineering-degrees/${f.split(/[\\/]/).pop().replace('.md', '')}/`)]);
   const links = [...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]), internal = new Set();
   for (const link of links) {

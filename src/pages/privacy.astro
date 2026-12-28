@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+---
+<Page title="Privacy" heading="Privacy"
+  intro="You can read the whole site without an account and without telling us who you are."
+  description={`What ${site.name} does and does not know about its visitors: no accounts, no ads and no tracking cookies of its own, explained in plain language.`}>
+  <div class="prose">
+    <p>Last updated: December 28, 2026.</p>
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not ask you to create an account.</li>
+      <li>We do not show ads.</li>
+      <li>Our pages do not set cookies and do not include visitor tracking tools.</li>
+      <li>We do not sell personal information.</li>
+    </ul>
+    <h2>What our host receives</h2>
+    <p>The site is delivered by Cloudflare. Like any web host, Cloudflare receives technical data when your browser asks for a page, such as your IP address, the type of browser and the page address. It uses this data to deliver the site and protect it from attacks, and it may set a security cookie if it needs to check that a visitor is not a robot. The <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a> gives the details.</p>
+    <h2>Search and tools</h2>
+    <p>The search and the <a href="/guide/unit-converter/">unit converter</a> do their work inside your browser. The words you search for can appear in the address of the results page, so avoid typing personal information there.</p>
+    <h2>If you write to us</h2>
+    <p>When you send an email, we receive your address and whatever you write. We use them to read and answer your message. Our email is provided by Google. You can ask us to delete your messages at any time.</p>
+    <h2>Links to other sites</h2>
+    <p>Sources, social networks and share buttons lead to other sites, which have their own rules. The share buttons are simple links, and they send nothing until you click.</p>
+    <h2>Changes and questions</h2>
+    <p>If this page changes, the date at the top changes too. For any question about privacy, use the <a href="/contact/">Contact</a> page.</p>
+  </div>
+</Page>

@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+import { abs, publisher } from '../lib/seo';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebPage', name: `How ${site.name} works`, url: abs('/how-we-work/'), publisher };
+---
+<Page title="How We Work" heading="How We Work" jsonLd={jsonLd}
+  intro="How we choose subjects, what we ask of a source and what we do about mistakes."
+  description={`How ${site.name} chooses subjects, uses sources, shows its numbers and corrects mistakes in articles about engineering and technology.`}>
+  <div class="prose">
+    <h2>Choosing a subject</h2>
+    <p>We look for specific questions that people ask, such as how something works, how to choose between two things or what a term means in practice. We prefer subjects that stay useful for years.</p>
+    <p>News must be confirmed by the organization behind it. We do not cover rumors, and we do not rank products that we have not tested.</p>
+    <h2>Sources</h2>
+    <p>We look first for original sources: universities, laboratories, government agencies, standards bodies, scientific papers and the makers of the technology. They are listed at the end of the article, and each link opens in a new tab.</p>
+    <p>When two sources disagree, the article should say so or leave the point out.</p>
+    <h2>Numbers</h2>
+    <p>A calculation in an article shows its values and units, so that you can repeat it. When a value is only an example, the text says so.</p>
+    <h2>Checks</h2>
+    <p>Before an article is published, a program checks its format, its list of sources and its links. No check catches everything, so the sources are always there for you to compare, and we ask readers to report mistakes.</p>
+    <h2>Drawings</h2>
+    <p>The illustrations are made for {site.name}. They are simplified to show an idea, so do not use them for measurements or construction.</p>
+    <h2 id="corrections">Corrections</h2>
+    <p>If you find a mistake, <a href="/contact/">write to us</a>. We compare your message with the sources and, if the article is wrong, we correct it.</p>
+    <h2>Independence</h2>
+    <p>{site.name} is an independent site. It is not connected to the companies, universities, agencies or sports organizations that appear in the articles.</p>
+    <h2>What the articles are not</h2>
+    <p>They explain how things work. They do not replace a technical standard, the manual of a device or the advice of a licensed engineer, doctor or other professional.</p>
+  </div>
+</Page>

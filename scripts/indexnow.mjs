@@ -31,6 +31,7 @@ for (const a of articles) {
   list(`/${a.category}/${a.topic}/`, (b) => b.topic === a.topic);
 }
 signs['/about/'] = source('src/pages/about.astro', 'src/data/author.ts');
+for (const page of ['contact', 'how-we-work', 'privacy']) signs[`/${page}/`] = source(`src/pages/${page}.astro`);
 signs['/guide/glossary/'] = source('src/data/glossary.ts');
 signs['/guide/unit-converter/'] = source('src/data/units.ts', 'src/pages/guide/unit-converter.astro');
 

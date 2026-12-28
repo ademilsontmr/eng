@@ -7,7 +7,7 @@ import { getArticles } from '../../lib/articles';
 const faq = [
   { q: 'Is the guide free to use?', a: 'Yes. Every article, the glossary and the converter are free, and none of them asks you to create an account.' },
   { q: 'Can I use the converter for professional work?', a: 'It uses the standard conversion factors and shows six significant digits. As with any tool, check critical values against your own project documents.' },
-  { q: 'Who writes the guide?', a: 'Ademilson Ramos writes and edits EngiScope. Articles list their sources, so you can check a figure or read further.' },
+  { q: 'Who writes the guide?', a: 'Ademilson Ramos, an electronic engineer, runs EngiScope. The [How We Work](/how-we-work/) page explains how we choose subjects and sources. Every article lists its sources, so you can check a figure or read further.' },
 ];
 const stories = (await getArticles()).filter((a) => a.data.guide).slice(0, 3);
 const featured = ['Torque', 'Stress', 'Actuator', 'Fatigue', 'Semiconductor', 'Tolerance', 'Digital twin', 'Gear ratio', "Ohm's law", 'Inverter'];

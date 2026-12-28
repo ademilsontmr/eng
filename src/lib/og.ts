@@ -54,6 +54,9 @@ export async function getCards(): Promise<Card[]> {
     { path: '/', label: site.name, title: site.tagline.replace(/\.$/, ''), art: 'illustrations/home.webp' },
     { path: '/news/', label: 'News', title: 'Engineering and Tech News', art: 'illustrations/home.webp' },
     { path: '/about/', label: 'About', title: 'Who writes EngiScope', art: 'authors/ademilson-ramos.webp' },
+    { path: '/contact/', label: 'Contact', title: 'Write to EngiScope', art: 'illustrations/home.webp' },
+    { path: '/how-we-work/', label: 'About', title: 'How We Work', art: 'illustrations/home.webp' },
+    { path: '/privacy/', label: 'About', title: 'Privacy', art: 'illustrations/home.webp' },
     ...categories.flatMap((c) => [
       { path: c.href, label: 'Articles', title: c.name, art: cover[c.slug] },
       ...c.topics.map((t) => ({ path: t.href, label: c.name, title: t.name, art: topic(t.slug) })),

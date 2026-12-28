@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+import { abs, publisher } from '../lib/seo';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ContactPage', name: `Contact ${site.name}`, url: abs('/contact/'),
+  about: { ...publisher, email: site.email },
+};
+const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+---
+<Page title="Contact" heading={`Contact ${site.name}`} jsonLd={jsonLd}
+  intro="Questions, corrections and ideas are welcome. There is no form to fill in: just send an email."
+  description={`Write to ${site.name} by email: report a mistake in an article, suggest a subject, ask a question about the guide or talk about working together.`}>
+  <div class="prose">
+    <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <h2>Report a mistake</h2>
+    <p>This is the most useful message you can send. Tell us:</p>
+    <ul>
+      <li>the title or the address of the page;</li>
+      <li>the sentence or number that looks wrong;</li>
+      <li>where we can confirm the right information, if you know.</li>
+    </ul>
+    <p><a href={mail('Correction')}>Send a correction</a>. The page <a href="/how-we-work/#corrections">How We Work</a> explains what we do with it.</p>
+    <h2>Suggest a subject</h2>
+    <p>Is there a machine, a structure or a technology that you have always wanted to understand? A specific question works best. "Why do airplane windows have a small hole?" helps us more than "airplanes".</p>
+    <p><a href={mail('Subject for an article')}>Suggest a subject</a>.</p>
+    <h2>Use our content</h2>
+    <p>You are welcome to link to any page. To republish an article or a drawing, <a href={mail('Permission to use content')}>ask for permission</a> first and say where it would appear.</p>
+    <h2>Press and partnerships</h2>
+    <p>For interviews, partnerships and advertising, <a href={mail('Press or partnership')}>write to us</a> and include the name of your organization.</p>
+    <h2>What we cannot do</h2>
+    <p>The articles are for general information. We cannot approve a project, check the safety of an installation or give medical advice by email. For that, talk to a licensed professional where you live.</p>
+    <p>To learn who runs the site, see the <a href="/about/">About</a> page. To learn what happens to your message, see <a href="/privacy/">Privacy</a>.</p>
+  </div>
+</Page>

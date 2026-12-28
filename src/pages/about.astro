@@ -1,38 +1,47 @@
 ---
 import AuthorBox from '../components/AuthorBox.astro';
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
 import { author } from '../data/author';
-import { person, publisher } from '../lib/seo';
-import { categories } from '../data/categories';
+import { categories, guide } from '../data/categories';
 import { site } from '../data/site';
+import { abs, person, publisher } from '../lib/seo';
 const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${site.name}`, url: new URL('/about/', Astro.site).href,
+  '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${site.name}`, url: abs('/about/'),
   about: { ...person, description: author.bio }, publisher,
 };
 ---
-<Base title="About" description={`${site.name} explains engineering, energy, aviation, science, health technology, robotics and software in plain language. Meet Ademilson Ramos, who runs it.`} jsonLd={jsonLd}>
-  <div class="column">
-    <h1>About {site.name}</h1>
-    <div class="prose">
-      <p>{site.name} explains how technology works, from motors, circuits and machines to aircraft, wind farms, medical scanners, computer chips and industrial robots. We write for students, working engineers and anyone curious about how things are built.</p>
-      <h2>What we cover</h2>
-      <ul>{categories.map((c) => <li><a href={`/${c.slug}/`}>{c.name}</a>: {c.description}</li>)}</ul>
-      <p>The <a href="/guide/">Guide</a> adds science, engineering degrees, a unit converter and a glossary.</p>
-      <h2>Who is behind {site.name}</h2>
-      <p>{site.name} is run by Ademilson Ramos, an electronic engineer from Brazil who believes that technology is worth explaining well, because it changes people's lives.</p>
-    </div>
-    <AuthorBox />
-    <div class="prose">
-      <h2>What you can expect here</h2>
-      <ul>
-        <li><strong>Plain language.</strong> Technical words are explained the first time they matter.</li>
-        <li><strong>Real numbers.</strong> Many articles include a short calculation that you can repeat yourself.</li>
-        <li><strong>Open sources.</strong> The references are listed at the end, so you can check them.</li>
-      </ul>
-    </div>
+<Page title="About" heading={`About ${site.name}`} jsonLd={jsonLd}
+  intro="Most of the technology around us works out of sight. We open it up and show what is inside."
+  description={`${site.name} explains how machines, energy and technology work, in plain language and with sources. Meet Ademilson Ramos, who runs the site.`}>
+  <div class="prose">
+    <p>An elevator, a phone charger and a bridge have something in common. We trust them every day, and few of us could say how they work. {site.name} exists to answer that question, for one machine, material or system at a time.</p>
+    <p>The site is free, and you do not need an account to read it.</p>
+    <h2>Who it is for</h2>
+    <ul>
+      <li><strong>Curious readers</strong> who want a clear answer without a textbook.</li>
+      <li><strong>Students</strong> who are choosing a degree or need a second explanation of a hard subject.</li>
+      <li><strong>Engineers and technicians</strong> who want to understand a field next to their own.</li>
+    </ul>
+    <h2>What you will find</h2>
+    <p>Articles are divided into five areas:</p>
+    <ul>{categories.map((c) => <li><a href={c.href}>{c.name}</a>: {c.description}</li>)}</ul>
+    <p>The <a href={guide.href}>Guide</a> holds the pages that you may want to come back to:</p>
+    <ul>{guide.topics.map((t) => <li><a href={t.href}>{t.name}</a>: {t.description}</li>)}</ul>
+    <p>The <a href="/news/">News</a> page follows recent stories and explains the engineering behind them.</p>
+    <h2>How we explain things</h2>
+    <ul>
+      <li><strong>Plain language.</strong> Technical words are explained the first time they matter.</li>
+      <li><strong>Real numbers.</strong> Many articles include a short calculation that you can repeat yourself.</li>
+      <li><strong>Limits, too.</strong> We also say what a technology cannot do and where it goes wrong.</li>
+      <li><strong>Open sources.</strong> The references are listed at the end, so you can check them.</li>
+    </ul>
+    <p>The page <a href="/how-we-work/">How We Work</a> describes how we choose subjects and sources, and what happens when we get something wrong.</p>
+    <h2>Who is behind {site.name}</h2>
+    <p>{site.name} is an independent site run by Ademilson Ramos, an electronic engineer from Brazil who believes that technology is worth explaining well, because it changes people's lives.</p>
   </div>
-</Base>
-<style>
-  .column { max-width: 46rem; margin-inline: auto; padding: 2.5rem var(--gutter) 0; }
-  .prose { margin-top: 2rem; }
-</style>
+  <AuthorBox />
+  <div class="prose">
+    <h2>Talk to us</h2>
+    <p>Did you find a mistake, or is there something you would like to see explained? The <a href="/contact/">Contact</a> page has our email address.</p>
+  </div>
+</Page>
