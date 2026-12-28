@@ -26,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="max-image-preview:large" /><link rel="canonical" href={canonical} /></>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={site.name} />
@@ -66,7 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 1rem; top: 1rem; z-index: 30; background: #fff; padding: 0.5rem 1rem; }
   footer { margin-top: 5rem; padding-block: 2.75rem; background: var(--ink); color: #d5dff0; }
-  .name { --logo-ink: #fff; --logo-accent: #9cc0f5; --logo-line: #ff5a68; margin-bottom: 0.9rem; }
+  .name { --logo-ink: #fff; --logo-accent: #9cc0f5; margin-bottom: 0.9rem; }
   footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.6rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #2c4c7a; }
   footer a { padding-block: 0.3rem; color: #fff; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
