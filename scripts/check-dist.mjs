@@ -21,7 +21,7 @@ for (const [url, html] of pages) {
     else if (!existsSync('dist' + page) || page.endsWith('/')) bad(url, `broken link ${raw}`);
   }
 }
-const listed = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>([^<]+)/g)].map((m) => m[1].replace(site.url, ''));
+const listed = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)/g)].map((m) => m[1].replace(site.url, ''));
 for (const l of listed) if (!pages.has(l) || pages.get(l).includes('noindex')) bad(l, 'should not be in the sitemap');
 if (problems.length) { console.log(problems.join('\n')); process.exit(1); }
 console.log(`OK: ${pages.size} pages, ${listed.length} in the sitemap`);

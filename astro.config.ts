@@ -1,4 +1,4 @@
-import { globSync, readFileSync } from 'node:fs';
+import { copyFileSync, globSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { topicSlugs } from './src/data/categories';
@@ -25,5 +25,7 @@ export default defineConfig({
         return !page.endsWith('/search/') && (!topicSlugs.includes(topic) || published.has(topic));
       },
     }),
+    // The same list at the usual address, without an index in between
+    { name: 'sitemap-xml', hooks: { 'astro:build:done': ({ dir }) => copyFileSync(new URL('sitemap-0.xml', dir), new URL('sitemap.xml', dir)) } },
   ],
 });
