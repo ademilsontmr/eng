@@ -16,7 +16,8 @@ interface Props { title?: string; description?: string; type?: 'website' | 'arti
 const { title, description = site.description, type = 'website', noindex = false, published, modified, section, jsonLd } = Astro.props;
 // Search results cut titles at about 60 characters, so a long one goes without the site's name.
 const fullTitle = title ? (title.length > 52 ? title : `${title} | ${site.name}`) : site.homeTitle;
-const image = new URL(ogPath(noindex ? '/' : Astro.url.pathname), Astro.site).href;
+// Cloudflare keeps these pictures for a week. Raise the number when a picture that already exists changes.
+const image = new URL(`${ogPath(noindex ? '/' : Astro.url.pathname)}?v=2`, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
@@ -59,6 +60,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <p>{site.tagline}</p>
         <nav aria-label="Footer">
           {menu.map((c) => <a href={c.href}>{c.name}</a>)}
+          <a href="/news/">News</a>
           <a href="/search/">Search</a>
           <a href="/about/">About</a>
           <a href="/rss.xml">RSS</a>

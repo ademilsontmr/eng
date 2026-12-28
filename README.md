@@ -25,6 +25,7 @@ pubDate: 2027-01-05
 updatedDate: 2027-02-01                           # optional
 guide: true                                       # optional, also lists it in Guide > How Things Work
 science: true                                     # optional, also lists it in Guide > Science
+news: true                                        # optional, also lists it on /news/, which shows the ten newest
 draft: true                                       # optional, keeps it out of the build
 sources:                                          # optional, listed under the article
   - title: "NIST: the original report"

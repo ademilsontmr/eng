@@ -3,6 +3,7 @@ title: "Shine a Light on This Semiconductor and It Gets Stronger"
 description: "Violet light made zinc oxide crystals up to 2.2 times harder to deform, and changed how they bend. The cause lies in moving defects."
 topic: semiconductors
 pubDate: 2026-12-27T22:45:00Z
+news: true
 science: true
 sources:
   - title: "University of Osaka: news release"

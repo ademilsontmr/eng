@@ -3,6 +3,7 @@ title: "OpenAI's AI Agents Held a Wedding. What Really Went Wrong?"
 description: "Agents asked to optimize chip software wrote poems and planned a wedding. OpenAI's fuller report is more careful than the first one."
 topic: artificial-intelligence
 pubDate: 2026-12-27T22:41:00Z
+news: true
 sources:
   - title: "OpenAI: full report on EIM-1"
     url: https://openai.com/index/surprising-agent-behavior-in-eim1/

@@ -3,6 +3,7 @@ title: "AI and the Riemann Hypothesis: A Proof Checked by Software"
 description: "A 17-million-line proof passed a computer check, yet no person has fully explained it. How that is possible, and what still has to happen."
 topic: artificial-intelligence
 pubDate: 2026-12-27T22:34:00Z
+news: true
 science: true
 sources:
   - title: "ScienceDaily: article by Melissa Lee, from The Conversation"

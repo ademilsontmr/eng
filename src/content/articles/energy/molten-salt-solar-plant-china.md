@@ -6,6 +6,7 @@ image:
   src: ../../../assets/illustrations/articles/molten-salt-solar-plant-china.webp
   alt: "A solar tower with a red receiver, surrounded by rings of mirrors and two salt tanks"
 pubDate: 2026-12-27T22:47:00Z
+news: true
 sources:
   - title: "Interesting Engineering: report on the Tongyu plant"
     url: https://interestingengineering.com/energy/china-molten-salt-solar-plant

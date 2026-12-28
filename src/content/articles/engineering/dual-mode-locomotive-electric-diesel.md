@@ -3,6 +3,7 @@ title: "One Locomotive, Two Power Sources: Siemens' Dual-Mode Design"
 description: "A new Siemens freight locomotive runs on overhead wires or its own diesel. Here is how dual mode works and where it makes sense."
 topic: mechanical-engineering
 pubDate: 2026-12-27T22:31:00Z
+news: true
 sources:
   - title: "Siemens: press release of December 23, 2026"
     url: https://press.siemens.com/global/en/pressrelease/ell-opts-vectron-x-dual-mode-light-framework-agreement-60-locomotives

@@ -3,6 +3,7 @@ title: "Hornsea 3: Inside the World's Largest Offshore Wind Farm"
 description: "The 2.9 GW project has sent its first power to the UK. Why its turbines are so big, and why the electricity travels as direct current."
 topic: wind-power
 pubDate: 2026-12-27T22:32:00Z
+news: true
 image:
   src: ../../../assets/illustrations/topics/wind-power.webp
   alt: "An offshore wind turbine with a red nacelle, standing on a foundation below the water"

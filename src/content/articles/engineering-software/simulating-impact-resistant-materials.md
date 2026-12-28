@@ -3,6 +3,7 @@ title: "Testing Armor Without Firing a Shot: Simulated Impacts at NIST"
 description: "NIST and the US Army simulated a tiny projectile hitting a polymer and followed the sound waves. The results matched real experiments."
 topic: simulation-software
 pubDate: 2026-12-27T22:44:00Z
+news: true
 sources:
   - title: "NIST: announcement, via EIN Presswire"
     url: https://www.einnews.com/pr_news/960314014/nist-s-nanoscale-simulations-could-help-manufacturers-develop-stronger-materials-for-aerospace-body-armor-smartphones

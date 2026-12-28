@@ -3,6 +3,7 @@ title: "Can AI Discover New Physics? 22 Fake Universes Put It to the Test"
 description: "Researchers invented worlds with unfamiliar laws and asked AI to work them out. The best model solved 73%, but hidden matter beat it."
 topic: artificial-intelligence
 pubDate: 2026-12-27T22:37:00Z
+news: true
 science: true
 sources:
   - title: "arXiv: the DiscoverPhysics paper"

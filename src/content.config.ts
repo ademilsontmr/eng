@@ -17,6 +17,8 @@ const articles = defineCollection({
       guide: z.boolean().default(false),
       // Also lists the article under Guide > Science.
       science: z.boolean().default(false),
+      // Also lists the article on the News page.
+      news: z.boolean().default(false),
       draft: z.boolean().default(false),
       // Listed under the article, primary sources first.
       sources: z.array(z.object({ title: z.string(), url: z.url().optional() })).default([]),

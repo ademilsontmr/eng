@@ -1,11 +1,11 @@
 ---
 import Icon from './Icon.astro';
-// Phone shortcut bar: one tap to each category and the guide.
+// Phone shortcut bar: the news, three categories and the guide. The others are in the menu.
 const items = [
+  { slug: 'news', label: 'News' },
   { slug: 'engineering', label: 'Engineering' },
   { slug: 'technology', label: 'Technology' },
   { slug: 'robotics-automation', label: 'Robotics' },
-  { slug: 'engineering-software', label: 'Software' },
   { slug: 'guide', label: 'Guide' },
 ];
 const section = Astro.url.pathname.split('/')[1];

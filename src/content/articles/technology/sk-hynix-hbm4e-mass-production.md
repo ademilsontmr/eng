@@ -3,6 +3,7 @@ title: "SK hynix Starts Making HBM4E Memory for AI Chips"
 description: "The first HBM4E stacks hold 32 GB and run above 16 Gbps per pin. Here is what that means for bandwidth, power and AI accelerators."
 topic: semiconductors
 pubDate: 2026-12-27T22:48:00Z
+news: true
 sources:
   - title: "SK hynix: announcement of HBM4E mass production"
     url: https://news.skhynix.com/en/mass-production-hbm4e/

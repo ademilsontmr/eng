@@ -27,6 +27,7 @@ if (command === 'next') {
   const today = day(Date.now());
   console.log(`Today (New York): ${today}`);
   console.log(`Articles published today: ${articles.filter((a) => day(a.pubDate) === today).length}`);
+  console.log(`Of these, news: ${articles.filter((a) => a.news && day(a.pubDate) === today).length}`);
   console.log('\nTopics, the ones that need an article first:');
   for (const t of topics) console.log(`  ${t.category} / ${t.topic}: ${t.count}`);
   console.log('\nArticles on the site, newest first:');
@@ -42,7 +43,7 @@ if (command === 'next') {
   if (slug.length > 60) bad('The slug is longer than 60 characters');
 
   // Only these keys: a picture or a draft needs the owner
-  const known = ['title', 'description', 'topic', 'pubDate', 'guide', 'science', 'sources', 'keyPoints', 'faq'];
+  const known = ['title', 'description', 'topic', 'pubDate', 'guide', 'science', 'news', 'sources', 'keyPoints', 'faq'];
   for (const k of Object.keys(parse(a.head))) if (!known.includes(k)) bad(`The key "${k}" is not allowed here`);
   if (!a.title || a.title.length < 20 || a.title.length > 65) bad(`The title must have 20 to 65 characters (${a.title?.length})`);
   if (!a.description || a.description.length < 110 || a.description.length > 160) bad(`The description must have 110 to 160 characters (${a.description?.length})`);
@@ -63,7 +64,7 @@ if (command === 'next') {
   if (/[—–]/.test(everything)) bad('Do not use long dashes. Write a comma, a period or "to"');
   if (/\b(as an ai|language model|this article was (written|generated)|in conclusion|delve|game.changer|ever-evolving|in today's (fast|world))\b/i.test(everything)) bad('The text has a filler phrase or talks about how it was written');
 
-  const pages = new Set(['/', '/about/', guide.href, ...guide.topics.map((t) => t.href), ...categories.flatMap((c) => [c.href, ...c.topics.map((t) => t.href)]),
+  const pages = new Set(['/', '/about/', '/news/', guide.href, ...guide.topics.map((t) => t.href), ...categories.flatMap((c) => [c.href, ...c.topics.map((t) => t.href)]),
     ...others.map((o) => `/${o.id}/`), ...globSync('src/content/degrees/*.md').map((f) => `/guide/engineering-degrees/${f.split(/[\\/]/).pop().replace('.md', '')}/`)]);
   const links = [...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]), internal = new Set();
   for (const link of links) {

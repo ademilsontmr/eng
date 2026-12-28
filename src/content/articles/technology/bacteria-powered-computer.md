@@ -3,6 +3,7 @@ title: "A Computer Powered by Bacteria That Grows Its Own Processors"
 description: "Bacteria exploring a maze of tiny channels can test many answers at once. How a living computer works, and where its limits are."
 topic: computer-hardware
 pubDate: 2026-12-27T22:35:00Z
+news: true
 sources:
   - title: "Microsystems & Nanoengineering: the research paper"
     url: https://doi.org/10.1038/s41378-026-01341-x

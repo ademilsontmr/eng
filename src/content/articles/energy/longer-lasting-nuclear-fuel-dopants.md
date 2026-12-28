@@ -3,6 +3,7 @@ title: "How a Pinch of Chromium Could Make Nuclear Fuel Last Longer"
 description: "Bigger grains help uranium fuel hold its gases. MIT modeling suggests that chromium additives do their main work at the grain edges."
 topic: nuclear-energy
 pubDate: 2026-12-27T22:43:00Z
+news: true
 sources:
   - title: "MIT News: profile of the research"
     url: https://news.mit.edu/2026/mack-cleveland-using-computational-materials-science-engineer-higher-burnup-fuels-1215

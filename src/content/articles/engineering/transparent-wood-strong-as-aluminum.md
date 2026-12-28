@@ -3,6 +3,7 @@ title: "Transparent Wood: How Chemistry Makes Balsa Rival Aluminum"
 description: "Swedish researchers turned balsa into a clear, flexible film without pressing it. What the aluminum comparison means, and what it does not."
 topic: materials-engineering
 pubDate: 2026-12-27T22:36:00Z
+news: true
 science: true
 sources:
   - title: "Advanced Functional Materials: the research paper"

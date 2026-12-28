@@ -3,6 +3,7 @@ title: "BYD's 1,500 kW Chargers Take On Winter in China"
 description: "BYD has opened its 3,000th highway flash-charging station, in freezing Jilin. Why cold slows charging, and how the grid copes with 1.5 MW."
 topic: electric-vehicles
 pubDate: 2026-12-27T22:33:00Z
+news: true
 image:
   src: ../../../assets/illustrations/topics/electric-vehicles.webp
   alt: "The platform of an electric car, with a motor on each axle and one red module in its battery pack"

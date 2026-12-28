@@ -52,6 +52,7 @@ export async function getCards(): Promise<Card[]> {
   const cover: Record<string, string> = { engineering: drawn('how-gear-ratios-work'), technology: topic('semiconductors'), 'robotics-automation': topic('industrial-robotics'), 'engineering-software': topic('cad-software'), energy: topic('solar-power') };
   return [
     { path: '/', label: site.name, title: site.tagline.replace(/\.$/, ''), art: 'illustrations/home.webp' },
+    { path: '/news/', label: 'News', title: 'Engineering and Tech News', art: 'illustrations/home.webp' },
     { path: '/about/', label: 'About', title: 'Who writes EngiScope', art: 'authors/ademilson-ramos.webp' },
     ...categories.flatMap((c) => [
       { path: c.href, label: 'Articles', title: c.name, art: cover[c.slug] },

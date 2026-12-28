@@ -16,7 +16,7 @@ const source = (...files) => hash(...files.map((f) => readFileSync(f, 'utf8')));
 const signs = {};
 const articles = globSync('src/content/articles/*/*.md').sort().map((f) => {
   const text = readFileSync(f, 'utf8'), id = f.split(/[\\/]/).slice(-2).join('/').replace('.md', '');
-  signs[`/${id}/`] = hash(text.replace(/^(pubDate|updatedDate|topic|guide|science): .*\n/gm, ''));
+  signs[`/${id}/`] = hash(text.replace(/^(pubDate|updatedDate|topic|guide|science|news): .*\n/gm, ''));
   return { id, category: id.split('/')[0], ...parse(text.split(/^---$/m)[1]) };
 }).filter((a) => !a.draft);
 for (const f of globSync('src/content/degrees/*.md')) signs[`/guide/engineering-degrees/${f.split(/[\\/]/).pop().replace('.md', '')}/`] = source(f);
@@ -24,6 +24,8 @@ const list = (path, test = () => true) => { signs[path] = hash(...articles.filte
 list('/');
 list('/guide/how-things-work/', (a) => a.guide);
 list('/guide/science/', (a) => a.science);
+const news = articles.filter((a) => a.news).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0, 10);
+list('/news/', (a) => news.includes(a));
 for (const a of articles) {
   list(`/${a.category}/`, (b) => b.category === a.category);
   list(`/${a.category}/${a.topic}/`, (b) => b.topic === a.topic);
