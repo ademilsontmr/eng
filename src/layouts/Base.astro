@@ -15,7 +15,7 @@ import { ogPath } from '../lib/og';
 interface Props { title?: string; description?: string; type?: 'website' | 'article'; noindex?: boolean; published?: Date; modified?: Date; section?: string; jsonLd?: object }
 const { title, description = site.description, type = 'website', noindex = false, published, modified, section, jsonLd } = Astro.props;
 // Search results cut titles at about 60 characters, so a long one goes without the site's name.
-const fullTitle = title ? (title.length > 52 ? title : `${title} | ${site.name}`) : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
+const fullTitle = title ? (title.length > 52 ? title : `${title} | ${site.name}`) : site.homeTitle;
 const image = new URL(ogPath(noindex ? '/' : Astro.url.pathname), Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -33,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:title" content={title ?? site.homeTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />

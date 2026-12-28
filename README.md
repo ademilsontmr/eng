@@ -1,6 +1,6 @@
 # EngiScope
 
-Engineering, Technology and the Future of Innovation. Static site built with [Astro](https://astro.build).
+A Closer Look at How Things Work. Static site built with [Astro](https://astro.build).
 
 ## Commands
 

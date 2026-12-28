@@ -11,7 +11,7 @@ const faq = [
 ];
 const articles = (await getArticles()).filter((a) => a.data.guide);
 ---
-<Guide title={name} description={description} section={name} faq={faq}>
+<Guide title={name} searchTitle="How Machines Work: Motors, Chips and Robots" description={description} section={name} faq={faq}>
   <Stories articles={articles} />
   <section class="prose">
     <h2>What you will find here</h2>

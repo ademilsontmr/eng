@@ -22,7 +22,7 @@ const faq = [
 ];
 const list = { '@type': 'ItemList', name, itemListElement: degrees.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.data.name, url: new URL(`${href}${d.id}/`, Astro.site).href })) };
 ---
-<Guide title={name} description={description} section={name} jsonLd={[list]} faq={faq}>
+<Guide title={name} searchTitle="50 Engineering Degrees Compared: Jobs and Pay" description={description} section={name} jsonLd={[list]} faq={faq}>
   {groups.map((g) => (
     <section aria-labelledby={g.id}>
       <h2 id={g.id}>{g.name}</h2>

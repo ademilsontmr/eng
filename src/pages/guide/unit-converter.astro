@@ -14,7 +14,7 @@ const faq = [
 ];
 const jsonLd = { '@type': 'WebApplication', name: 'EngiScope Unit Converter', url: new URL('/guide/unit-converter/', Astro.site).href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } };
 ---
-<Guide title={name} description={description} section={name} jsonLd={[jsonLd]} faq={faq}>
+<Guide title={name} searchTitle="Unit Converter for Engineers: Metric and US" description={description} section={name} jsonLd={[jsonLd]} faq={faq}>
   <form id="converter" autocomplete="off">
     <label class="quantity">Quantity
       <select name="quantity">{quantities.map((q) => <option value={q.id}>{q.name}</option>)}</select>

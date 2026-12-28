@@ -9,13 +9,13 @@ import Tiles from '../components/Tiles.astro';
 import { guide } from '../data/categories';
 import { artOf } from '../lib/articles';
 import { breadcrumb, faqData, type Question } from '../lib/seo';
-interface Props { title: string; description: string; section?: string; parent?: { name: string; href: string }; jsonLd?: object[]; faq?: Question[]; /** Titles on the left and text on the right, on wide screens. */ rows?: boolean }
-const { title, description, section, parent, jsonLd = [], faq = [], rows } = Astro.props;
+interface Props { title: string; /** Title for search results and shared links, when it says more than the one on the page. */ searchTitle?: string; description: string; section?: string; parent?: { name: string; href: string }; jsonLd?: object[]; faq?: Question[]; /** Titles on the left and text on the right, on wide screens. */ rows?: boolean }
+const { title, searchTitle = title, description, section, parent, jsonLd = [], faq = [], rows } = Astro.props;
 // The guide's own sections look like topic pages: drawing at the top, links to the others at the end.
 const topic = parent ? undefined : guide.topics.find((t) => t.name === section);
 const trail = section ? breadcrumb([guide.name, guide.href], ...(parent ? [[parent.name, parent.href] as [string, string]] : []), [section]) : breadcrumb(['Home', '/'], [guide.name]);
 ---
-<Base title={title} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [trail, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
+<Base title={searchTitle} description={description} jsonLd={{ '@context': 'https://schema.org', '@graph': [trail, ...jsonLd, ...(faq.length ? [faqData(faq)] : [])] }}>
   <header class="hero">
     <div class:list={['wrap', { split: topic }]}>
       <div>

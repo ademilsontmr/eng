@@ -18,7 +18,7 @@ You deliver exactly one new file, `src/content/articles/<category>/<slug>.md`, i
 
 - Take one of the first five topics of the list, the ones with fewest articles.
 - Choose one specific question that people really search for and that no article answers yet. Use WebSearch to see what people ask. Prefer subjects that stay useful for years: how something works, how to choose between two things, what a term means in practice.
-- News is welcome when it is recent, important for engineers and confirmed by the organization behind it. At most one article in three.
+- Every day needs one or two news articles, out of the seven. If none of today's articles is news yet, look for one first: recent, important for engineers and confirmed by the organization behind it. For news, any topic of the site will do. If today already has two, or nothing is confirmed, write an article that stays useful for years.
 - No rumors, politics, investment advice, medical advice, rankings of products you cannot test, or instructions for something dangerous or illegal, such as attacking systems or making weapons.
 
 ## 3. Get the facts

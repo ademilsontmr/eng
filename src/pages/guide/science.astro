@@ -11,7 +11,7 @@ const faq = [
 ];
 const articles = (await getArticles()).filter((a) => a.data.science);
 ---
-<Guide title={name} description={description} section={name} faq={faq}>
+<Guide title={name} searchTitle="Science Discoveries Explained Simply" description={description} section={name} faq={faq}>
   <Stories articles={articles} />
   <section class="prose">
     <h2>Why an engineering site covers science</h2>

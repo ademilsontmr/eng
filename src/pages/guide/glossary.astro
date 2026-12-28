@@ -23,7 +23,7 @@ const jsonLd = {
   hasDefinedTerm: glossary.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.text, url: `${page}#${slugOf(t)}` })),
 };
 ---
-<Guide title="Engineering Glossary" description={description} section={name} jsonLd={[jsonLd]} faq={faq}>
+<Guide title="Engineering Glossary" searchTitle="Engineering Glossary: 54 Terms Made Simple" description={description} section={name} jsonLd={[jsonLd]} faq={faq}>
   <p class="intro">This glossary explains {glossary.length} terms used in mechanical, electrical, civil and software engineering, in one or two plain sentences each. Choose a letter, or use your browser's search to jump to a word. Where we have an article on the subject, a link follows the definition.</p>
   <nav class="letters" aria-label="Letters">{letters.map((l) => <a href={`#letter-${l.toLowerCase()}`}>{l}</a>)}</nav>
   {letters.map((l) => (

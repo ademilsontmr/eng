@@ -17,7 +17,7 @@ const terms = featured.map((name) => {
   return { ...term, text: term.text.match(/^.*?[.](?= [A-Z]|$)/)?.[0] ?? term.text };
 });
 ---
-<Guide title="The Engineering Guide" description={guide.description} faq={faq} rows>
+<Guide title="The Engineering Guide" searchTitle="Engineering Guide: Basics, Degrees and Tools" description={guide.description} faq={faq} rows>
   <section>
     <div class="head"><h2>How things work</h2><a href="/guide/how-things-work/" aria-label="See all of How Things Work">See all</a></div>
     <div class="cards">{stories.map((a, i) => <Story article={a} eager={!i} />)}</div>
