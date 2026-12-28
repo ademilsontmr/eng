@@ -4,6 +4,9 @@ description: "What environmental engineering technology students learn about sam
 order: 38
 group: land
 icon: chemical-engineering
+image:
+  src: ../../assets/illustrations/degrees/environmental-engineering-technology.webp
+  alt: "Measuring station with a probe in a stream, a rack of water samples with one bottle in red, and a handheld meter"
 graduatePay: 74741
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

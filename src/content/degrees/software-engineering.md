@@ -4,6 +4,9 @@ description: "What you study in a software engineering degree, how it differs fr
 order: 11
 group: computing
 icon: engineering-software
+image:
+  src: ../../assets/illustrations/degrees/software-engineering.webp
+  alt: "Laptop showing lines of code beside a stack of building blocks, with one line and one block in red"
 pay: 135980
 growth: 10
 occupation: "Software developers"

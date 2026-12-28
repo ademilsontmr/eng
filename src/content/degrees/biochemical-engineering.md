@@ -4,6 +4,9 @@ description: "What biochemical engineers study about using cells to make medicin
 order: 43
 group: materials
 icon: cell
+image:
+  src: ../../assets/illustrations/degrees/biochemical-engineering.webp
+  alt: "Bioreactor with a red culture of cells behind its window, joined to a nutrient tank, with a flask and culture dishes in front"
 graduatePay: 93574
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

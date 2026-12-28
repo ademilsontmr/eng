@@ -4,6 +4,9 @@ description: "What an electronics engineering degree covers, from sensors to rad
 order: 12
 group: computing
 icon: plc-systems
+image:
+  src: ../../assets/illustrations/degrees/electronics-engineering.webp
+  alt: "Breadboard with a chip, resistors, capacitors and wires around a glowing red LED"
 pay: 130220
 growth: 4
 occupation: "Electronics engineers, except computer"

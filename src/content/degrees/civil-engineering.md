@@ -4,6 +4,9 @@ description: "What you study in a civil engineering degree, the main specialties
 order: 3
 group: land
 icon: civil-engineering
+image:
+  src: ../../assets/illustrations/degrees/civil-engineering.webp
+  alt: "Road bridge with cars crossing a river, held up by columns that stand on red arches"
 pay: 100840
 growth: 6
 occupation: "Civil engineers"

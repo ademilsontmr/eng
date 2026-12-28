@@ -4,6 +4,9 @@ description: "How civil engineering technology differs from civil engineering, w
 order: 36
 group: land
 icon: road
+image:
+  src: ../../assets/illustrations/degrees/civil-engineering-technology.webp
+  alt: "Red road roller pressing the top layer of a road, with the layers of asphalt, base and gravel visible at the end"
 graduatePay: 79793
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

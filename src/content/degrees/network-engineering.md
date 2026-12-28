@@ -4,6 +4,9 @@ description: "What network engineers study and do, from cables and Wi-Fi to the 
 order: 14
 group: computing
 icon: network
+image:
+  src: ../../assets/illustrations/degrees/network-engineering.webp
+  alt: "Router in the middle of two servers and four laptops, with one path through the network in red"
 pay: 134050
 growth: 8
 occupation: "Computer network architects"

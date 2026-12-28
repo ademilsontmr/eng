@@ -4,6 +4,9 @@ description: "What a general engineering degree includes, when it is a smart cho
 order: 47
 group: broad
 icon: engineering
+image:
+  src: ../../assets/illustrations/degrees/general-engineering.webp
+  alt: "Four boards with gears, a bridge, laboratory flasks and a computer chip, joined by a red bolt in the middle"
 graduatePay: 94282
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

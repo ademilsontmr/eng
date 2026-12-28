@@ -4,6 +4,9 @@ description: "What an operations research degree teaches about better decisions 
 order: 16
 group: computing
 icon: simulation-software
+image:
+  src: ../../assets/illustrations/degrees/operations-research.webp
+  alt: "Map with a warehouse and eight delivery points, with a truck following the shortest route in red"
 graduatePay: 139691
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

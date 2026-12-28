@@ -4,6 +4,9 @@ description: "What ocean engineers study about waves, corrosion and underwater r
 order: 33
 group: land
 icon: wave
+image:
+  src: ../../assets/illustrations/degrees/ocean-engineering.webp
+  alt: "Block of sea with an offshore platform standing on the seabed, a small underwater robot and a red buoy moving with the waves"
 graduatePay: 92591
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

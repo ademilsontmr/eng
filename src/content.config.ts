@@ -39,13 +39,17 @@ const articles = defineCollection({
 // Pages under Guide > Engineering Degrees.
 const degrees = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/degrees' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     description: z.string().min(50).max(165),
     order: z.number(),
+    // The first fifty came out together.
+    published: z.coerce.date().default(new Date('2026-12-27T12:00:00Z')),
     // Section of the index page, from src/data/degrees.ts.
     group: z.enum(degreeGroups.map((g) => g.id) as [string, ...string[]]),
     icon: z.string(),
+    // Its own drawing, from scripts/illustrations/degrees/.
+    image: z.object({ src: image(), alt: z.string().min(40) }),
     // US Bureau of Labor Statistics: median pay in May 2025 and projected growth from 2025 to 2035.
     // Only where the bureau publishes figures for that occupation.
     pay: z.number().optional(),

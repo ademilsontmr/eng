@@ -10,7 +10,7 @@ export const site = {
   // Shown to everyone on the contact page
   email: 'smartxdigitalx@gmail.com',
   description:
-    'See how machines, energy and technology work. Clear engineering guides, tech news, 50 degrees compared, a unit converter and a glossary, all free.',
+    'See how machines, energy and technology work. Clear engineering guides, tech news, 55 degrees compared, a unit converter and a glossary, all free.',
 };
 
 export const PAGE_SIZE = 12;

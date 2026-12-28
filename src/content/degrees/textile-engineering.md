@@ -4,6 +4,9 @@ description: "What textile engineers study about fibers, fabrics and composites,
 order: 45
 group: materials
 icon: textile
+image:
+  src: ../../assets/illustrations/degrees/textile-engineering.webp
+  alt: "Loom with threads passing through its frames and becoming cloth, with a red shuttle and three spools of thread"
 graduatePay: 75289
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

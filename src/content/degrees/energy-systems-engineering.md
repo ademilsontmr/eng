@@ -4,6 +4,9 @@ description: "What energy systems engineering students learn about solar, wind, 
 order: 40
 group: materials
 icon: sun
+image:
+  src: ../../assets/illustrations/degrees/energy-systems-engineering.webp
+  alt: "House with solar panels, a wind turbine and a solar field, all connected to a red battery"
 graduatePay: 82768
 graduateYears: 1
 sources:

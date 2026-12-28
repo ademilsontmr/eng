@@ -4,6 +4,9 @@ description: "What safety engineers study about hazards, fire, machines and huma
 order: 22
 group: machines
 icon: cybersecurity
+image:
+  src: ../../assets/illustrations/degrees/safety-engineering.webp
+  alt: "Red hard hat with safety goggles, a warning sign, a traffic cone and a fire extinguisher"
 pay: 115160
 growth: 5
 occupation: "Health and safety engineers"

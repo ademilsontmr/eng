@@ -4,6 +4,9 @@ description: "What naval architects and marine engineers study about ships, stab
 order: 20
 group: machines
 icon: ship
+image:
+  src: ../../assets/illustrations/degrees/naval-architecture-marine-engineering.webp
+  alt: "Container ship with its side cut open to show the cargo holds and the red engine"
 pay: 112230
 growth: 7
 occupation: "Marine engineers and naval architects"

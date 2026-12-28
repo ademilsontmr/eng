@@ -4,6 +4,9 @@ description: "What the combined electrical and computer engineering (ECE) degree
 order: 13
 group: computing
 icon: semiconductors
+image:
+  src: ../../assets/illustrations/degrees/electrical-and-computer-engineering.webp
+  alt: "Transformer and motor on one board and a processor on another, joined by a red cable"
 graduatePay: 84056
 graduateYears: 1
 sources:

@@ -4,6 +4,9 @@ description: "What architectural engineering students learn about structure, lig
 order: 26
 group: land
 icon: bim-software
+image:
+  src: ../../assets/illustrations/degrees/architectural-engineering.webp
+  alt: "Two-story building cut open to show its columns, stairs, desks and roof frame, with the air ducts in red"
 graduatePay: 93389
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

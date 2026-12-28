@@ -4,6 +4,9 @@ description: "What you study in an industrial engineering degree, how it improve
 order: 6
 group: machines
 icon: manufacturing-engineering
+image:
+  src: ../../assets/illustrations/degrees/industrial-engineering.webp
+  alt: "Work area with six stations and their workers, where the slowest station is red and boxes pile up in front of it"
 pay: 102440
 growth: 12
 occupation: "Industrial engineers"

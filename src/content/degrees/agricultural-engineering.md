@@ -4,6 +4,9 @@ description: "What agricultural engineers study about soil, water, machines and 
 order: 32
 group: land
 icon: sprout
+image:
+  src: ../../assets/illustrations/degrees/agricultural-engineering.webp
+  alt: "Tractor pulling a red plough across a field, with rows of young plants on one side and worked soil on the other"
 pay: 98590
 growth: 7
 occupation: "Agricultural engineers"

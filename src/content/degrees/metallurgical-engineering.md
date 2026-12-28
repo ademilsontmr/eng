@@ -4,6 +4,9 @@ description: "What metallurgical engineers study about metals, from ore to alloy
 order: 41
 group: materials
 icon: flame
+image:
+  src: ../../assets/illustrations/degrees/metallurgical-engineering.webp
+  alt: "Ladle hanging from a frame and pouring red molten metal into a row of molds, with finished bars in front"
 graduatePay: 95600
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

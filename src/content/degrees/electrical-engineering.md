@@ -4,6 +4,9 @@ description: "What you study in an electrical engineering degree, from circuits 
 order: 2
 group: computing
 icon: electrical-engineering
+image:
+  src: ../../assets/illustrations/degrees/electrical-engineering.webp
+  alt: "Two high-voltage towers with power lines running down to a transformer, with the insulators in red"
 pay: 125040
 growth: 8
 occupation: "Electrical and electronics engineers"

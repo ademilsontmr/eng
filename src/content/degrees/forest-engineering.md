@@ -4,6 +4,9 @@ description: "What forest engineers study about harvesting, roads, water and wil
 order: 34
 group: land
 icon: tree
+image:
+  src: ../../assets/illustrations/degrees/forest-engineering.webp
+  alt: "Forest with one red tree being measured, a truck carrying logs along the road, stacked logs and rows of young trees"
 graduatePay: 80037
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

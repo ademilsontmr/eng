@@ -4,6 +4,9 @@ description: "What construction engineering students learn about building method
 order: 27
 group: land
 icon: hardhat
+image:
+  src: ../../assets/illustrations/degrees/construction-engineering.webp
+  alt: "Tower crane lowering a red beam onto the frame of a building with three floors"
 graduatePay: 103578
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

@@ -4,6 +4,9 @@ description: "What polymer engineers study about plastics, rubber and composites
 order: 42
 group: materials
 icon: polymer
+image:
+  src: ../../assets/illustrations/degrees/polymer-engineering.webp
+  alt: "Model of a long molecule with one red unit, above a machine that melts plastic pellets, a mold and finished bottles"
 graduatePay: 97211
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

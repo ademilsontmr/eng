@@ -64,10 +64,14 @@ const drawings = {
 const folder = new URL('./drawings/', import.meta.url);
 for (const file of readdirSync(folder).filter((f) => f.endsWith('.mjs'))) drawings[`articles/${file.replace('.mjs', '')}`] = (await import(new URL(file, folder).href)).default;
 
+// Drawings of the engineering degrees, by group, named after the degree
+const degrees = new URL('./degrees/', import.meta.url);
+for (const file of readdirSync(degrees).filter((f) => f !== 'kit.mjs')) for (const [slug, draw] of Object.entries((await import(new URL(file, degrees).href)).default)) drawings[`degrees/${slug}`] = draw;
+
 const out = fileURLToPath(new URL('../../src/assets/illustrations/', import.meta.url));
-for (const dir of ['topics', 'articles']) mkdirSync(out + dir, { recursive: true });
+for (const dir of ['topics', 'articles', 'degrees']) mkdirSync(out + dir, { recursive: true });
 const only = process.argv.slice(2).filter((a) => a !== '--view'), view = process.argv.includes('--view');
-const wanted = Object.entries(drawings).filter(([name]) => !only.length || only.some((o) => name.endsWith(o)));
+const wanted = Object.entries(drawings).filter(([name]) => !only.length || only.some((o) => name.endsWith(`/${o}`) || name === o || name.startsWith(o.endsWith('/') ? o : `${o}/`)));
 if (!wanted.length) throw new Error(`There is no drawing called ${only.join(', ')}`);
 await Promise.all(wanted.map(async ([name, draw]) => {
   const f = await sharp(Buffer.from(draw()), { limitInputPixels: false }).webp({ quality: 92 }).toFile(`${out}${name}.webp`);

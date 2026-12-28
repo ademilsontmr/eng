@@ -4,6 +4,9 @@ description: "What you study in an environmental engineering degree, from clean 
 order: 10
 group: land
 icon: environmental-engineering
+image:
+  src: ../../assets/illustrations/degrees/environmental-engineering.webp
+  alt: "Water treatment plant beside a river, with dirty water arriving through a red pipe and clean water returning to the river"
 pay: 107110
 growth: 6
 occupation: "Environmental engineers"

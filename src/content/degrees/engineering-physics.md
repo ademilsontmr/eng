@@ -4,6 +4,9 @@ description: "What engineering physics combines, who should choose it, how it di
 order: 48
 group: broad
 icon: science
+image:
+  src: ../../assets/illustrations/degrees/engineering-physics.webp
+  alt: "Particle accelerator ring made of magnets around a model of an atom, with a red collision and its tracks at the front"
 graduatePay: 93099
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

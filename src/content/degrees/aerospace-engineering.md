@@ -4,6 +4,9 @@ description: "What you study in an aerospace engineering degree, the split betwe
 order: 7
 group: machines
 icon: aviation-space
+image:
+  src: ../../assets/illustrations/degrees/aerospace-engineering.webp
+  alt: "Rocket with two side boosters on its launch pad, beside the service tower and a fuel tank, with the engines in red"
 pay: 134960
 growth: 8
 occupation: "Aerospace engineers"

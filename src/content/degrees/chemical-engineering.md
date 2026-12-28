@@ -4,6 +4,9 @@ description: "What you study in a chemical engineering degree, how it differs fr
 order: 5
 group: materials
 icon: chemical-engineering
+image:
+  src: ../../assets/illustrations/degrees/chemical-engineering.webp
+  alt: "Distillation column cut open to show its trays, with a furnace, a condenser and storage tanks, and the hot feed pipe in red"
 pay: 125040
 growth: 5
 occupation: "Chemical engineers"

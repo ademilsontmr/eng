@@ -4,6 +4,9 @@ description: "What surveying and geomatics engineers study, from GPS to drones a
 order: 31
 group: land
 icon: theodolite
+image:
+  src: ../../assets/illustrations/degrees/surveying-engineering.webp
+  alt: "Surveying instrument on a tripod aiming a red line of sight at a pole on a hill, with contour lines and a plan on the ground"
 pay: 75440
 growth: 6
 occupation: "Surveyors"

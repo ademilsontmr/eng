@@ -4,6 +4,9 @@ description: "What a construction engineering technology degree teaches about ru
 order: 35
 group: land
 icon: crane
+image:
+  src: ../../assets/illustrations/degrees/construction-engineering-technology.webp
+  alt: "Excavator with a red bucket digging a foundation pit where steel bars stand, behind a striped barrier"
 graduatePay: 100852
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

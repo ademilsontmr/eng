@@ -4,6 +4,9 @@ description: "What you study in a materials engineering degree, why structure de
 order: 8
 group: materials
 icon: materials-engineering
+image:
+  src: ../../assets/illustrations/degrees/materials-engineering.webp
+  alt: "Testing machine stretching a red metal sample until it narrows, with the curve on a screen and broken samples in front"
 pay: 112860
 growth: 8
 occupation: "Materials engineers"

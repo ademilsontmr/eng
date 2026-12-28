@@ -4,6 +4,9 @@ description: "What mining engineers study about extracting minerals safely, how 
 order: 29
 group: land
 icon: pickaxe
+image:
+  src: ../../assets/illustrations/degrees/mining-engineering.webp
+  alt: "Open-pit mine with its circular steps, trucks at the edge, and a belt carrying red ore to a pile"
 pay: 106220
 growth: 4
 occupation: "Mining and geological engineers"

@@ -4,6 +4,9 @@ description: "What nuclear engineers study, from reactors to medical isotopes an
 order: 39
 group: materials
 icon: science
+image:
+  src: ../../assets/illustrations/degrees/nuclear-engineering.webp
+  alt: "Reactor vessel cut open to show red fuel rods and control rods, connected to a steam generator and a pump"
 pay: 133970
 growth: 0
 occupation: "Nuclear engineers"

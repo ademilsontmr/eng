@@ -4,6 +4,9 @@ description: "What ceramic engineers study about glass, advanced ceramics and el
 order: 44
 group: materials
 icon: vase
+image:
+  src: ../../assets/illustrations/degrees/ceramic-engineering.webp
+  alt: "Brick kiln glowing red with pots inside, and a finished vase, tiles and an electrical insulator in front of it"
 graduatePay: 91509
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

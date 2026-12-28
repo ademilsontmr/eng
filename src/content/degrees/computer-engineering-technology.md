@@ -4,6 +4,9 @@ description: "What a computer engineering technology degree teaches about hardwa
 order: 18
 group: computing
 icon: cloud-data-centers
+image:
+  src: ../../assets/illustrations/degrees/computer-engineering-technology.webp
+  alt: "Desktop computer with its side open, showing the fan, cards and power supply, with a red memory module about to go in"
 graduatePay: 85693
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

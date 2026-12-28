@@ -15,30 +15,7 @@ export const ogPath = (pathname: string) => `/og/${pathname.replace(/\/\d+\/$/, 
 
 const topic = (slug: string) => `illustrations/topics/${slug}.webp`;
 const drawn = (slug: string) => `illustrations/articles/${slug}.webp`;
-
-// Drawing for each degree, by the machine or structure closest to it
-const degreeArt: Record<string, string[]> = {
-  [topic('aviation-space')]: ['aerospace-engineering'],
-  [topic('bim-software')]: ['architectural-engineering', 'architectural-engineering-technology', 'construction-engineering', 'construction-engineering-technology'],
-  [topic('civil-engineering')]: ['civil-engineering', 'civil-engineering-technology', 'ocean-engineering'],
-  [topic('computer-hardware')]: ['computer-engineering', 'computer-engineering-technology'],
-  [topic('cloud-data-centers')]: ['network-engineering', 'software-engineering'],
-  [topic('electrical-engineering')]: ['electrical-engineering', 'electrical-engineering-technology'],
-  [topic('semiconductors')]: ['electronics-engineering', 'electrical-and-computer-engineering'],
-  [topic('industrial-robotics')]: ['electromechanical-engineering', 'electromechanical-engineering-technology'],
-  [topic('factory-automation')]: ['industrial-engineering', 'industrial-engineering-technology', 'paper-science-engineering', 'textile-engineering'],
-  [topic('manufacturing-engineering')]: ['manufacturing-engineering', 'metallurgical-engineering'],
-  [topic('materials-engineering')]: ['materials-engineering', 'ceramic-engineering', 'polymer-engineering'],
-  [topic('mechanical-engineering')]: ['mechanical-engineering', 'mechanical-engineering-technology', 'naval-architecture-marine-engineering'],
-  [topic('health-technology')]: ['biomedical-engineering'],
-  [topic('science')]: ['chemical-engineering', 'biochemical-engineering', 'engineering-physics', 'engineering-science'],
-  [topic('simulation-software')]: ['engineering-mechanics'],
-  [topic('smart-manufacturing')]: ['systems-engineering', 'operations-research'],
-  [topic('nuclear-energy')]: ['nuclear-engineering'],
-  [topic('solar-power')]: ['energy-systems-engineering'],
-  [drawn('how-wind-turbines-work')]: ['environmental-engineering', 'environmental-engineering-technology'],
-};
-const artOfDegree = (id: string) => Object.entries(degreeArt).find(([, ids]) => ids.includes(id))?.[0] ?? topic('engineering-degrees');
+const degree = (slug: string) => `illustrations/degrees/${slug}.webp`;
 
 export async function getCards(): Promise<Card[]> {
   const articles = await getArticles();
@@ -62,7 +39,7 @@ export async function getCards(): Promise<Card[]> {
     ]),
     { path: guide.href, label: 'Guide', title: 'The Engineering Guide', art: topic('how-things-work') },
     ...guide.topics.map((t) => ({ path: t.href, label: 'Guide', title: t.name, art: topic(t.slug) })),
-    ...(await getCollection('degrees')).map((d) => ({ path: `/guide/engineering-degrees/${d.id}/`, label: 'Engineering Degrees', title: `${d.data.name} Degree`, art: artOfDegree(d.id) })),
+    ...(await getCollection('degrees')).map((d) => ({ path: `/guide/engineering-degrees/${d.id}/`, label: 'Engineering Degrees', title: `${d.data.name} Degree`, art: degree(d.id) })),
     ...articles.map((a) => ({ path: `/${a.id}/`, label: placeOf(a).topic.name, title: a.data.title, art: own(a.id) })),
   ];
 }
@@ -75,9 +52,9 @@ const logo = readFileSync('src/components/Logo.astro', 'utf8').match(/<svg[\s\S]
 // These fill their canvas from side to side, so they are drawn smaller to leave room for the title.
 const wide = new Set(['illustrations/home.webp', ...['cad-software', 'glossary', 'unit-converter', 'engineering-tools', 'semiconductors', 'factory-automation', 'solar-power', 'batteries-storage', 'nuclear-energy', 'electric-vehicles'].map(topic)]);
 
-// Article drawings do too, except these.
+// Degree drawings do too, and so do article drawings, except these.
 const narrow = new Set(['how-the-webb-telescope-works', 'how-fast-ev-charging-works', 'molten-salt-solar-plant-china', 'ai-vs-machine-learning-vs-deep-learning'].map(drawn));
-const isWide = (file: string) => wide.has(file) || (file.startsWith('illustrations/articles/') && !narrow.has(file));
+const isWide = (file: string) => wide.has(file) || file.startsWith('illustrations/degrees/') || (file.startsWith('illustrations/articles/') && !narrow.has(file));
 
 /** The drawing, faded into the card's background at its edges. */
 const art = new Map<string, Promise<Buffer>>();

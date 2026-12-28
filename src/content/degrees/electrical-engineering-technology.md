@@ -4,6 +4,9 @@ description: "How electrical engineering technology differs from electrical engi
 order: 17
 group: computing
 icon: unit-converter
+image:
+  src: ../../assets/illustrations/degrees/electrical-engineering-technology.webp
+  alt: "Digital multimeter reading 120 volts on a panel of circuit breakers, with one black lead and one red lead"
 graduatePay: 87893
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

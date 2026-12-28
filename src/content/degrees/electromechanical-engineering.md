@@ -4,6 +4,9 @@ description: "What electromechanical engineering students learn about motors, se
 order: 21
 group: machines
 icon: industrial-robotics
+image:
+  src: ../../assets/illustrations/degrees/electromechanical-engineering.webp
+  alt: "Elevator with a red cabin in its shaft, the motor and pulley on top and a control panel beside it"
 graduatePay: 108348
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

@@ -4,6 +4,9 @@ description: "What architectural engineering technology students learn about dra
 order: 37
 group: land
 icon: cad-software
+image:
+  src: ../../assets/illustrations/degrees/architectural-engineering-technology.webp
+  alt: "Walls of a house rising from a floor plan on paper, with a ruler and a pencil beside it and one wall in red"
 graduatePay: 83220
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

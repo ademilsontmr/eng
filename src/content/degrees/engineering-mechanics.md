@@ -4,6 +4,9 @@ description: "What engineering mechanics students learn about forces, motion, ma
 order: 50
 group: broad
 icon: simulation-software
+image:
+  src: ../../assets/illustrations/degrees/engineering-mechanics.webp
+  alt: "Steel truss with a red weight on top, arrows for the forces and supports, and its most loaded bar in red"
 graduatePay: 97821
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

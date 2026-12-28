@@ -4,6 +4,9 @@ description: "What industrial and manufacturing engineering technology teaches a
 order: 24
 group: machines
 icon: factory-automation
+image:
+  src: ../../assets/illustrations/degrees/industrial-engineering-technology.webp
+  alt: "Large stopwatch beside a conveyor belt with boxes, one of them red, and a clipboard with the measured times"
 graduatePay: 83710
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

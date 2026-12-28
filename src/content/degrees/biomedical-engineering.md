@@ -4,6 +4,9 @@ description: "What you study in a biomedical engineering degree, from biology to
 order: 9
 group: broad
 icon: health-technology
+image:
+  src: ../../assets/illustrations/degrees/biomedical-engineering.webp
+  alt: "Artificial leg with a red knee joint beside a screen showing a scan of the bones and a heartbeat, with implants on a tray"
 pay: 109370
 growth: 8
 occupation: "Bioengineers and biomedical engineers"

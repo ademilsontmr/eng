@@ -4,6 +4,9 @@ description: "What systems engineers do, why big projects need them, and what th
 order: 15
 group: computing
 icon: how-things-work
+image:
+  src: ../../assets/illustrations/degrees/systems-engineering.webp
+  alt: "Four puzzle pieces carrying a gear, a battery and a chip, with the red piece coming down to complete them"
 graduatePay: 111284
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

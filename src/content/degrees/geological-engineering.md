@@ -4,6 +4,9 @@ description: "What geological engineers study about rock, soil and groundwater, 
 order: 30
 group: land
 icon: mountain
+image:
+  src: ../../assets/illustrations/degrees/geological-engineering.webp
+  alt: "Block of ground cut along a fault to show its layers, with a drilling rig taking a red core and trees on the lower side"
 pay: 106220
 growth: 4
 occupation: "Mining and geological engineers"

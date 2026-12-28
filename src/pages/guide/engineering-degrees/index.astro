@@ -22,7 +22,7 @@ const faq = [
 ];
 const list = { '@type': 'ItemList', name, itemListElement: degrees.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.data.name, url: new URL(`${href}${d.id}/`, Astro.site).href })) };
 ---
-<Guide title={name} searchTitle="50 Engineering Degrees Compared: Jobs and Pay" description={description} section={name} jsonLd={[list]} faq={faq}>
+<Guide title={name} searchTitle="55 Engineering Degrees Compared: Jobs and Pay" description={description} section={name} jsonLd={[list]} faq={faq}>
   {groups.map((g) => (
     <section aria-labelledby={g.id}>
       <h2 id={g.id}>{g.name}</h2>
@@ -37,7 +37,7 @@ const list = { '@type': 'ItemList', name, itemListElement: degrees.map((d, i) =>
     </section>
   ))}
   <section class="prose">
-    <h2>How the fifty degrees compare</h2>
+    <h2>How the fifty-five degrees compare</h2>
     <p>Two official sources answer two different questions. The US Department of Education shows what graduates of each degree earn five years after finishing. The Bureau of Labor Statistics shows what people in the matching occupation earn at every stage of a career.</p>
     <table>
       <thead><tr><th scope="col">Degree</th><th scope="col">5 years after</th><th scope="col">Occupation</th></tr></thead>

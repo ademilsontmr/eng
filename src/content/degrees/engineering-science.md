@@ -4,6 +4,9 @@ description: "What an engineering science degree offers, how to use its flexibil
 order: 49
 group: broad
 icon: guide
+image:
+  src: ../../assets/illustrations/degrees/engineering-science.webp
+  alt: "Wing in a glass wind tunnel with a fan, with lines of air bending around it in red and a screen showing the measurements"
 graduatePay: 95421
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

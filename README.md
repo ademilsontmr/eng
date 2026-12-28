@@ -64,6 +64,7 @@ All drawings come from code in `scripts/illustrations/`, so they share one angle
 - `iso.mjs`: the drawing kit
 - `guide.mjs`, `engineering.mjs`, `energy.mjs`, `aerospace.mjs`, `technology.mjs`, `health.mjs`, `robotics.mjs`, `software.mjs`: one drawing per subcategory
 - `drawings/<slug>.mjs`: one drawing per article, found by its name
+- `degrees/`: one drawing per engineering degree, in files by group, named after the degree's page; `kit.mjs` has the objects they share
 - `articles.mjs`, `circuits.mjs`: older drawings for single articles
 - `parts.mjs`: objects that several drawings use
 - `build.mjs`: the list of drawings. Run `npm run illustrations`, or `npm run illustrations -- how-plcs-work` for just one. Add `--view` to get a PNG with the sizes that the site uses

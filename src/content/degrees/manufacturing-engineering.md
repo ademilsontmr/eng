@@ -4,6 +4,9 @@ description: "What manufacturing engineers study about processes, machines and q
 order: 19
 group: machines
 icon: smart-manufacturing
+image:
+  src: ../../assets/illustrations/degrees/manufacturing-engineering.webp
+  alt: "Metal strip unrolling from a coil into a press with a red tool, and finished brackets leaving on a belt"
 graduatePay: 92411
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

@@ -52,7 +52,7 @@ export const categories = [
 export const guide = define('guide', 'Guide', 'The basics of engineering in one place: how things work, the science behind them, degrees, unit conversions and a glossary.', [
   ['how-things-work', 'How Things Work', 'Clear explanations of the machines and systems behind everyday technology.'],
   ['science', 'Science', 'Discoveries in physics, chemistry, materials and space, explained in plain language.'],
-  ['engineering-degrees', 'Engineering Degrees', 'What you study in fifty engineering majors, where graduates work and what they earn.'],
+  ['engineering-degrees', 'Engineering Degrees', 'What you study in fifty-five engineering majors, where graduates work and what they earn.'],
   ['unit-converter', 'Unit Converter', 'Convert metric and US units for length, pressure, torque, power and more.'],
   ['glossary', 'Glossary', 'Engineering terms explained in plain language, from actuator to yield strength.'],
 ], '/guide/');

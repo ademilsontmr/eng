@@ -4,6 +4,9 @@ description: "What you study in a computer engineering degree, how it differs fr
 order: 4
 group: computing
 icon: computer-hardware
+image:
+  src: ../../assets/illustrations/degrees/computer-engineering.webp
+  alt: "Circuit board of a small computer with ports, memory chips and pins around a red processor"
 pay: 161740
 growth: 9
 occupation: "Computer hardware engineers"

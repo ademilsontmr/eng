@@ -4,6 +4,9 @@ description: "What petroleum engineers study about reservoirs, drilling and prod
 order: 28
 group: land
 icon: drop
+image:
+  src: ../../assets/illustrations/degrees/petroleum-engineering.webp
+  alt: "Pumpjack above layers of ground cut open, with the well going down to a red oil reservoir"
 pay: 144910
 growth: 2
 occupation: "Petroleum engineers"

@@ -4,6 +4,9 @@ description: "What you study in a mechanical engineering degree, where graduates
 order: 1
 group: machines
 icon: mechanical-engineering
+image:
+  src: ../../assets/illustrations/degrees/mechanical-engineering.webp
+  alt: "Crankshaft with four pistons, a flywheel and a gear, with one piston in red"
 pay: 104110
 growth: 11
 occupation: "Mechanical engineers"

@@ -4,6 +4,9 @@ description: "What you learn in electromechanical engineering technology, from m
 order: 25
 group: machines
 icon: robotics-automation
+image:
+  src: ../../assets/illustrations/degrees/electromechanical-engineering-technology.webp
+  alt: "Conveyor belt driven by a motor and chain, with an open control cabinet, a red sensor beam and a red stop button"
 graduatePay: 87852
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

@@ -4,6 +4,9 @@ description: "What paper science and engineering teaches about pulp, packaging a
 order: 46
 group: materials
 icon: paper
+image:
+  src: ../../assets/illustrations/degrees/paper-science-engineering.webp
+  alt: "Paper machine with a sheet passing over red heated rollers and ending in a large roll, with logs and stacks of paper"
 graduatePay: 103853
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"

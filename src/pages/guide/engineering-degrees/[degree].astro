@@ -1,8 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Guide from '../../../layouts/Guide.astro';
+import AuthorBox from '../../../components/AuthorBox.astro';
 import Icon from '../../../components/Icon.astro';
+import Logo from '../../../components/Logo.astro';
+import { author } from '../../../data/author';
 import { guideTopic } from '../../../data/categories';
+import { formatDate, readingMinutes, type Article } from '../../../lib/articles';
 import { ogPath } from '../../../lib/og';
 import { abs, person, publisher } from '../../../lib/seo';
 
@@ -16,15 +21,17 @@ export async function getStaticPaths() {
   });
 }
 const { degree, others } = Astro.props;
-const { name, description, pay, growth, occupation, graduatePay, graduateYears, keyPoints, faq, sources } = degree.data;
+const { name, description, pay, growth, occupation, graduatePay, graduateYears, keyPoints, faq, sources, published, image } = degree.data;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const years = graduateYears === 1 ? '1 year' : `${graduateYears} years`;
 const scorecard = 'https://collegescorecard.ed.gov/data/';
 const parent = guideTopic('engineering-degrees');
 const { Content } = await render(degree);
+// Degrees have the same text and questions that an article's reading time is counted from.
+const minutes = readingMinutes(degree as unknown as Article);
 const article = {
   '@type': 'Article', headline: `${name} Degree`, description, inLanguage: 'en',
-  image: abs(ogPath(Astro.url.pathname)), datePublished: '2026-12-27T12:00:00Z',
+  image: abs(ogPath(Astro.url.pathname)), datePublished: published.toISOString(),
   author: person, publisher,
   mainEntityOfPage: abs(`${parent.href}${degree.id}/`),
   about: { '@type': 'Thing', name }, citation: sources.map((s) => s.url),
@@ -32,6 +39,11 @@ const article = {
 ---
 <Guide title={`${name} Degree`} description={description} section={name} parent={parent} jsonLd={[article]} faq={faq}>
   <div class="text">
+    <p class="by">By {author.name}, <time datetime={published.toISOString()}>{formatDate(published)}</time>, {minutes} min read</p>
+    <figure>
+      <Image src={image.src} alt={image.alt} widths={[480, 800, 1200, 1600]} width={1200} sizes="(min-width: 800px) 736px, 100vw" loading="eager" fetchpriority="high" />
+      <span class="signature" aria-hidden="true"><Logo /></span>
+    </figure>
     <dl>
       {pay && <div><dt>Median pay</dt><dd>{usd(pay)}</dd></div>}
       {graduatePay && <div><dt>{years} after degree</dt><dd>{usd(graduatePay)}</dd></div>}
@@ -53,17 +65,24 @@ const article = {
       <h2 id="sources">Sources</h2>
       <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul>
     </section>
+    <div class="text"><AuthorBox /></div>
     <nav aria-labelledby="other-degrees">
       <h2 id="other-degrees">Other degrees</h2>
       <ul role="list">
         {others.map((d) => <li><a href={`${parent.href}${d.id}/`}><Icon name={d.data.icon} />{d.data.name}</a></li>)}
       </ul>
-      <a class="all" href={parent.href}>Compare all fifty degrees</a>
+      <a class="all" href={parent.href}>Compare all fifty-five degrees</a>
     </nav>
   </Fragment>
 </Guide>
 <style>
   .text { max-width: 46rem; }
+  .by { margin-bottom: 1.2rem; font-size: 0.95rem; color: var(--muted); }
+  figure { position: relative; margin: 0 0 1.4rem; }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); border-radius: var(--round); }
+  .signature { --logo-ink: #fff; --logo-accent: #9cc0f5; position: absolute; top: 1rem; left: 1.1rem; opacity: 0.8; pointer-events: none; }
+  .signature :global(.logo) { height: 1.3rem; }
+  @media (max-width: 599px) { .signature { top: 0.65rem; left: 0.7rem; } .signature :global(.logo g) { display: none; } }
   dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.8rem; margin: 0; }
   dl div { display: flex; flex-direction: column; justify-content: space-between; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: var(--round); }
   dt { font-size: 0.88rem; line-height: 1.3; color: var(--muted); }

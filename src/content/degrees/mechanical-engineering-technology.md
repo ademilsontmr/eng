@@ -4,6 +4,9 @@ description: "How mechanical engineering technology compares with mechanical eng
 order: 23
 group: machines
 icon: engineering-tools
+image:
+  src: ../../assets/illustrations/degrees/mechanical-engineering-technology.webp
+  alt: "Lathe turning a metal shaft, with its chuck, dials and tailstock, and the cutting tool in red"
 graduatePay: 86253
 sources:
   - title: "US Department of Education: College Scorecard data, field of study"
