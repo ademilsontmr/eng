@@ -1,9 +1,9 @@
 ---
 // One article teaser. "lead" is the wide card that opens a page,
 // "feature" is a large card for the front page, "card" is for grids, "row" for lists.
-// The front page shows reading time in place of the date.
+// The front page (`time`) shows a short date and the reading time in a quiet line under the text.
 import { Image } from 'astro:assets';
-import { formatDate, imageOf, placeOf, readingMinutes, urlOf, type Article } from '../lib/articles';
+import { formatDate, imageOf, shortDate, placeOf, readingMinutes, urlOf, type Article } from '../lib/articles';
 interface Props { article: Article; variant?: 'lead' | 'feature' | 'card' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean; time?: boolean; /** Visible without scrolling */ eager?: boolean }
 const { article, variant = 'card', heading: Heading = 'h3', showTopic = true, time = false, eager = variant === 'lead' } = Astro.props;
 const { topic } = placeOf(article);
@@ -19,9 +19,10 @@ const sizes = {
 <article class={variant}>
   <Image src={imageOf(article).src} alt="" widths={widths} sizes={sizes} width={widths.at(-1)} quality={70} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
   <div>
-    <p class="meta">{showTopic && <b>{topic.name}</b>} {time ? <span>{readingMinutes(article)} min read</span> : <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}</p>
+    <p class="meta">{showTopic && <b>{topic.name}</b>} {!time && <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}</p>
     <Heading><a href={urlOf(article)}>{title}</a></Heading>
     {variant !== 'row' && <p class="standfirst">{description}</p>}
+    {time && <p class="when"><time datetime={pubDate.toISOString()}>{shortDate(pubDate)}</time> · <span>{readingMinutes(article)} min read</span></p>}
   </div>
 </article>
 <style>
@@ -34,7 +35,9 @@ const sizes = {
   a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
   .meta { font-size: 0.88rem; color: var(--muted); }
   .meta b { color: var(--red); font-weight: 650; margin-right: 0.35rem; }
-  time, .meta span { white-space: nowrap; }
+  .when { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+  .card .when, .feature .when { margin-top: 0.7rem; }
+  time, .when span { white-space: nowrap; }
 
   .lead, .feature, .card { background: #fff; border: 1px solid var(--rule); border-radius: var(--round); }
   .lead a::after, .feature a::after, .card a::after { border-radius: var(--round); }
