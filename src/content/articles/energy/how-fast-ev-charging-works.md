@@ -2,7 +2,7 @@
 title: "How Fast EV Charging Works"
 description: "Why DC fast chargers bypass the car's onboard charger, what limits charging power, and why the last 20% takes so long."
 topic: electric-vehicles
-pubDate: 2026-12-27
+pubDate: 2026-12-27T12:00:00Z
 guide: true
 image:
   src: ../../../assets/illustrations/articles/how-fast-ev-charging-works.webp

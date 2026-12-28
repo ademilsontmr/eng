@@ -2,7 +2,7 @@
 title: "How Wind Turbines Work"
 description: "From lift on the blades to power on the grid: how a wind turbine captures energy, and why wind speed matters more than anything else."
 topic: wind-power
-pubDate: 2026-12-27
+pubDate: 2026-12-27T12:00:00Z
 guide: true
 image:
   src: ../../../assets/illustrations/articles/how-wind-turbines-work.webp

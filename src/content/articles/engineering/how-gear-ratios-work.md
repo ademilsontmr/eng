@@ -2,7 +2,7 @@
 title: "How Gear Ratios Work: Torque, Speed and Efficiency"
 description: "A gear ratio trades speed for torque. Learn how to calculate one, how gear trains multiply ratios, and where the losses go."
 topic: mechanical-engineering
-pubDate: 2026-12-27
+pubDate: 2026-12-27T12:00:00Z
 guide: true
 image:
   src: ../../../assets/illustrations/articles/how-gear-ratios-work.webp

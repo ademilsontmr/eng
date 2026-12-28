@@ -28,7 +28,7 @@ Nothing here needs a computer of ours to be on. Visitors only ever receive stati
 | Output directory | `dist` |
 | Preview branches | None |
 
-The free plan allows 500 builds a month for the whole account. One article a day uses about 30.
+The free plan allows 500 builds a month for the whole account. Seven articles a day use about 213. The writer runs every two hours from 7:00 to 19:00 in New York. To change that, edit the task at claude.ai/code/routines and `SLOTS` in `monitor/src/panel.js`.
 
 ## Control Center
 

@@ -2,7 +2,7 @@
 title: "AI vs Machine Learning vs Deep Learning"
 description: "Deep learning is a kind of machine learning, which is a kind of AI. Here is what separates the three and when each one fits."
 topic: artificial-intelligence
-pubDate: 2026-12-27
+pubDate: 2026-12-27T12:00:00Z
 guide: true
 image:
   src: ../../../assets/illustrations/articles/ai-vs-machine-learning-vs-deep-learning.webp

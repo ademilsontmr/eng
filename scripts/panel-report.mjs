@@ -47,7 +47,7 @@ for (const line of commits) {
     if (files.length)
       events.push({
         t: new Date(t).toISOString(), sha: sha.slice(0, 7), robot: robot(author), note, new: kind === 'new', pages: files.map(pageOf),
-        why: reason ?? (robot(author) ? 'Artigo diário do robô' : kind === 'new' ? 'Página nova, publicada à mão' : 'Texto revisado à mão'),
+        why: reason ?? (robot(author) ? 'Artigo do robô' : kind === 'new' ? 'Página nova, publicada à mão' : 'Texto revisado à mão'),
       });
 }
 

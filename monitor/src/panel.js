@@ -23,10 +23,21 @@ function relative(t, now) {
   return t > now ? `em ${text}` : `há ${text}`;
 }
 
-/** The writer starts at 7:00 in Brasília, which is 10:00 UTC all year. */
-const today = (now) => new Date(now).setUTCHours(10, 0, 0, 0);
-export const nextRun = (now) => (today(now) > now ? today(now) : today(now) + DAY);
-const lastRun = (now) => nextRun(now) - DAY;
+/** The writer starts at these hours in New York, also in daylight saving time. */
+const SLOTS = [7, 9, 11, 13, 15, 17, 19];
+const newYork = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" });
+const start = (t, step) => {
+  while (!SLOTS.includes(Number(newYork.format(t)))) t += step;
+  return t;
+};
+const hourOf = (now) => Math.floor(now / HOUR) * HOUR;
+export const nextRun = (now) => start(hourOf(now) + HOUR, HOUR);
+export const lastRun = (now) => start(hourOf(now), -HOUR);
+const newYorkDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "short" });
+const newYorkClock = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+/** Every start of the present day in New York. */
+export const startsToday = (now) =>
+  Array.from({ length: 49 }, (_, i) => hourOf(now) + (i - 24) * HOUR).filter((t) => newYorkDay.format(t) === newYorkDay.format(now) && SLOTS.includes(Number(newYork.format(t))));
 
 const table = (head, rows, empty) =>
   rows.length
@@ -87,6 +98,7 @@ export function panel({ report: r, error, home, newest, repo, site, now }) {
   const refused = runs.filter((x) => x.result === "recusado" && Date.parse(x.t) > lastRobot);
   // The writer has an hour and a half to deliver
   const late = r && lastRobot < lastRun(now - 1.5 * HOUR) && !refused.length;
+  const made = (r?.events ?? []).filter((x) => x.robot && x.new && date(x.t) === date(now)).reduce((n, x) => n + x.pages.length, 0);
   // Cloudflare needs a few minutes after each publication
   const unpublished = r && home === 200 && newest !== 200 && now - Date.parse(r.last.t) > 20 * 6e4;
   const alerts = [
@@ -95,7 +107,7 @@ export function panel({ report: r, error, home, newest, repo, site, now }) {
     !r && !error && "O primeiro relatório ainda não foi feito.",
     r && now - Date.parse(r.t) > 27 * HOUR && `O relatório está atrasado, de ${when(r.t)}. ${link(report, "Ver no GitHub")}`,
     unpublished && `O artigo mais novo ainda não está no site. Veja a publicação no Cloudflare: “${e(r.last.title)}”`,
-    late && `O artigo automático não chegou. ${lastRobot ? `O último foi em ${when(lastRobot)}.` : "Nenhum foi publicado ainda."} ${link(ROUTINES, "Ver a rotina")}`,
+    late && `O artigo das ${clock(lastRun(now - 1.5 * HOUR))} não chegou. ${lastRobot ? `O último foi em ${when(lastRobot)}.` : "Nenhum foi publicado ainda."} ${link(ROUTINES, "Ver a rotina")}`,
     ...refused.map((x) => `O artigo “${e(x.title)}” não foi publicado: ${e(x.why)} ${link(x.url, "Ver no GitHub")}`),
   ].filter(Boolean);
   const kpi = (label, value, note, bad) => `<div${bad ? ' class="bad"' : ""}><span>${label}</span><b>${value}</b><small>${note}</small></div>`;
@@ -103,11 +115,11 @@ export function panel({ report: r, error, home, newest, repo, site, now }) {
   const topics = [...(r?.topics ?? [])].sort((a, b) => a.count - b.count || (a.last ?? "").localeCompare(b.last ?? ""));
 
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>EngiScope Control Center</title><style>${CSS}</style></head>
-<body><header><div class="in"><div><h1>EngiScope Control Center</h1><p>Horários de Brasília</p></div><nav>${link(site, "Abrir o site")}${link(ROUTINES, "Rotina")}${link(report, "Atualizar")}</nav></div></header><main>
+<body><header><div class="in"><div><h1>EngiScope Control Center</h1><p>Agora no Brasil: <b>${clock(now)}</b>, ${e(longDay(now))}. Em Nova York: ${newYorkClock.format(now)}.<br>Todos os horários do painel são de Brasília.</p></div><nav>${link(site, "Abrir o site")}${link(ROUTINES, "Rotina")}${link(report, "Atualizar")}</nav></div></header><main>
 <div class="state${alerts.length ? " bad" : ""}" role="status">${alerts.length ? `Precisa de atenção<ul>${alerts.map((a) => `<li>${a}</li>`).join("")}</ul>` : "Tudo em dia. O site está no ar e nada precisa da sua revisão."}</div>
-<div class="box kpis">${kpi("Site", home === 200 ? "No ar" : "Fora do ar", "Testado agora", home !== 200)}${kpi("Último artigo do robô", lastRobot ? relative(lastRobot, now) : "Nenhum", lastRobot ? when(lastRobot) : "Ainda não publicou")}${kpi("Próximo artigo", relative(next, now), `${when(next)}, todos os dias`)}${kpi("Artigos no site", r?.articles ?? "–", r ? `${r.monthly} neste mês, mais ${plural(r.degrees, "curso", "cursos")}` : "Sem relatório ainda")}</div>
+<div class="box kpis">${kpi("Site", home === 200 ? "No ar" : "Fora do ar", "Testado agora", home !== 200)}${kpi("Último artigo do robô", lastRobot ? relative(lastRobot, now) : "Nenhum", lastRobot ? `${when(lastRobot)}. Hoje: ${made} de ${SLOTS.length}` : "Ainda não publicou")}${kpi("Próximo artigo", relative(next, now), `${when(next)}. São ${SLOTS.length} por dia`)}${kpi("Artigos no site", r?.articles ?? "–", r ? `${r.monthly} neste mês, mais ${plural(r.degrees, "curso", "cursos")}` : "Sem relatório ainda")}</div>
 ${r ? pagesSection({ events: r.events, repo, site, now }) : ""}
-<h2 id="robo">Robô de artigos</h2><p class="sub">Cada artigo que chegou da nuvem e o resultado da conferência.</p>${table(
+<h2 id="robo">Robô de artigos</h2><p class="sub">Horários de hoje em Brasília: ${startsToday(now).map(clock).join(", ")}. Seguem o relógio de Nova York.</p>${table(
     ["Quando", "Artigo", "Resultado", "Motivo"],
     runs.map((x) => [when(x.t), x.path ? link(site + x.path, x.title) : `<b>${e(x.title)}</b>`, tag(x.result), x.result === "recusado" ? `${e(x.why)} ${link(x.url, "Ver no GitHub")}` : link(x.url, "Ver a conferência")]),
     "Nenhum artigo ainda.",

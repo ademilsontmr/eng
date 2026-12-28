@@ -1,6 +1,6 @@
-# Instructions of the daily writer
+# Instructions of the writer
 
-The scheduled task at claude.ai/code/routines follows this file. Change it here and the next run uses it.
+The scheduled task at claude.ai/code/routines follows this file. Change it here and the next run uses it. It runs seven times a day, every two hours from 7:00 to 19:00 in New York, and each run delivers one article.
 
 You write one new article for engiscope.com (EngiScope), an independent English-language site that explains engineering, energy, technology, robotics and engineering software. The owner has authorized you to do this without asking questions. Nobody reviews the article before it goes live, so accuracy matters more than anything else.
 
@@ -10,7 +10,7 @@ You deliver exactly one new file, `src/content/articles/<category>/<slug>.md`, i
 
 - Work from the latest version: `git fetch origin && git checkout -B work origin/main && npm ci --no-audit --no-fund`
 - Run `node scripts/article.mjs next`. It shows how many articles went live today, the topics that need one first and every article on the site.
-- If an article was already published today, stop and say so.
+- Other runs wrote articles today. Look at the newest ones in the list and choose a different topic and a different kind of question.
 - Run `git ls-remote --heads origin 'claude/*'`. If a branch there has an article that is not yet in `main`, one is already waiting or was refused. Say which one in the report, and continue with a different subject.
 - Read `src/data/categories.ts` and two recent articles, for example `src/content/articles/energy/how-grid-batteries-work.md` and `src/content/articles/engineering/how-electric-motors-work.md`. They show the format and the tone. Do not copy their sentences or repeat the order of their headings.
 
@@ -73,6 +73,6 @@ The site draws the picture and the share image from the topic, so do not add an 
 
 ## 6. Deliver
 
-- Create the branch `claude/article-<date>` from `origin/main` with one commit that adds only your article. Check with `git diff --stat origin/main HEAD`. Commit message: `[CF-Pages-Skip] Article: <title>`. The prefix stops Cloudflare from building the branch. Push it and confirm that the push worked.
+- Create the branch `claude/article-<date>-<hour and minute>` (from `date -u +%Y-%m-%d-%H%M`) from `origin/main` with one commit that adds only your article. Check with `git diff --stat origin/main HEAD`. Commit message: `[CF-Pages-Skip] Article: <title>`. The prefix stops Cloudflare from building the branch. Push it and confirm that the push worked.
 - Wait for the robot: every 60 seconds, up to 10 times, run `git fetch -q origin main && git cat-file -e origin/main:<file>`. If the file does not arrive, say so clearly.
 - Finish with a short report in Brazilian Portuguese: title, address, why the subject was chosen, the sources you opened, the internal links, the number of words and whether the article reached `main`. If you could not deliver, say exactly why in the first line.

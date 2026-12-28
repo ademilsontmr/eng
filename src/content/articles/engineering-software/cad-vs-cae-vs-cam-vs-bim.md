@@ -2,7 +2,7 @@
 title: "CAD vs CAE vs CAM vs BIM: What Is the Difference?"
 description: "Four acronyms, four jobs: drawing a design, testing it, making it, and managing a whole building. See how the tools fit together."
 topic: engineering-tools
-pubDate: 2026-12-27
+pubDate: 2026-12-27T12:00:00Z
 guide: true
 image:
   src: ../../../assets/illustrations/articles/cad-vs-cae-vs-cam-vs-bim.webp

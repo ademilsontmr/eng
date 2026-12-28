@@ -2,7 +2,7 @@
 title: "How PLCs Work: Inside the Scan Cycle"
 description: "A programmable logic controller reads inputs, runs its program and updates outputs, over and over. Here is why that loop runs factories."
 topic: plc-systems
-pubDate: 2026-12-27
+pubDate: 2026-12-27T12:00:00Z
 guide: true
 image:
   src: ../../../assets/illustrations/articles/how-plcs-work.webp
