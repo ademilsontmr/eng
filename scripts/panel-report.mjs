@@ -19,6 +19,17 @@ const pageOf = (file) => {
   const h = head(readFileSync(file, 'utf8'));
   return [pathOf(file), h.title ?? h.name];
 };
+// What the panel tells about an article that the robot wrote
+const detail = (file) => {
+  const source = readFileSync(file, 'utf8'), h = head(source), text = textOf(source), faq = h.faq ?? [];
+  return {
+    topic: categories.flatMap((c) => c.topics).find((t) => t.slug === h.topic)?.name,
+    words: [text, ...faq.flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length,
+    faq: faq.length,
+    links: new Set([...text.matchAll(/\]\((\/[^)#\s]*)/g)].map((m) => m[1])).size,
+    sources: (h.sources ?? []).map((s) => [s.title, s.url]),
+  };
+};
 const robot = (author) => author === 'github-actions[bot]';
 
 // Pages created or changed, from the newest commit to the oldest. A page that moved later is shown at its present address.
@@ -72,7 +83,7 @@ const runs = list.map((r) => {
   if (r.conclusion === 'success') {
     const made = byRobot.find((x) => x.t >= start && x.t <= end + 6e4 && existsSync(x.file));
     const [path, title] = made ? pageOf(made.file) : [];
-    return { ...out, result: 'publicado', ...(made && { path, title }) };
+    return { ...out, result: 'publicado', ...(made && { path, title, ...detail(made.file) }) };
   }
   let why = '';
   try {

@@ -1,43 +1,8 @@
 import { CSS } from "./style.js";
+import { tasksSection } from "./tasks.js";
+import { DAY, HOUR, SLOTS, clock, date, e, lastRun, link, longDay, newYorkClock, nextRun, plural, relative, startsToday, weekday, when } from "./tools.js";
 
-const TZ = "America/Sao_Paulo";
-const HOUR = 36e5, DAY = 24 * HOUR;
-const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const link = (u, text) => (/^https:\/\//.test(u ?? "") ? `<a href="${e(u)}" target="_blank" rel="noopener noreferrer">${e(text)}</a>` : e(text));
-const format = (options) => {
-  const f = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, ...options });
-  return (t) => f.format(new Date(t));
-};
-const clock = format({ hour: "2-digit", minute: "2-digit" });
-const date = format({ day: "2-digit", month: "2-digit" });
-const weekday = format({ weekday: "short" });
-const longDay = format({ weekday: "long", day: "numeric", month: "long" });
-const when = (t) => (t ? `${date(t)}, ${clock(t)}` : "Nunca");
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const ROUTINES = "https://claude.ai/code/routines";
-
-/** "há 3 h", "em 40 min". */
-function relative(t, now) {
-  const minutes = Math.round(Math.abs(now - t) / 6e4);
-  const text = minutes < 60 ? `${minutes} min` : minutes < 48 * 60 ? `${Math.round(minutes / 60)} h` : `${Math.round(minutes / 1440)} dias`;
-  return t > now ? `em ${text}` : `há ${text}`;
-}
-
-/** The writer starts at these hours in New York, also in daylight saving time. */
-const SLOTS = [7, 9, 11, 13, 15, 17, 19];
-const newYork = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" });
-const start = (t, step) => {
-  while (!SLOTS.includes(Number(newYork.format(t)))) t += step;
-  return t;
-};
-const hourOf = (now) => Math.floor(now / HOUR) * HOUR;
-export const nextRun = (now) => start(hourOf(now) + HOUR, HOUR);
-export const lastRun = (now) => start(hourOf(now), -HOUR);
-const newYorkDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "short" });
-const newYorkClock = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
-/** Every start of the present day in New York. */
-export const startsToday = (now) =>
-  Array.from({ length: 49 }, (_, i) => hourOf(now) + (i - 24) * HOUR).filter((t) => newYorkDay.format(t) === newYorkDay.format(now) && SLOTS.includes(Number(newYork.format(t))));
 
 const table = (head, rows, empty) =>
   rows.length
@@ -120,6 +85,7 @@ export function panel({ report: r, error, indexnow, home, newest, repo, site, no
 <body><header><div class="in"><div><h1>EngiScope Control Center</h1><p>Agora no Brasil: <b>${clock(now)}</b>, ${e(longDay(now))}. Em Nova York: ${newYorkClock.format(now)}.<br>Todos os horários do painel são de Brasília.</p></div><nav>${link(site, "Abrir o site")}${link(report, "Atualizar")}</nav></div></header><main>
 <div class="state${alerts.length ? " bad" : ""}" role="status">${alerts.length ? `Precisa de atenção<ul>${alerts.map((a) => `<li>${a}</li>`).join("")}</ul>` : "Tudo em dia. O site está no ar e nada precisa da sua revisão."}</div>
 <div class="box kpis">${kpi("Site", home === 200 ? "No ar" : "Fora do ar", "Testado agora", home !== 200)}${kpi("Último artigo do robô", lastRobot ? relative(lastRobot, now) : "Nenhum", lastRobot ? `${when(lastRobot)}. Hoje: ${made} de ${SLOTS.length}` : "Ainda não publicou")}${kpi("Próximo artigo", relative(next, now), `${when(next)}. São ${SLOTS.length} por dia`)}${kpi("Artigos no site", r?.articles ?? "–", r ? `${r.monthly} neste mês, mais ${plural(r.degrees, "curso", "cursos")}` : "Sem relatório ainda")}</div>
+${r ? tasksSection({ report: r, indexnow, newest, site, now }) : ""}
 ${r ? pagesSection({ events: r.events, repo, site, now }) : ""}
 <h2 id="robo">Robô de artigos</h2><p class="sub">Horários de hoje em Brasília: ${startsToday(now).map(clock).join(", ")}. Seguem o relógio de Nova York.</p>${table(
     ["Quando", "Artigo", "Resultado", "Motivo"],
