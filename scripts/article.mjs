@@ -13,6 +13,9 @@ function read(file) {
   if (!head) throw new Error(`${file}: the file must begin with a block between --- lines`);
   return { id: idOf(file), head, body, ...parse(head) };
 }
+const wordsOf = (a) => [a.body, ...(a.faq ?? []).flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+/** The deep How Things Work of the day is told apart by its length. */
+const DEEP = 1500, isDeep = (a) => Boolean(a.guide) && wordsOf(a) >= DEEP;
 const all = () => globSync(FOLDER + '*/*.md').map(read);
 const [command, file] = process.argv.slice(2);
 
@@ -27,7 +30,10 @@ if (command === 'next') {
   const today = day(Date.now());
   console.log(`Today (New York): ${today}`);
   console.log(`Articles published today: ${articles.filter((a) => day(a.pubDate) === today).length}`);
-  console.log(`Of these, news: ${articles.filter((a) => a.news && day(a.pubDate) === today).length}`);
+  const now = articles.filter((a) => day(a.pubDate) === today), deep = now.filter(isDeep).length, news = now.filter((a) => a.news).length;
+  console.log(`Deep How Things Work today: ${deep} of 1`);
+  console.log(`News today: ${news} of 1 or 2`);
+  console.log(`This run: ${!deep ? 'write the deep How Things Work (section 2.1)' : !news ? 'look for news first' : 'an article that stays useful for years'}`);
   console.log('\nTopics, the ones that need an article first:');
   for (const t of topics) console.log(`  ${t.category} / ${t.topic}: ${t.count}`);
   console.log('\nArticles on the site, newest first:');
@@ -52,8 +58,9 @@ if (command === 'next') {
   const hosts = new Set((a.sources ?? []).map((s) => URL.canParse(s.url) && new URL(s.url).protocol === 'https:' ? new URL(s.url).hostname.replace(/^www\./, '') : bad(`Source without a valid https address: ${s.title}`)));
   if (!(a.sources?.length >= 2 && a.sources.length <= 8) || hosts.size < 2) bad('sources needs two to eight pages, from at least two different sites');
 
-  const words = [text, ...(a.faq ?? []).flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
-  if (words < 800 || words > 1600) bad(`The article must have 800 to 1,600 words, counting the questions and answers (${words})`);
+  const words = wordsOf(a), most = a.guide ? 2200 : 1600;
+  if (words < 800 || words > most) bad(`The article must have 800 to ${most} words, counting the questions and answers (${words})`);
+  if (isDeep(a) && a.sources?.length < 3) bad('A deep How Things Work needs at least three sources');
   const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   if (headings.length < 5) bad(`The text needs at least five ## headings (${headings.length})`);
   if (new Set(headings).size !== headings.length) bad('Two headings are equal');

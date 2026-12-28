@@ -26,7 +26,7 @@ function steps({ slot, run, now, r, indexnow, newest, site }) {
     [writer, "O robô começa", "Baixa a versão atual do site e vê o que já foi publicado hoje.", clock(slot)],
     [writer, "Escolhe o assunto", x.topic ? `Subcategoria: <b>${e(x.topic)}</b>` : "Pega uma das 5 subcategorias com menos artigos e uma pergunta que as pessoas pesquisam."],
     [writer, "Pesquisa os fatos", sources],
-    [writer, "Escreve o artigo", x.words ? `${x.words} palavras, ${plural(x.faq, "pergunta respondida", "perguntas respondidas")} e ${plural(x.links, "link interno", "links internos")}` : "De 900 a 1.300 palavras em inglês, com exemplo, perguntas e links para outras páginas."],
+    [writer, "Escreve o artigo", x.words ? `${x.words} palavras, ${plural(x.faq, "pergunta respondida", "perguntas respondidas")} e ${plural(x.links, "link interno", "links internos")}` : "De 900 a 1.300 palavras em inglês (até 2.000 no How Things Work aprofundado do dia), com exemplo, perguntas e links para outras páginas."],
     [late ? "bad" : writer, "Revisa e entrega", late ? "O artigo não chegou no prazo." : arrived ? "Releu os fatos e enviou o artigo ao GitHub." : "Relê cada fato, refaz as contas e envia ao GitHub.", arrived && clock(x.t)],
     [published ? "done" : refused ? "bad" : arrived ? "doing" : "wait", "Conferência automática", refused ? `${e(x.why || "Cancelada")} ${link(x.url, "Ver no GitHub")}` : `Tamanho, fontes, links, frases repetidas e o site inteiro montado com o artigo. ${published ? `Aprovado em ${x.seconds} s. ${link(x.url, "Ver no GitHub")}` : ""}`, end && clock(end)],
     [after(onAir, 20), "Publica no site", onAir ? `No ar: ${link(site + x.path, x.path)}` : "O Cloudflare coloca a página no ar."],
