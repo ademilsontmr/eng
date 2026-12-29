@@ -38,6 +38,14 @@ The free plan allows 500 builds a month for the whole account. Seven articles a 
 
 The key is the file `public/<32 characters>.txt`. It is public by design and must stay there. Google does not take part in IndexNow.
 
+## Official figures of the degrees
+
+`.github/workflows/figures.yml` runs every Monday, and when a degree changes. `scripts/check-figures.mjs` compares each page of Guide > Engineering Degrees with its source: median pay with the data service of the BLS, graduate earnings with the College Scorecard file. The result goes to the `figures-status` branch and the Control Center shows differences, new editions and failures. It never changes the site.
+
+- **New pay (every spring):** update `pay` in the degrees, the texts that say "May 2025" (`grep -rn "May 2025" src`), and `payYear` in `scripts/official-figures.json`.
+- **New growth (every September):** the BLS has no data service for it. Copy the percentages of its [table 1.2](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm) to `growth` and `growthYears` in `scripts/official-figures.json`; the check then lists the pages to change.
+- **New degree:** add its occupation (`soc`) and field of study (`cip`) codes to `scripts/official-figures.json`, or the check shows it as a difference.
+
 ## Control Center
 
 A private page with the state of the site, the tasks of each day step by step (`monitor/src/tasks.js`), the articles that arrived from the cloud task (accepted or refused, and why), the pages changed in the last 7 days and the number of articles per topic.

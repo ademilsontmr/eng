@@ -1,0 +1,37 @@
+# Compares the pay and growth of the engineering degrees with the official figures, every Monday (docs/automation.md).
+# It never touches main: the result goes to the figures-status branch, for the Control Center.
+name: Official figures
+on:
+  schedule:
+    - cron: "20 11 * * 1"
+  push:
+    branches: [main]
+    paths: ["src/content/degrees/**", "scripts/check-figures.mjs", "scripts/official-figures.json", ".github/workflows/figures.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: figures
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --test scripts/check-figures.test.mjs
+      - run: node scripts/check-figures.mjs "$RUNNER_TEMP/status.json"
+      - name: Replace the figures-status branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -q --orphan figures-status
+          cp "$RUNNER_TEMP/status.json" status.json
+          git add status.json
+          git commit -qm "[CF-Pages-Skip] Official figures"
+          git push -qf origin figures-status

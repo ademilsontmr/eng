@@ -1,4 +1,4 @@
-// Read-only Control Center (docs/automation.md). It shows the reports on the panel-status and indexnow-status branches and tests the site when opened.
+// Read-only Control Center (docs/automation.md). It shows the reports on the panel-status, indexnow-status and figures-status branches and tests the site when opened.
 import { panel } from "./panel.js";
 
 const PLAIN = {
@@ -65,11 +65,12 @@ export default {
     } catch (e) {
       error = e.message;
     }
-    const [indexnow, home, newest] = await Promise.all([
+    const [indexnow, figures, home, newest] = await Promise.all([
       read(env.REPO, "indexnow-status/status.json").catch(() => null),
+      read(env.REPO, "figures-status/status.json").catch((e) => ({ unread: e.message })),
       test(`${env.SITE}/`),
       report?.last ? test(env.SITE + report.last.path) : null,
     ]);
-    return new Response(panel({ report, error, indexnow, home, newest, repo: env.REPO, site: env.SITE, now: Date.now() }), { headers: HEAD });
+    return new Response(panel({ report, error, indexnow, figures, home, newest, repo: env.REPO, site: env.SITE, now: Date.now() }), { headers: HEAD });
   },
 };

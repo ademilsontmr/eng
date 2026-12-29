@@ -55,7 +55,19 @@ function pagesSection({ events, repo, site, now }) {
 ${a + b ? `<fieldset class="filter"><legend>Mostrar</legend><label><input type="radio" name="f" id="f-all" checked>Todas</label><label><input type="radio" name="f" id="f-new">Novas</label><label><input type="radio" name="f" id="f-upd">Atualizadas</label></fieldset>${list}` : '<p class="box empty">Nenhuma página criada ou atualizada nos últimos 7 dias.</p>'}`;
 }
 
-export function panel({ report: r, error, indexnow, home, newest, repo, site, now }) {
+/** Pay, growth and graduate earnings of the degrees against the official sources (scripts/check-figures.mjs). */
+function figuresSection(f, repo, site) {
+  const title = '<h2 id="numeros">Números oficiais dos cursos</h2>';
+  const run = link(`https://github.com/${repo}/actions/workflows/figures.yml`, "Ver no GitHub");
+  if (!f || f.unread) return `${title}<p class="box empty">${f ? `Não consegui ler a conferência: ${e(f.unread)}.` : "A primeira conferência ainda não foi feita."} ${run}</p>`;
+  return `${title}<p class="sub">Conferidos em ${when(f.t)}, toda segunda-feira: ${plural(f.checked.pay, "salário", "salários")} com o BLS, ${plural(f.checked.graduates, "renda de formados", "rendas de formados")} com o College Scorecard e ${f.checked.growth} de crescimento do emprego com a tabela guardada do BLS. O robô só avisa, não muda o site. ${run}</p>${table(
+    ["Curso", "Número", "No site", "Oficial"],
+    f.differences.map((d) => [link(site + d.page, d.name), e(d.what), e(d.site), `<b>${e(d.official)}</b>`]),
+    "Nenhuma diferença.",
+  )}`;
+}
+
+export function panel({ report: r, error, indexnow, figures, home, newest, repo, site, now }) {
   const report = `https://github.com/${repo}/actions/workflows/panel.yml`;
   const runs = r?.runs ?? [];
   const notices = indexnow?.log ?? [];
@@ -75,6 +87,11 @@ export function panel({ report: r, error, indexnow, home, newest, repo, site, no
     unpublished && `O artigo mais novo ainda não está no site. Veja a publicação no Cloudflare: “${e(r.last.title)}”`,
     late && `O artigo das ${clock(lastRun(now - 1.5 * HOUR))} não chegou. ${lastRobot ? `O último foi em ${when(lastRobot)}.` : "Nenhum foi publicado ainda."} ${link(ROUTINES, "Ver a rotina")}`,
     notices[0] && notices[0].result !== "ok" && `O último aviso ao IndexNow falhou, em ${when(notices[0].t)} (${e(notices[0].answer)}). O próximo envio tenta de novo.`,
+    figures?.unread && `Não consegui ler a conferência dos números oficiais: ${e(figures.unread)}`,
+    figures?.differences?.length && `${plural(figures.differences.length, "número dos cursos difere", "números dos cursos diferem")} da fonte oficial. <a href="#numeros">Ver</a>`,
+    ...(figures?.news ?? []).map(e),
+    figures?.errors?.length && `A conferência dos números oficiais não terminou: ${e(figures.errors.join(" · "))}`,
+    figures?.t && now - Date.parse(figures.t) > 9 * DAY && `Os números oficiais não são conferidos desde ${when(figures.t)}.`,
     ...refused.map((x) => `O artigo “${e(x.title)}” não foi publicado: ${e(x.why)} ${link(x.url, "Ver no GitHub")}`),
   ].filter(Boolean);
   const kpi = (label, value, note, bad) => `<div${bad ? ' class="bad"' : ""}><span>${label}</span><b>${value}</b><small>${note}</small></div>`;
@@ -92,6 +109,7 @@ ${r ? pagesSection({ events: r.events, repo, site, now }) : ""}
     runs.map((x) => [when(x.t), x.path ? link(site + x.path, x.title) : `<b>${e(x.title)}</b>`, tag(x.result), x.result === "recusado" ? `${e(x.why)} ${link(x.url, "Ver no GitHub")}` : link(x.url, "Ver a conferência")]),
     "Nenhum artigo ainda.",
   )}
+${figuresSection(figures, repo, site)}
 <h2 id="indexnow">Avisos ao IndexNow</h2><p class="sub">Páginas novas ou com texto alterado, enviadas ao Bing e aos outros buscadores do IndexNow depois de irem ao ar. O Google não participa e usa o sitemap.</p>${table(
     ["Quando", "Páginas", "Resultado", "Quais"],
     notices.slice(0, 10).map((x) => [
