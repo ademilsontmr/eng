@@ -1,0 +1,709 @@
+{
+ "log": [
+  {
+   "t": "2027-01-02T20:14:57.291Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/how-dry-casks-cool-spent-fuel/",
+    "/energy/nuclear-energy/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2027-01-02T18:14:28.471Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 4,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/304-vs-316-stainless-steel/",
+    "/engineering/materials-engineering/"
+   ]
+  },
+  {
+   "t": "2027-01-02T16:14:14.514Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/news/",
+    "/robotics-automation/",
+    "/robotics-automation/eu-machinery-regulation-harmonised-standards/",
+    "/robotics-automation/factory-automation/"
+   ]
+  },
+  {
+   "t": "2027-01-02T14:14:38.345Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/civil-engineering/",
+    "/engineering/f1-gravel-trap-vs-asphalt-run-off/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2027-01-02T10:16:25.422Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/aviation-space/",
+    "/engineering/how-jet-engines-work/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2027-01-02T00:13:03.394Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/mqtt-vs-opc-ua/",
+    "/robotics-automation/smart-manufacturing/"
+   ]
+  },
+  {
+   "t": "2027-01-01T22:13:15.616Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/plc-systems/",
+    "/robotics-automation/why-stop-buttons-are-normally-closed/"
+   ]
+  },
+  {
+   "t": "2027-01-01T20:13:18.244Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/engineering-tools/",
+    "/engineering-software/tolerance-stack-up-analysis/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2027-01-01T18:13:55.152Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/industrial-robotics/",
+    "/robotics-automation/what-is-a-robot-singularity/"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:12:41.791Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/mesh-convergence-study/",
+    "/engineering-software/simulation-software/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2027-01-01T14:14:34.927Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/news/",
+    "/technology/",
+    "/technology/cloud-data-centers/",
+    "/technology/data-center-refrigerant-limit-2027/"
+   ]
+  },
+  {
+   "t": "2027-01-01T10:15:57.309Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/how-elevator-safety-brakes-work/",
+    "/engineering/mechanical-engineering/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2027-01-01T00:13:38.751Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 4,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/batteries-storage/",
+    "/energy/why-lithium-batteries-swell/"
+   ]
+  },
+  {
+   "t": "2026-12-31T22:14:18.259Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/factory-automation/",
+    "/robotics-automation/pnp-vs-npn-sensors/"
+   ]
+  },
+  {
+   "t": "2026-12-31T20:13:39.251Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/electrical-engineering/",
+    "/engineering/why-electricity-uses-high-voltage/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-31T18:14:07.243Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/how-3d-printing-works/",
+    "/robotics-automation/manufacturing-engineering/"
+   ]
+  },
+  {
+   "t": "2026-12-31T16:12:47.010Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/civil-engineering/",
+    "/engineering/how-long-concrete-takes-to-cure/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-31T14:13:01.896Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/cybersecurity/",
+    "/engineering-software/which-encryption-to-replace-first/",
+    "/news/"
+   ]
+  },
+  {
+   "t": "2026-12-31T10:15:09.810Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/how-heat-pumps-work/",
+    "/engineering/mechanical-engineering/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-31T00:13:41.781Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/technology/",
+    "/technology/computer-hardware/",
+    "/technology/raid-levels-explained/"
+   ]
+  },
+  {
+   "t": "2026-12-30T22:14:04.482Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/technology/",
+    "/technology/health-technology/",
+    "/technology/how-pulse-oximeters-work/"
+   ]
+  },
+  {
+   "t": "2026-12-30T20:13:29.080Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/electric-vehicles/",
+    "/energy/how-regenerative-braking-works/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-30T18:13:52.214Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/how-solar-panels-work/",
+    "/energy/solar-power/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-30T16:12:57.090Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 4,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/engineering-tools/",
+    "/engineering-software/matlab-vs-python/"
+   ]
+  },
+  {
+   "t": "2026-12-30T14:12:57.412Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/inch-cape-first-power/",
+    "/energy/wind-power/",
+    "/news/"
+   ]
+  },
+  {
+   "t": "2026-12-30T10:13:39.626Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/technology/",
+    "/technology/how-chip-lithography-beats-light/",
+    "/technology/semiconductors/"
+   ]
+  },
+  {
+   "t": "2026-12-30T00:13:18.670Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/bim-software/",
+    "/engineering-software/what-is-an-ifc-file/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-29T22:13:04.128Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/plc-systems/",
+    "/robotics-automation/why-sensors-use-4-20-ma/"
+   ]
+  },
+  {
+   "t": "2026-12-29T20:15:36.449Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/industrial-robotics/",
+    "/robotics-automation/robot-accuracy-vs-repeatability/"
+   ]
+  },
+  {
+   "t": "2026-12-29T18:14:55.698Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/batteries-storage/",
+    "/energy/lfp-vs-nmc-batteries/",
+    "/robotics-automation/how-safety-light-curtains-work/"
+   ]
+  },
+  {
+   "t": "2026-12-29T16:13:29.533Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 4,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/factory-automation/"
+   ]
+  },
+  {
+   "t": "2026-12-29T14:14:25.542Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/aviation-space/",
+    "/engineering/loxsat-orbital-refueling-test/",
+    "/news/"
+   ]
+  },
+  {
+   "t": "2026-12-29T10:13:40.987Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering/",
+    "/engineering/electrical-engineering/",
+    "/engineering/how-gfci-outlets-work/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-29T00:12:59.207Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 4,
+   "pages": [
+    "/",
+    "/robotics-automation/",
+    "/robotics-automation/how-to-calculate-oee/",
+    "/robotics-automation/smart-manufacturing/"
+   ]
+  },
+  {
+   "t": "2026-12-28T22:12:34.427Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/guide/how-things-work/",
+    "/robotics-automation/",
+    "/robotics-automation/how-injection-molding-works/",
+    "/robotics-automation/manufacturing-engineering/"
+   ]
+  },
+  {
+   "t": "2026-12-28T20:16:46.587Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 6,
+   "pages": [
+    "/",
+    "/engineering-software/step-vs-stl-files/",
+    "/guide/how-things-work/",
+    "/technology/",
+    "/technology/cloud-data-centers/",
+    "/technology/what-is-edge-computing/"
+   ]
+  },
+  {
+   "t": "2026-12-28T18:13:07.608Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 4,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/cad-software/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-28T16:13:11.569Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 5,
+   "pages": [
+    "/",
+    "/engineering-software/",
+    "/engineering-software/simulation-software/",
+    "/engineering-software/what-is-finite-element-analysis/",
+    "/guide/how-things-work/"
+   ]
+  },
+  {
+   "t": "2026-12-28T14:13:49.827Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 7,
+   "pages": [
+    "/",
+    "/energy/",
+    "/energy/marvel-microreactor-critical/",
+    "/energy/nuclear-energy/",
+    "/guide/engineering-degrees/optical-engineering/",
+    "/guide/engineering-degrees/telecommunications-engineering/",
+    "/news/"
+   ]
+  },
+  {
+   "t": "2026-12-28T13:25:06.705Z",
+   "result": "ok",
+   "answer": "api.indexnow.org: 200",
+   "count": 84,
+   "pages": [
+    "/energy/byd-flash-charging-cold-weather/",
+    "/energy/how-a-nuclear-reactor-works/",
+    "/energy/longer-lasting-nuclear-fuel-dopants/",
+    "/energy/solar-farm-on-coal-ash-dump/",
+    "/engineering-software/how-parametric-cad-works/",
+    "/engineering-software/how-passkeys-work/",
+    "/engineering-software/post-quantum-cryptography-explained/",
+    "/engineering-software/simulating-impact-resistant-materials/",
+    "/engineering-software/what-is-bim-clash-detection/",
+    "/engineering/dual-mode-locomotive-electric-diesel/",
+    "/engineering/f1-zandvoort-banked-corners/",
+    "/engineering/flexible-nanoparticle-crystals/"
+   ]
+  }
+ ],
+ "sent": {
+  "/": "8d8b4a0d8012f9b1",
+  "/about/": "bfef09e0ea4a6676",
+  "/energy/": "e13f63d0ce2e205b",
+  "/energy/batteries-storage/": "681b0b9cf1e89ece",
+  "/energy/byd-flash-charging-cold-weather/": "119971a62548a53c",
+  "/energy/electric-vehicles/": "a9f911fd2946b60a",
+  "/energy/hornsea-3-offshore-wind-farm/": "ff4172eee2c3aa40",
+  "/energy/how-fast-ev-charging-works/": "955c97a4c599bfbd",
+  "/energy/how-grid-batteries-work/": "c1c854468fa5dc2e",
+  "/energy/how-wind-turbines-work/": "61a7bab524f89d50",
+  "/energy/longer-lasting-nuclear-fuel-dopants/": "767cd5c125da4748",
+  "/energy/molten-salt-solar-plant-china/": "4505ad3510ae4e56",
+  "/energy/nuclear-energy/": "cf68f32a1516171d",
+  "/energy/solar-farm-on-coal-ash-dump/": "a165174ccc9f1fdf",
+  "/energy/solar-power/": "8d804d116f17a0eb",
+  "/energy/wind-power/": "0745841edc92dff4",
+  "/engineering-software/": "bfffa60b700cef72",
+  "/engineering-software/bim-software/": "8d099e3cd1b32d7f",
+  "/engineering-software/cad-software/": "b2ad800ea65a2a8c",
+  "/engineering-software/cad-vs-cae-vs-cam-vs-bim/": "a04d61dddcbfecf2",
+  "/engineering-software/cybersecurity/": "ec032571bc7d858d",
+  "/engineering-software/engineering-tools/": "bb612d0cdbca1279",
+  "/engineering-software/how-parametric-cad-works/": "a505c178482b5cd2",
+  "/engineering-software/how-passkeys-work/": "2ba2c7ba9fd64fbc",
+  "/engineering-software/post-quantum-cryptography-explained/": "a69c7bd39cf7035b",
+  "/engineering-software/simulating-impact-resistant-materials/": "002a4772fd8ffd77",
+  "/engineering-software/simulation-software/": "91fc1c4a575774fc",
+  "/engineering-software/what-is-bim-clash-detection/": "9ad4dfc1907a051b",
+  "/engineering/": "f6bdaff22aa79f47",
+  "/engineering/aviation-space/": "dd163d0d50bff368",
+  "/engineering/civil-engineering/": "e921c5e42c25e065",
+  "/engineering/dual-mode-locomotive-electric-diesel/": "bf3cd1e49a8053ad",
+  "/engineering/electrical-engineering/": "1128373e727b1f9a",
+  "/engineering/flexible-nanoparticle-crystals/": "3bb4ea2d27e2e473",
+  "/engineering/how-cable-stayed-bridges-work/": "fc924a88409f2ab9",
+  "/engineering/how-electric-motors-work/": "296af1e1df7308f9",
+  "/engineering/how-exhaust-headers-work/": "bcdd50fe558ee9bc",
+  "/engineering/how-gear-ratios-work/": "97e10883db460ead",
+  "/engineering/how-the-webb-telescope-works/": "6a0e8c73d1581a4f",
+  "/engineering/materials-engineering/": "8b7f284ba86d6f8b",
+  "/engineering/mechanical-engineering/": "076f63a42061b720",
+  "/engineering/transparent-wood-strong-as-aluminum/": "48c2b95e3610e6bb",
+  "/engineering/watching-zeolites-capture-co2/": "81817131f635cd34",
+  "/engineering/why-airplane-windows-are-rounded/": "41acc6e65e47557a",
+  "/guide/": "page",
+  "/guide/engineering-degrees/": "page",
+  "/guide/engineering-degrees/aerospace-engineering/": "6168fd963da2cf61",
+  "/guide/engineering-degrees/agricultural-engineering/": "668df4968a92501f",
+  "/guide/engineering-degrees/architectural-engineering-technology/": "2689a102bab490cd",
+  "/guide/engineering-degrees/architectural-engineering/": "3b47bbabb4a810f3",
+  "/guide/engineering-degrees/biochemical-engineering/": "7834a0c520de78af",
+  "/guide/engineering-degrees/biomedical-engineering/": "7040f34ce6a4f91d",
+  "/guide/engineering-degrees/ceramic-engineering/": "6c1cada5f79dad16",
+  "/guide/engineering-degrees/chemical-engineering/": "81617370bc73f39a",
+  "/guide/engineering-degrees/civil-engineering-technology/": "0a963e89376fdf58",
+  "/guide/engineering-degrees/civil-engineering/": "3b867a018c430f54",
+  "/guide/engineering-degrees/computer-engineering-technology/": "25fa606b53770a46",
+  "/guide/engineering-degrees/computer-engineering/": "a0d86fd1cb1d7e58",
+  "/guide/engineering-degrees/construction-engineering-technology/": "24222fb0d9db4d18",
+  "/guide/engineering-degrees/construction-engineering/": "b745fdc43463e910",
+  "/guide/engineering-degrees/electrical-and-computer-engineering/": "e77738a34180dad2",
+  "/guide/engineering-degrees/electrical-engineering-technology/": "59fe434cfac9dd77",
+  "/guide/engineering-degrees/electrical-engineering/": "c0297efdf7ce1a1f",
+  "/guide/engineering-degrees/electromechanical-engineering-technology/": "e813684ab5df7b16",
+  "/guide/engineering-degrees/electromechanical-engineering/": "08a1760fc8e2418c",
+  "/guide/engineering-degrees/electronics-engineering/": "bb4bdbb8dc08a70a",
+  "/guide/engineering-degrees/energy-systems-engineering/": "440b956d5db7fc44",
+  "/guide/engineering-degrees/engineering-mechanics/": "f135cc774ec8ca4e",
+  "/guide/engineering-degrees/engineering-physics/": "ced0b120facc2a2d",
+  "/guide/engineering-degrees/engineering-science/": "78f9160880e75e99",
+  "/guide/engineering-degrees/environmental-engineering-technology/": "2fbaf0ad952d160c",
+  "/guide/engineering-degrees/environmental-engineering/": "b9d302d54ab0117d",
+  "/guide/engineering-degrees/forest-engineering/": "ada8d2a526286da4",
+  "/guide/engineering-degrees/general-engineering/": "5e84821fcf18f973",
+  "/guide/engineering-degrees/geological-engineering/": "1cc822322df394f2",
+  "/guide/engineering-degrees/industrial-engineering-technology/": "adfc67f471241f8b",
+  "/guide/engineering-degrees/industrial-engineering/": "e22e6cf6da22ceb1",
+  "/guide/engineering-degrees/manufacturing-engineering/": "a7e478718b7f15de",
+  "/guide/engineering-degrees/materials-engineering/": "c5a11ba90eacad79",
+  "/guide/engineering-degrees/mechanical-engineering-technology/": "9297903facfdfc27",
+  "/guide/engineering-degrees/mechanical-engineering/": "f1908e6f0085dd5b",
+  "/guide/engineering-degrees/metallurgical-engineering/": "5f830051d84730e2",
+  "/guide/engineering-degrees/mining-engineering/": "f6f1253020041a9f",
+  "/guide/engineering-degrees/naval-architecture-marine-engineering/": "fa411411ec4f057a",
+  "/guide/engineering-degrees/network-engineering/": "fd75eefa66a0441e",
+  "/guide/engineering-degrees/nuclear-engineering/": "bfbb8f45776d83e4",
+  "/guide/engineering-degrees/ocean-engineering/": "7ac2241f932a6ec2",
+  "/guide/engineering-degrees/operations-research/": "473472ab31936839",
+  "/guide/engineering-degrees/paper-science-engineering/": "c2e6dcdacc18e87d",
+  "/guide/engineering-degrees/petroleum-engineering/": "5632f1369fcb1153",
+  "/guide/engineering-degrees/polymer-engineering/": "7af760705c8e0939",
+  "/guide/engineering-degrees/safety-engineering/": "212707c1fb9f15bb",
+  "/guide/engineering-degrees/software-engineering/": "b143e2c608824d90",
+  "/guide/engineering-degrees/surveying-engineering/": "b6d22d237868a3e1",
+  "/guide/engineering-degrees/systems-engineering/": "2afe45cb0d8d40a4",
+  "/guide/engineering-degrees/textile-engineering/": "fd0f27f597f629a7",
+  "/guide/glossary/": "102ee69ee2c67fae",
+  "/guide/how-things-work/": "21d01332dd645873",
+  "/guide/science/": "b77553b1ff6cf0b7",
+  "/guide/unit-converter/": "a0be06eec765371d",
+  "/robotics-automation/": "24e93bfa90d0dbcb",
+  "/robotics-automation/factory-automation/": "e5e35c374ccdf73b",
+  "/robotics-automation/how-automated-production-lines-work/": "0f05b8903b1714a8",
+  "/robotics-automation/how-cnc-machines-work/": "9e3f8f2025b65bf1",
+  "/robotics-automation/how-plcs-work/": "c1889b1a9505d079",
+  "/robotics-automation/industrial-robotics/": "6aeebd6d6d4459dc",
+  "/robotics-automation/manufacturing-engineering/": "72b6ccf5126e4956",
+  "/robotics-automation/plc-systems/": "39a14ed6c99b0ea2",
+  "/robotics-automation/predictive-maintenance-explained/": "c90b402e63f69bf4",
+  "/robotics-automation/smart-manufacturing/": "8a75a568d1789d2d",
+  "/robotics-automation/types-of-industrial-robots/": "3537e592555c5c23",
+  "/technology/": "5b3beb838477525d",
+  "/technology/ai-discovers-physics-virtual-worlds/": "b3906e98885fcba5",
+  "/technology/ai-riemann-hypothesis-proof-lean/": "c26eb9faf4d9cc75",
+  "/technology/ai-vs-machine-learning-vs-deep-learning/": "4db41a0bff575b73",
+  "/technology/artificial-intelligence/": "c254221363cc09e3",
+  "/technology/bacteria-powered-computer/": "d155975e2a3413fb",
+  "/technology/cloud-data-centers/": "2306066f400643fc",
+  "/technology/computer-hardware/": "c04e9bc71d4ec6e7",
+  "/technology/health-technology/": "ce9b1792c8fa269e",
+  "/technology/how-data-centers-stay-cool/": "f0cbf334a76771ed",
+  "/technology/how-mri-works/": "068280ca11150019",
+  "/technology/light-changes-semiconductor-strength/": "0e405f44cbbfce69",
+  "/technology/openai-agents-wedding-goal-drift/": "54ded82000f253ce",
+  "/technology/semiconductors/": "e55deda3af05d3fc",
+  "/technology/sk-hynix-hbm4e-mass-production/": "1e07f4a6120a68e7",
+  "/energy/how-a-nuclear-reactor-works/": "e86970570599e026",
+  "/technology/how-ct-scans-work/": "c5555c07d2af6f04",
+  "/technology/ssd-vs-hdd/": "942bf5c5dbb9790d",
+  "/news/": "19c8fb31fad9b6b1",
+  "/engineering/f1-zandvoort-banked-corners/": "9ebdfe716a7f8200",
+  "/contact/": "531e5c21839ab227",
+  "/engineering/how-gps-works/": "12669aac1045f994",
+  "/how-we-work/": "ee7d6bd386e03c88",
+  "/privacy/": "759220b5ced7404e",
+  "/guide/engineering-degrees/cybersecurity-engineering/": "24962a7e7f8fd96c",
+  "/guide/engineering-degrees/mechatronics-engineering/": "437a881e8de83faf",
+  "/guide/engineering-degrees/robotics-engineering/": "25565d7c02a86d59",
+  "/energy/marvel-microreactor-critical/": "37eb99ac39cd3397",
+  "/guide/engineering-degrees/optical-engineering/": "be2e434d602b1726",
+  "/guide/engineering-degrees/telecommunications-engineering/": "6c12d689e275fc8e",
+  "/engineering-software/what-is-finite-element-analysis/": "960e0a74a8605834",
+  "/engineering-software/step-vs-stl-files/": "5381023b484d788a",
+  "/technology/what-is-edge-computing/": "333696c2c87dfe7d",
+  "/robotics-automation/how-injection-molding-works/": "c73863b72c417b0a",
+  "/robotics-automation/how-to-calculate-oee/": "7044ea44b7cf8bbf",
+  "/engineering/how-gfci-outlets-work/": "26e0c922bdc7a976",
+  "/engineering/loxsat-orbital-refueling-test/": "8eb9c77dec3c256d",
+  "/energy/lfp-vs-nmc-batteries/": "213bcb90e3127d57",
+  "/robotics-automation/how-safety-light-curtains-work/": "7e9e44bdd7b7f409",
+  "/robotics-automation/robot-accuracy-vs-repeatability/": "01b2e2b11dd826db",
+  "/robotics-automation/why-sensors-use-4-20-ma/": "19b85d18daaf703c",
+  "/engineering-software/what-is-an-ifc-file/": "6d57924ccb63cafa",
+  "/technology/how-chip-lithography-beats-light/": "486fb9b344fa3c4e",
+  "/energy/inch-cape-first-power/": "b780f2cfe123b79e",
+  "/engineering-software/matlab-vs-python/": "ed80847dc49e824e",
+  "/energy/how-solar-panels-work/": "a2288fe3cec17793",
+  "/energy/how-regenerative-braking-works/": "7c6d4168a3459cc4",
+  "/technology/how-pulse-oximeters-work/": "38e155926d12ef8d",
+  "/technology/raid-levels-explained/": "b4256ba118077d18",
+  "/engineering/how-heat-pumps-work/": "2d62bd692b8f95e7",
+  "/engineering-software/which-encryption-to-replace-first/": "1a70070085aaf220",
+  "/engineering/how-long-concrete-takes-to-cure/": "f6e46b6cae2939e7",
+  "/robotics-automation/how-3d-printing-works/": "f9316769177800f1",
+  "/engineering/why-electricity-uses-high-voltage/": "d212ee2b5a7fac41",
+  "/robotics-automation/pnp-vs-npn-sensors/": "9f6184c72f488228",
+  "/energy/why-lithium-batteries-swell/": "481d4b659274c972",
+  "/engineering/how-elevator-safety-brakes-work/": "0bf0e94ae47a635f",
+  "/technology/data-center-refrigerant-limit-2027/": "c021a53871a250ad",
+  "/engineering-software/mesh-convergence-study/": "34a0b19f41a70006",
+  "/robotics-automation/what-is-a-robot-singularity/": "bf44d7db33708558",
+  "/engineering-software/tolerance-stack-up-analysis/": "3782b2707f1a89d0",
+  "/robotics-automation/why-stop-buttons-are-normally-closed/": "c167e4d47ebca839",
+  "/robotics-automation/mqtt-vs-opc-ua/": "3676b8c80a43eca1",
+  "/engineering/how-jet-engines-work/": "9a6f777f44076825",
+  "/engineering/f1-gravel-trap-vs-asphalt-run-off/": "2147417cefab66a4",
+  "/robotics-automation/eu-machinery-regulation-harmonised-standards/": "2e365432150d811c",
+  "/engineering/304-vs-316-stainless-steel/": "8e17298a5aa4bbbc",
+  "/energy/how-dry-casks-cool-spent-fuel/": "57debd9fe2a21e7c"
+ }
+}
