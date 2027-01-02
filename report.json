@@ -1,0 +1,2665 @@
+{
+ "t": "2027-01-02T20:13:19.263Z",
+ "last": {
+  "path": "/energy/how-dry-casks-cool-spent-fuel/",
+  "title": "How Dry Casks Cool Spent Nuclear Fuel Without Pumps",
+  "t": "2027-01-02T20:11:50.000Z"
+ },
+ "lastRobot": "2027-01-02T20:12:56.000Z",
+ "articles": 82,
+ "degrees": 55,
+ "monthly": 13,
+ "topics": [
+  {
+   "category": "Engineering & Aviation",
+   "name": "Mechanical Engineering",
+   "path": "/engineering/mechanical-engineering/",
+   "count": 5,
+   "last": "2027-01-01T10:12:07.000Z"
+  },
+  {
+   "category": "Engineering & Aviation",
+   "name": "Electrical Engineering",
+   "path": "/engineering/electrical-engineering/",
+   "count": 3,
+   "last": "2026-12-31T20:10:44.000Z"
+  },
+  {
+   "category": "Engineering & Aviation",
+   "name": "Civil Engineering",
+   "path": "/engineering/civil-engineering/",
+   "count": 4,
+   "last": "2027-01-02T14:11:44.000Z"
+  },
+  {
+   "category": "Engineering & Aviation",
+   "name": "Materials Engineering",
+   "path": "/engineering/materials-engineering/",
+   "count": 4,
+   "last": "2027-01-02T18:11:35.000Z"
+  },
+  {
+   "category": "Engineering & Aviation",
+   "name": "Aviation & Space",
+   "path": "/engineering/aviation-space/",
+   "count": 5,
+   "last": "2027-01-02T10:12:55.000Z"
+  },
+  {
+   "category": "Technology & Health",
+   "name": "Artificial Intelligence",
+   "path": "/technology/artificial-intelligence/",
+   "count": 4,
+   "last": "2026-12-27T22:41:00.000Z"
+  },
+  {
+   "category": "Technology & Health",
+   "name": "Computer Hardware",
+   "path": "/technology/computer-hardware/",
+   "count": 3,
+   "last": "2026-12-31T00:10:49.000Z"
+  },
+  {
+   "category": "Technology & Health",
+   "name": "Semiconductors",
+   "path": "/technology/semiconductors/",
+   "count": 3,
+   "last": "2026-12-30T10:11:19.000Z"
+  },
+  {
+   "category": "Technology & Health",
+   "name": "Cloud & Data Centers",
+   "path": "/technology/cloud-data-centers/",
+   "count": 3,
+   "last": "2027-01-01T14:11:27.000Z"
+  },
+  {
+   "category": "Technology & Health",
+   "name": "Health Technology",
+   "path": "/technology/health-technology/",
+   "count": 3,
+   "last": "2026-12-30T22:11:42.000Z"
+  },
+  {
+   "category": "Robotics & Automation",
+   "name": "Industrial Robotics",
+   "path": "/robotics-automation/industrial-robotics/",
+   "count": 3,
+   "last": "2027-01-01T18:11:09.000Z"
+  },
+  {
+   "category": "Robotics & Automation",
+   "name": "Factory Automation",
+   "path": "/robotics-automation/factory-automation/",
+   "count": 4,
+   "last": "2027-01-02T16:11:36.000Z"
+  },
+  {
+   "category": "Robotics & Automation",
+   "name": "PLC Systems",
+   "path": "/robotics-automation/plc-systems/",
+   "count": 3,
+   "last": "2027-01-01T22:10:29.000Z"
+  },
+  {
+   "category": "Robotics & Automation",
+   "name": "Manufacturing Engineering",
+   "path": "/robotics-automation/manufacturing-engineering/",
+   "count": 3,
+   "last": "2026-12-31T18:11:07.000Z"
+  },
+  {
+   "category": "Robotics & Automation",
+   "name": "Smart Manufacturing",
+   "path": "/robotics-automation/smart-manufacturing/",
+   "count": 3,
+   "last": "2027-01-02T00:10:12.000Z"
+  },
+  {
+   "category": "Software & Security",
+   "name": "CAD Software",
+   "path": "/engineering-software/cad-software/",
+   "count": 2,
+   "last": "2026-12-28T18:10:25.000Z"
+  },
+  {
+   "category": "Software & Security",
+   "name": "Simulation Software",
+   "path": "/engineering-software/simulation-software/",
+   "count": 3,
+   "last": "2027-01-01T16:09:57.000Z"
+  },
+  {
+   "category": "Software & Security",
+   "name": "BIM Software",
+   "path": "/engineering-software/bim-software/",
+   "count": 2,
+   "last": "2026-12-30T00:10:24.000Z"
+  },
+  {
+   "category": "Software & Security",
+   "name": "Engineering Tools",
+   "path": "/engineering-software/engineering-tools/",
+   "count": 3,
+   "last": "2027-01-01T20:09:37.000Z"
+  },
+  {
+   "category": "Software & Security",
+   "name": "Cybersecurity",
+   "path": "/engineering-software/cybersecurity/",
+   "count": 3,
+   "last": "2026-12-31T14:10:20.000Z"
+  },
+  {
+   "category": "Energy & Climate",
+   "name": "Wind Power",
+   "path": "/energy/wind-power/",
+   "count": 3,
+   "last": "2026-12-30T14:10:26.000Z"
+  },
+  {
+   "category": "Energy & Climate",
+   "name": "Solar Power",
+   "path": "/energy/solar-power/",
+   "count": 3,
+   "last": "2026-12-30T18:11:10.000Z"
+  },
+  {
+   "category": "Energy & Climate",
+   "name": "Nuclear Energy",
+   "path": "/energy/nuclear-energy/",
+   "count": 4,
+   "last": "2027-01-02T20:11:50.000Z"
+  },
+  {
+   "category": "Energy & Climate",
+   "name": "Electric Vehicles",
+   "path": "/energy/electric-vehicles/",
+   "count": 3,
+   "last": "2026-12-30T20:10:02.000Z"
+  },
+  {
+   "category": "Energy & Climate",
+   "name": "Batteries & Storage",
+   "path": "/energy/batteries-storage/",
+   "count": 3,
+   "last": "2027-01-01T00:10:49.000Z"
+  }
+ ],
+ "runs": [
+  {
+   "t": "2027-01-02T20:11:32Z",
+   "title": "How Dry Casks Cool Spent Nuclear Fuel Without Pumps",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53351706733",
+   "seconds": 90,
+   "result": "publicado",
+   "path": "/energy/how-dry-casks-cool-spent-fuel/",
+   "topic": "Nuclear Energy",
+   "words": 1282,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "US Nuclear Regulatory Commission: backgrounder on storage of spent nuclear fuel",
+     "https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-storage-of-spent-nuclear-fuel"
+    ],
+    [
+     "US Nuclear Regulatory Commission: spent fuel storage in pools and dry casks, questions and answers",
+     "https://www.nrc.gov/waste/spent-fuel-storage/faqs"
+    ],
+    [
+     "Pacific Northwest National Laboratory: thermal modeling of a loaded MAGNASTOR storage system",
+     "https://www.osti.gov/servlets/purl/1581441"
+    ],
+    [
+     "Pacific Northwest National Laboratory: thermal modeling of the TN-32B cask",
+     "https://www.osti.gov/servlets/purl/1566774"
+    ],
+    [
+     "US Nuclear Regulatory Commission: cladding considerations for spent fuel, Interim Staff Guidance 11",
+     "https://www.nrc.gov/reading-rm/doc-collections/isg/isg-11R3.pdf"
+    ],
+    [
+     "Federal Register: monitoring rule for the VSC-24 storage cask, 2006",
+     "https://www.govinfo.gov/content/pkg/FR-2006-03-21/pdf/06-2715.pdf"
+    ],
+    [
+     "US Department of Energy: 5 fast facts about spent nuclear fuel",
+     "https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel"
+    ],
+    [
+     "Ohio University: specific heat capacities of air",
+     "https://people.ohio.edu/urieli/thermo/property_tables/air/air_Cp_Cv.html"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-02T18:11:21Z",
+   "title": "304 vs 316 Stainless Steel: Which One Should You Use?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53337202198",
+   "seconds": 62,
+   "result": "publicado",
+   "path": "/engineering/304-vs-316-stainless-steel/",
+   "topic": "Materials Engineering",
+   "words": 1182,
+   "faq": 4,
+   "links": 2,
+   "sources": [
+    [
+     "Outokumpu: corrosion resistance of stainless steel",
+     "https://www.outokumpu.com/en/expertise/stainless-basics/corrosion-resistance"
+    ],
+    [
+     "British Stainless Steel Association: stainless steels in supply and waste water",
+     "https://bssa.org.uk/wp-content/uploads/2021/04/SSAS4.92-Stainless-Steels-in-Supply-Waste-Waters.pdf"
+    ],
+    [
+     "International Molybdenum Association: questions on molybdenum stainless steels",
+     "https://www.imoa.info/molybdenum-uses/molybdenum-grade-stainless-steels/molybdenum-grade-stainless-steel-faq.php"
+    ],
+    [
+     "Australian Stainless Steel Development Association: preventing tea staining",
+     "https://assda.asn.au/blog/141-preventing-coastal-corrosion-tea-staining"
+    ],
+    [
+     "Australian Stainless Steel Development Association: magnetic effects of stainless steels",
+     "https://assda.asn.au/images/2020/FAQs/ASSDA_Technical_FAQ_3_-_Magnetic_Effects_of_Stainless_Steel.pdf"
+    ],
+    [
+     "Australian Stainless Steel Development Association: testing for grade confirmation",
+     "https://assda.asn.au/images/2020/FAQs/ASSDA_Technical_FAQ_4_-_Testing_for_Grade_Confirmation.pdf"
+    ],
+    [
+     "Aalco: 1.4301 (304) stainless steel datasheet",
+     "https://www.aalco.co.uk/datasheets/Stainless-Steel-14301-304-Bar-and-Section_34.ashx"
+    ],
+    [
+     "Aalco: 1.4401 (316) stainless steel datasheet",
+     "https://www.aalco.co.uk/datasheets/Stainless-Steel-14401-316-Bar-and-Section_37.ashx"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-02T16:11:22Z",
+   "title": "EU Machinery Regulation: First Standards List Is Out",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53322683612",
+   "seconds": 63,
+   "result": "publicado",
+   "path": "/robotics-automation/eu-machinery-regulation-harmonised-standards/",
+   "topic": "Factory Automation",
+   "words": 1300,
+   "faq": 4,
+   "links": 4,
+   "sources": [
+    [
+     "EU Official Journal: Implementing Decision (EU) 2026/2813 on harmonised standards for machinery",
+     "https://publications.europa.eu/resource/celex/32026D2813"
+    ],
+    [
+     "EU Official Journal: Regulation (EU) 2023/1230 on machinery",
+     "https://publications.europa.eu/resource/celex/32023R1230"
+    ],
+    [
+     "EU Official Journal: corrigendum to the dates in Regulation (EU) 2023/1230",
+     "https://publications.europa.eu/resource/celex/32023R1230R%2801%29"
+    ],
+    [
+     "EU Official Journal: Regulation (EU) 2026/1744, Digital Omnibus on AI",
+     "https://publications.europa.eu/resource/celex/32026R1744"
+    ],
+    [
+     "European Commission: harmonised standards for the Machinery Regulation",
+     "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/machinery-mr_en"
+    ],
+    [
+     "European Commission: machinery legislation and the move to the Regulation",
+     "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-02T14:11:21Z",
+   "title": "F1 Gravel Trap vs Asphalt Run-Off: How They Work",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53308644793",
+   "seconds": 96,
+   "result": "publicado",
+   "path": "/engineering/f1-gravel-trap-vs-asphalt-run-off/",
+   "topic": "Civil Engineering",
+   "words": 1289,
+   "faq": 4,
+   "links": 2,
+   "sources": [
+    [
+     "FIA: Appendix O to the International Sporting Code, 2026, circuit rules",
+     "https://www.fia.com/system/files/documents/appendix_o_2026_published_03112026_3.pdf"
+    ],
+    [
+     "Sustainability: tests of passenger cars in a gravel arrester bed (Ambrož and others, 2020)",
+     "https://www.mdpi.com/2071-1050/12/5/1761"
+    ],
+    [
+     "FIM: Standards for Circuits 2024, gravel beds and drainage",
+     "https://www.fim-moto.com/fileadmin/user_upload/Documents/2024/Circuits_Standards_2024-_Update_19_August.pdf"
+    ],
+    [
+     "Motorsport South Africa: 2026 main circuit guidelines",
+     "https://www.motorsport.co.za/wp-content/uploads/2026/07/MSA-CIRCUIT-GUIDELINES-14.04.2026.pdf"
+    ],
+    [
+     "European Le Mans Series: facts about Circuit Paul Ricard",
+     "https://www.europeanlemansseries.com/en/news/facts-and-figures-about-the-circuit-paul-ricard-5f06dfd07ffc336a172c7ef0/10053"
+    ],
+    [
+     "Motor Sport: why gravel traps are coming back to Formula 1",
+     "https://www.motorsportmagazine.com/articles/single-seaters/f1/return-of-the-gravel-trap-why-f1-is-welcoming-them-back/"
+    ],
+    [
+     "Grid & Lap: list of Formula 1 circuits",
+     "https://gridandlap.com/circuits/"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-02T10:12:38Z",
+   "title": "How Does a Jet Engine Work? Fire in a Fast Wind",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53283043857",
+   "seconds": 88,
+   "result": "publicado",
+   "path": "/engineering/how-jet-engines-work/",
+   "topic": "Aviation & Space",
+   "words": 1958,
+   "faq": 5,
+   "links": 2,
+   "sources": [
+    [
+     "NASA Glenn Research Center: turbojet engine",
+     "https://www.grc.nasa.gov/www/k-12/airplane/aturbj.html"
+    ],
+    [
+     "NASA Glenn Research Center: thrust equation",
+     "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/"
+    ],
+    [
+     "FAA: Powerplant Handbook, chapter 1, aircraft engines",
+     "https://www.faa.gov/sites/faa.gov/files/03_amtp_ch1.pdf"
+    ],
+    [
+     "FAA: Powerplant Handbook, chapter 5, ignition and starting systems",
+     "https://www.faa.gov/sites/faa.gov/files/07_amtp_ch5.pdf"
+    ],
+    [
+     "FAA: Pilot's Handbook of Aeronautical Knowledge, chapter 7, aircraft systems",
+     "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/phak/09_phak_ch7.pdf"
+    ],
+    [
+     "US DOE NETL: Gas Turbine Handbook, conventional combustion",
+     "https://www.netl.doe.gov/sites/default/files/gas-turbine-handbook/3-2-1-1.pdf"
+    ],
+    [
+     "US DOE NETL: Gas Turbine Handbook, cooling of turbine blades and vanes",
+     "https://netl.doe.gov/sites/default/files/gas-turbine-handbook/4-2-2-2.pdf"
+    ],
+    [
+     "GE Aerospace: GE9X engine",
+     "https://www.geaerospace.com/commercial/aircraft-engines/ge9x"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-02T00:09:51Z",
+   "title": "MQTT vs OPC UA: Which to Use for Factory Data?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53220944698",
+   "seconds": 81,
+   "result": "publicado",
+   "path": "/robotics-automation/mqtt-vs-opc-ua/",
+   "topic": "Smart Manufacturing",
+   "words": 1485,
+   "faq": 3,
+   "links": 5,
+   "sources": [
+    [
+     "OASIS: MQTT Version 5.0 specification",
+     "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html"
+    ],
+    [
+     "OPC Foundation: OPC UA Part 1, overview and concepts",
+     "https://reference.opcfoundation.org/specs/OPC-10000-1/full"
+    ],
+    [
+     "OPC Foundation: OPC UA Part 14, PubSub concepts",
+     "https://reference.opcfoundation.org/Core/Part14/v105/docs/5"
+    ],
+    [
+     "Eclipse Foundation: Sparkplug 3.0.0 specification",
+     "https://sparkplug.eclipse.org/specification/version/3.0/documents/sparkplug-specification-3.0.0.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T22:10:12Z",
+   "title": "Why Is a Stop Button Wired Normally Closed?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53207255513",
+   "seconds": 87,
+   "result": "publicado",
+   "path": "/robotics-automation/why-stop-buttons-are-normally-closed/",
+   "topic": "PLC Systems",
+   "words": 1310,
+   "faq": 4,
+   "links": 4,
+   "sources": [
+    [
+     "PLC Academy: why you should use normally closed for stop buttons",
+     "https://www.plcacademy.com/normally-closed-stop-button/"
+    ],
+    [
+     "InstrumentationTools: normally closed contacts for stop buttons",
+     "https://instrumentationtools.com/normally-closed-for-stop-buttons"
+    ],
+    [
+     "Siemens: Programming Guideline Safety for SIMATIC S7-1200/1500",
+     "https://cache.industry.siemens.com/dl/files/255/109750255/att_1291609/v1/109750255_Programming-Guideline-Safety_DOC_V1_6_en.pdf"
+    ],
+    [
+     "IDEC: what is an emergency stop switch?",
+     "https://www.idec.com/en-ca/solutions/safety/guide/safety02"
+    ],
+    [
+     "Schneider Electric: emergency stop and emergency switching-off pushbuttons",
+     "https://www.se.com/nl/en/faqs/FA23719/"
+    ],
+    [
+     "DigiKey TechForum: attributes of an emergency stop pushbutton",
+     "https://forum.digikey.com/t/what-are-the-attributes-of-an-emergency-stop-pushbutton/42490"
+    ],
+    [
+     "AutomationDirect: P1-08ND3 input module data sheet",
+     "https://cdn.automationdirect.com/static/specs/p1-08nd3.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T20:09:21Z",
+   "title": "Tolerance Stack-Up: Worst Case vs RSS, With an Example",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53192831182",
+   "seconds": 86,
+   "result": "publicado",
+   "path": "/engineering-software/tolerance-stack-up-analysis/",
+   "topic": "Engineering Tools",
+   "words": 1259,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "Fritz Scholz, Boeing: tolerance stack analysis methods (University of Washington)",
+     "https://faculty.washington.edu/fscholz/Reports/isstech-95-030.pdf"
+    ],
+    [
+     "NIST/SEMATECH: e-Handbook of Statistical Methods, process capability",
+     "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm"
+    ],
+    [
+     "NIST: H. H. Ku, notes on the use of propagation of error formulas",
+     "https://nvlpubs.nist.gov/nistpubs/jres/70C/jresv70Cn4p263_A1b.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T18:10:35Z",
+   "title": "Robot Singularity: Why an Arm Stops or Whips Around",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53178423920",
+   "seconds": 87,
+   "result": "publicado",
+   "path": "/robotics-automation/what-is-a-robot-singularity/",
+   "topic": "Industrial Robotics",
+   "words": 1294,
+   "faq": 3,
+   "links": 3,
+   "sources": [
+    [
+     "Northwestern University: Lynch and Park, Modern Robotics (preprint PDF)",
+     "https://hades.mech.northwestern.edu/images/2/25/MR-v2.pdf"
+    ],
+    [
+     "ABB: RAPID instructions, functions and data types, RobotWare 5.13 (PDF)",
+     "https://library.e.abb.com/public/688894b98123f87bc1257cc50044e809/Technical%20reference%20manual_RAPID_3HAC16581-1_revJ_en.pdf"
+    ],
+    [
+     "Universal Robots: singularity, UR10e user manual",
+     "https://www.universal-robots.com/manuals/EN/HTML/SW5_23/Content/prod-usr-man/complianceUR10e/singularity_prevention.htm"
+    ],
+    [
+     "Universal Robots: what is a singularity?",
+     "https://www.universal-robots.com/articles/ur/what-is-a-singularity"
+    ],
+    [
+     "Robohub: 3 types of robot singularities and how to avoid them",
+     "https://robohub.org/3-types-of-robot-singularities-and-how-to-avoid-them/"
+    ],
+    [
+     "UC San Diego: Buss, inverse kinematics with damped least squares (PDF)",
+     "https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf"
+    ],
+    [
+     "ABB: IRB 120 data sheet",
+     "https://library.e.abb.com/public/7994e7a9604e4b8c98a92dd90be271e1/IRB%20120_Datasheet_US%20Letter.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:09:39Z",
+   "title": "Mesh Convergence Study: How Fine Should an FEA Mesh Be?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53163719265",
+   "seconds": 74,
+   "result": "publicado",
+   "path": "/engineering-software/mesh-convergence-study/",
+   "topic": "Simulation Software",
+   "words": 1295,
+   "faq": 4,
+   "links": 4,
+   "sources": [
+    [
+     "NASA Glenn, NPARC Alliance: Examining spatial (grid) convergence",
+     "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html"
+    ],
+    [
+     "ASME Journal of Fluids Engineering: Estimating and reporting discretization uncertainty",
+     "https://qa12.asme.org/wwwasmeorg/media/ResourceFiles/Shop/Journals/JFENumAccuracy.pdf"
+    ],
+    [
+     "Abaqus documentation, University of Colorado copy: Mesh convergence",
+     "https://ceae-server.colorado.edu/v2016/books/gsa/ch04s04.html"
+    ],
+    [
+     "Autodesk Fusion Help: Mesh convergence",
+     "https://help.autodesk.com/cloudhelp/ENU/Fusion-Simulate/files/SIM-MESH-CONVERGENCE.htm"
+    ],
+    [
+     "NAFEMS and ASME: What is Verification and Validation?",
+     "https://www.nafems.org/downloads/working_groups/amwg/4pp_nafems_asme_vv.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T14:11:13Z",
+   "title": "New US Refrigerant Limit for Data Center Cooling in 2027",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53149878656",
+   "seconds": 83,
+   "result": "publicado",
+   "path": "/technology/data-center-refrigerant-limit-2027/",
+   "topic": "Cloud & Data Centers",
+   "words": 1147,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "US EPA: Technology Transitions HFC restrictions by sector",
+     "https://www.epa.gov/hfcs/technology-transitions-hfc-restrictions-sector"
+    ],
+    [
+     "Cornell Legal Information Institute: 40 CFR 84.54, restrictions on the use of HFCs",
+     "https://www.law.cornell.edu/cfr/text/40/84.54"
+    ],
+    [
+     "Federal Register: EPA Technology Transitions final rule, October 24, 2023",
+     "https://www.govinfo.gov/content/pkg/FR-2023-10-24/html/2023-22529.htm"
+    ],
+    [
+     "Federal Register: EPA reconsideration of Technology Transitions rules, May 26, 2026",
+     "https://www.govinfo.gov/content/pkg/FR-2026-05-26/html/2026-10387.htm"
+    ],
+    [
+     "US EPA: global warming potential reference table",
+     "https://www.epa.gov/climate-hfcs-reduction/technology-transitions-gwp-reference-table"
+    ],
+    [
+     "US EPA: substitute refrigerants for residential and light commercial air conditioning",
+     "https://www.epa.gov/snap/substitutes-residential-and-light-commercial-air-conditioning-and-heat-pumps"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T10:11:52Z",
+   "title": "What Stops an Elevator If the Cable Breaks?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53123928087",
+   "seconds": 81,
+   "result": "publicado",
+   "path": "/engineering/how-elevator-safety-brakes-work/",
+   "topic": "Mechanical Engineering",
+   "words": 1958,
+   "faq": 4,
+   "links": 2,
+   "sources": [
+    [
+     "Google Patents: US31128A, E. G. Otis, improvement in hoisting apparatus (1861)",
+     "https://patents.google.com/patent/US31128A/en"
+    ],
+    [
+     "ASME: Elisha Graves Otis",
+     "https://www.asme.org/topics-resources/content/elisha-graves-otis"
+    ],
+    [
+     "J. P. Andrew, Transportation Systems in Buildings: Uncontrolled Overspeed",
+     "https://journals.northampton.ac.uk/index.php/tsib/article/download/168/113/784"
+    ],
+    [
+     "California Code of Regulations, Title 8, Section 3035: car and counterweight safeties",
+     "https://www.dir.ca.gov/Title8/3035.html"
+    ],
+    [
+     "California Code of Regulations, Title 8, Section 3036: governors",
+     "https://www.dir.ca.gov/Title8/3036.html"
+    ],
+    [
+     "Google Patents: US5653312A, elevator governor",
+     "https://patents.google.com/patent/US5653312A/en"
+    ],
+    [
+     "Google Patents: EP0841280B1, safety gear",
+     "https://patents.google.com/patent/EP0841280B1/en"
+    ],
+    [
+     "TK Elevator: counterweights",
+     "https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T00:10:25Z",
+   "title": "Why Do Lithium Batteries Swell, and What Should You Do?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53060176467",
+   "seconds": 79,
+   "result": "publicado",
+   "path": "/energy/why-lithium-batteries-swell/",
+   "topic": "Batteries & Storage",
+   "words": 1304,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "Frontiers in Chemical Engineering: How gas generates in pouch cells and affects consumer products (2022)",
+     "https://www.frontiersin.org/journals/chemical-engineering/articles/10.3389/fceng.2022.828375/full"
+    ],
+    [
+     "Batteries (MDPI): C-rate, float charging, temperature and pouch cell swelling (2025)",
+     "https://www.mdpi.com/2313-0105/11/11/419"
+    ],
+    [
+     "Journal of The Electrochemical Society: calendar aging of lithium-ion cells (2017)",
+     "https://iopscience.iop.org/article/10.1149/2.0241714jes"
+    ],
+    [
+     "US Environmental Protection Agency: questions on lithium-ion batteries",
+     "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries"
+    ],
+    [
+     "University of Reading: what to do with a swollen lithium-ion battery",
+     "https://www.reading.ac.uk/health-safety-services/fire-safety/lithium-battery-information/i-have-a-swollen-lithium-ion-battery-what-should-i-do"
+    ],
+    [
+     "Apple: maximizing battery life and lifespan",
+     "https://www.apple.com/batteries/maximizing-performance/"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T22:10:29Z",
+   "title": "PNP vs NPN Sensors: Which One Fits Your PLC Input?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53046350132",
+   "seconds": 62,
+   "result": "publicado",
+   "path": "/robotics-automation/pnp-vs-npn-sensors/",
+   "topic": "Factory Automation",
+   "words": 1333,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "Siemens: compliance with IEC 61131-2 for digital input modules",
+     "https://cache.industry.siemens.com/dl/files/921/109477921/att_863631/v2/109477921_Compliance_IEC_61131-2_DI_module_en.pdf"
+    ],
+    [
+     "Schneider Electric: PNP and NPN sensors and PLC inputs",
+     "https://www.se.com/us/en/faqs/FA142566/"
+    ],
+    [
+     "RS: sensor connections, PNP versus NPN and sourcing versus sinking",
+     "https://us.rs-online.com/expert/sensor-connections-pnp-versus-npn"
+    ],
+    [
+     "Pepperl+Fuchs: connection methods of inductive sensors",
+     "https://www.pepperl-fuchs.com/en/gp30906"
+    ],
+    [
+     "AutomationDirect: P1-08ND3 sink/source input module data sheet",
+     "https://cdn.automationdirect.com/static/specs/p1-08nd3.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T20:10:24Z",
+   "title": "Why Is Electricity Transmitted at High Voltage?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53031012944",
+   "seconds": 78,
+   "result": "publicado",
+   "path": "/engineering/why-electricity-uses-high-voltage/",
+   "topic": "Electrical Engineering",
+   "words": 1285,
+   "faq": 4,
+   "links": 4,
+   "sources": [
+    [
+     "OpenStax College Physics 2e: alternating current versus direct current",
+     "https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current"
+    ],
+    [
+     "OpenStax University Physics Volume 2: transformers",
+     "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+    ],
+    [
+     "PJM: how transmission works",
+     "https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/fact-sheets/how-transmission-works-fact-sheet.pdf"
+    ],
+    [
+     "U.S. Department of Energy: dynamic line rating, report to Congress (2019)",
+     "https://www.energy.gov/sites/default/files/2021/03/f83/DLR%20Report%20-%20June%202019%20final%20-%20FOR%20PUBLIC%20USE.pdf"
+    ],
+    [
+     "Swissgrid: why high-voltage lines crackle",
+     "https://www.swissgrid.ch/en/home/newsroom/blog/2022/20221221-01.html"
+    ],
+    [
+     "California Public Utilities Commission: electric transmission fact sheet",
+     "https://ia.cpuc.ca.gov/Environment/info/aspen/cltp/archive/Files_8_26_14/_2ElectricTransmissionFactSheet.pdf"
+    ],
+    [
+     "U.S. Energy Information Administration: how much electricity is lost in transmission and distribution",
+     "https://www.eia.gov/tools/faqs/faq.php?id=105&t=3"
+    ],
+    [
+     "U.S. Energy Information Administration: high-voltage direct current lines",
+     "https://www.eia.gov/todayinenergy/detail.php?id=36393"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T18:10:46Z",
+   "title": "How Does 3D Printing Work? Filament, Resin and Powder",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/53014549650",
+   "seconds": 76,
+   "result": "publicado",
+   "path": "/robotics-automation/how-3d-printing-works/",
+   "topic": "Manufacturing Engineering",
+   "words": 1377,
+   "faq": 4,
+   "links": 4,
+   "sources": [
+    [
+     "NIST: Materials testing standards for additive manufacturing of polymers (NISTIR 8059)",
+     "https://nvlpubs.nist.gov/nistpubs/ir/2015/NIST.IR.8059.pdf"
+    ],
+    [
+     "NIST and US Army Research Laboratory: Property measurements of 3D printed polycarbonate",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938461"
+    ],
+    [
+     "OpenStax: Additive Manufacturing Essentials, additive manufacturing processes",
+     "https://openstax.org/books/additive-manufacturing-essentials/pages/1-2-additive-manufacturing-processes"
+    ],
+    [
+     "Formlabs: FDM, SLA and SLS 3D printing compared",
+     "https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/"
+    ],
+    [
+     "Prusa Knowledge Base: First print with PrusaSlicer",
+     "https://help.prusa3d.com/article/first-print-with-prusaslicer-3-0-0_1079761"
+    ],
+    [
+     "Prusa Knowledge Base: Modeling with 3D printing in mind",
+     "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135"
+    ],
+    [
+     "Prusa Knowledge Base: Layers and perimeters",
+     "https://help.prusa3d.com/article/layers-and-perimeters_1748"
+    ],
+    [
+     "Prusa Knowledge Base: Max volumetric speed",
+     "https://help.prusa3d.com/article/max-volumetric-speed_127176"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T16:09:34Z",
+   "title": "How Long Does Concrete Take to Cure? 7 vs 28 Days",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52996817832",
+   "seconds": 84,
+   "result": "publicado",
+   "path": "/engineering/how-long-concrete-takes-to-cure/",
+   "topic": "Civil Engineering",
+   "words": 1165,
+   "faq": 3,
+   "links": 2,
+   "sources": [
+    [
+     "NRMCA: CIP 11, curing in-place concrete",
+     "https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf"
+    ],
+    [
+     "NRMCA: CIP 27, cold weather concreting",
+     "https://www.nrmca.org/wp-content/uploads/2021/01/27pr.pdf"
+    ],
+    [
+     "NRMCA: CIP 35, testing compressive strength of concrete",
+     "https://www.nrmca.org/wp-content/uploads/2021/01/35pr.pdf"
+    ],
+    [
+     "NRMCA: CIP 39, maturity methods to estimate concrete strength",
+     "https://www.nrmca.org/wp-content/uploads/2021/01/39pr.pdf"
+    ],
+    [
+     "NRMCA: CIP 12, hot weather concreting",
+     "https://www.nrmca.org/wp-content/uploads/2021/01/12pr.pdf"
+    ],
+    [
+     "FHWA: Maturity testing for concrete pavement applications",
+     "https://www.fhwa.dot.gov/pavement/pccp/pubs/06004/06004.pdf"
+    ],
+    [
+     "Washington State DOT: PGSuper time-dependent material models (ACI 209R-92)",
+     "https://www.wsdot.wa.gov/eesc/bridge/software/Documentation/PGSuper/9.0/tg_time_dependent_material_models.html"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:10:05Z",
+   "title": "P-256, Ed25519 and DSA: Which Encryption to Replace First",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52979111752",
+   "seconds": 57,
+   "result": "publicado",
+   "path": "/engineering-software/which-encryption-to-replace-first/",
+   "topic": "Cybersecurity",
+   "words": 1240,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "NIST: US government follow-up joint statement on PQC (December 30, 2026)",
+     "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+    ],
+    [
+     "NIST CSRC: cryptographic algorithm transition timelines",
+     "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+    ],
+    [
+     "NIST: FIPS 204, the ML-DSA signature standard",
+     "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf"
+    ],
+    [
+     "IETF: RFC 8032, the Ed25519 signature algorithm",
+     "https://www.rfc-editor.org/rfc/rfc8032.txt"
+    ],
+    [
+     "IETF: RFC 7748, the X25519 and X448 curves",
+     "https://www.rfc-editor.org/rfc/rfc7748.txt"
+    ],
+    [
+     "IETF: RFC 8247, algorithm requirements for IKEv2",
+     "https://www.rfc-editor.org/rfc/rfc8247.txt"
+    ],
+    [
+     "W3C: Web Authentication (WebAuthn) Level 3",
+     "https://www.w3.org/TR/webauthn-3/"
+    ],
+    [
+     "White House: Executive Order 14412 on cryptographic attacks",
+     "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T10:12:10Z",
+   "title": "How Does a Heat Pump Work? Heat From Freezing Air",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52945848187",
+   "seconds": 89,
+   "result": "publicado",
+   "path": "/engineering/how-heat-pumps-work/",
+   "topic": "Mechanical Engineering",
+   "words": 1989,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "MIT OpenCourseWare: 8.21 The Physics of Energy, phase change energy conversion",
+     "https://ocw.mit.edu/courses/8-21-the-physics-of-energy-fall-2009/b172949e5728814eb3f2f1989e38d570_MIT8_21s09_lec10.pdf"
+    ],
+    [
+     "NIST Chemistry WebBook: saturation properties of difluoromethane (R-32)",
+     "https://webbook.nist.gov/cgi/fluid.cgi?ID=C75105&Action=Data&Type=SatP&Digits=5&THigh=50&TLow=-52&TInc=1&RefState=DEF&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm"
+    ],
+    [
+     "Penn State Extension: heat pump basics",
+     "https://extension.psu.edu/heat-pump-basics"
+    ],
+    [
+     "OSTI: NREL report on field validation of air-source heat pumps for cold climates",
+     "https://www.osti.gov/biblio/1973090"
+    ],
+    [
+     "PNNL: performance results from the DOE Cold Climate Heat Pump Challenge field validation",
+     "https://pnnldoc.pnnl.gov/main/publications/external/technical_reports/PNNL-37127.pdf"
+    ],
+    [
+     "NYS Clean Heat: the transition to low global warming potential refrigerants",
+     "https://cleanheatconnect.ny.gov/assets/pdf/CHC-CON-refrigerantchanges-fs-1-v1.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T00:10:28Z",
+   "title": "RAID 0, 1, 5, 6 and 10 Explained: Which to Choose",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52868119494",
+   "seconds": 78,
+   "result": "publicado",
+   "path": "/technology/raid-levels-explained/",
+   "topic": "Computer Hardware",
+   "words": 1291,
+   "faq": 3,
+   "links": 2,
+   "sources": [
+    [
+     "UC Berkeley: A Case for Redundant Arrays of Inexpensive Disks (1987)",
+     "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1987/CSD-87-391.pdf"
+    ],
+    [
+     "Linux man-pages: md, the Linux software RAID driver",
+     "https://man7.org/linux/man-pages/man4/md.4.html"
+    ],
+    [
+     "Linux kernel documentation: RAID arrays",
+     "https://docs.kernel.org/admin-guide/md.html"
+    ],
+    [
+     "IBM: RAID level summary",
+     "https://www.ibm.com/docs/POWER8/p8ebk/raidlevelsummary.htm"
+    ],
+    [
+     "Seagate: IronWolf Pro hard drive data sheet",
+     "https://www.seagate.com/content/dam/seagate/en_em/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_EM.pdf"
+    ],
+    [
+     "CISA: back up business data",
+     "https://www.cisa.gov/back-business-data"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T22:11:25Z",
+   "title": "How Does a Pulse Oximeter Work? Oxygen Read by Light",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52850431637",
+   "seconds": 60,
+   "result": "publicado",
+   "path": "/technology/how-pulse-oximeters-work/",
+   "topic": "Health Technology",
+   "words": 1325,
+   "faq": 4,
+   "links": 2,
+   "sources": [
+    [
+     "TU Graz: laboratory tutorial on pulse oximetry",
+     "https://www.tugraz.at/fileadmin/user_upload/Institute/HCE/Pulse_Oximetry.pdf"
+    ],
+    [
+     "FDA: executive summary on pulse oximeters and skin pigmentation, February 2024",
+     "https://www.fda.gov/media/175828/download"
+    ],
+    [
+     "FDA: draft guidance on pulse oximeter testing and labeling, January 2025",
+     "https://www.fda.gov/media/184896/download"
+    ],
+    [
+     "FDA: pulse oximeter basics",
+     "https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics"
+    ],
+    [
+     "PubMed Central: pulse oximeter performance and skin pigment in 34 oximeters",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12363702/"
+    ],
+    [
+     "Nihon Kohden: Takuo Aoyagi and the pulse oximeter",
+     "https://www.nihonkohden.com/technology/aoyagi.html"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T20:09:42Z",
+   "title": "How Does Regenerative Braking Work in an Electric Car?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52830557708",
+   "seconds": 83,
+   "result": "publicado",
+   "path": "/energy/how-regenerative-braking-works/",
+   "topic": "Electric Vehicles",
+   "words": 1253,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "US Department of Energy: efficiency of a typical electric vehicle",
+     "https://www.energy.gov/node/4844725"
+    ],
+    [
+     "US Alternative Fuels Data Center: how all-electric cars work",
+     "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work"
+    ],
+    [
+     "OpenStax University Physics: electric generators and back emf",
+     "https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf"
+    ],
+    [
+     "SAE: Argonne National Laboratory tests of Tesla Model 3 regenerative braking",
+     "https://saemobilus.sae.org/papers/characterizing-regenerative-braking-tesla-model-3-using-chassis-dynamometer-testing-2026-01-0453"
+    ],
+    [
+     "University of South Florida researchers: driver braking and energy recovery",
+     "https://par.nsf.gov/servlets/purl/10633967"
+    ],
+    [
+     "Hyundai owner's manual: regenerative braking system limitations",
+     "https://ownersmanual.hyundai.com/full_webhelp/dn8hev/2025/en_us/topic_zg4_xft_t5b.html"
+    ],
+    [
+     "Kia EV6 owner's manual: cleaning the brake discs",
+     "https://www.kia.com/content/dam/kia2/in/en/content/ev6-manual/topics/chapter6_6_2.html"
+    ],
+    [
+     "Wikipedia: regenerative braking",
+     "https://en.wikipedia.org/wiki/Regenerative_braking"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T18:10:34Z",
+   "title": "How Do Solar Panels Work? From Sunlight to House Current",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52810042647",
+   "seconds": 79,
+   "result": "publicado",
+   "path": "/energy/how-solar-panels-work/",
+   "topic": "Solar Power",
+   "words": 1283,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "Fraunhofer ISE: Photovoltaics Report, updated December 2026",
+     "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/publications/studies/Photovoltaics-Report.pdf"
+    ],
+    [
+     "US Department of Energy: inverters and grid services basics",
+     "https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics"
+    ],
+    [
+     "PVEducation: energy of a photon",
+     "https://www.pveducation.org/pvcdrom/properties-of-sunlight/energy-of-photon"
+    ],
+    [
+     "PVEducation: absorption of light",
+     "https://www.pveducation.org/pvcdrom/pn-junctions/absorption-of-light"
+    ],
+    [
+     "PVEducation: general properties of silicon",
+     "https://www.pveducation.org/pvcdrom/materials/general-properties-of-silicon"
+    ],
+    [
+     "PVEducation: formation of a p-n junction",
+     "https://www.pveducation.org/pvcdrom/pn-junctions/formation-of-a-pn-junction"
+    ],
+    [
+     "PVEducation: effect of temperature on solar cells",
+     "https://www.pveducation.org/pvcdrom/solar-cell-operation/effect-of-temperature"
+    ],
+    [
+     "PVEducation: bypass diodes",
+     "https://www.pveducation.org/pvcdrom/modules-and-arrays/bypass-diodes"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T16:09:47Z",
+   "title": "MATLAB vs Python: Which Should an Engineer Learn?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52788379587",
+   "seconds": 75,
+   "result": "publicado",
+   "path": "/engineering-software/matlab-vs-python/",
+   "topic": "Engineering Tools",
+   "words": 1174,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "NumPy: NumPy for MATLAB users",
+     "https://numpy.org/doc/stable/user/numpy-for-matlab-users.html"
+    ],
+    [
+     "Python documentation: history and license",
+     "https://docs.python.org/3/license.html"
+    ],
+    [
+     "SciPy: user guide",
+     "https://docs.scipy.org/doc/scipy/tutorial/index.html"
+    ],
+    [
+     "MathWorks: MATLAB for students",
+     "https://www.mathworks.com/products/matlab/student.html"
+    ],
+    [
+     "MathWorks: Simulink",
+     "https://www.mathworks.com/products/simulink.html"
+    ],
+    [
+     "MathWorks: pricing and licensing",
+     "https://www.mathworks.com/pricing-licensing.html"
+    ],
+    [
+     "MathWorks Store: student license",
+     "https://www.mathworks.com/store/link/products/student/SV"
+    ],
+    [
+     "MathWorks: MATLAB Engine API for Python",
+     "https://www.mathworks.com/help/matlab/matlab-engine-for-python.html"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T14:10:09Z",
+   "title": "Inch Cape First Power: What It Means for a Wind Farm",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52766888503",
+   "seconds": 59,
+   "result": "publicado",
+   "path": "/energy/inch-cape-first-power/",
+   "topic": "Wind Power",
+   "words": 1166,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "Inch Cape Offshore: first power announcement",
+     "https://www.inchcapewind.com/inch-cape-delivers-first-power-to-uk-grid/"
+    ],
+    [
+     "Inch Cape Offshore: project description",
+     "https://www.inchcapewind.com/about/"
+    ],
+    [
+     "Inch Cape Offshore: second export cable completed",
+     "https://www.inchcapewind.com/inch-cape-successfully-completes-second-offshore-export-cable/"
+    ],
+    [
+     "Vestas: V236-15.0 MW turbine",
+     "https://www.vestas.com/en/products/offshore/V236-15MW"
+    ],
+    [
+     "arXiv: transmission voltage for long offshore wind AC cables",
+     "https://arxiv.org/abs/1602.02982"
+    ],
+    [
+     "National Energy System Operator: what is voltage?",
+     "https://www.neso.energy/electricity-explained/how-do-we-balance-grid/what-voltage"
+    ],
+    [
+     "Wikipedia: static VAR compensator",
+     "https://en.wikipedia.org/wiki/Static_VAR_compensator"
+    ],
+    [
+     "Wikipedia: jackup rig",
+     "https://en.wikipedia.org/wiki/Jackup_rig"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T10:11:03Z",
+   "title": "How Chips Get Features Smaller Than the Light Used",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52728147531",
+   "seconds": 59,
+   "result": "publicado",
+   "path": "/technology/how-chip-lithography-beats-light/",
+   "topic": "Semiconductors",
+   "words": 1769,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "ASML: the Rayleigh criterion for resolution",
+     "https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion"
+    ],
+    [
+     "ASML: lenses and mirrors in lithography systems",
+     "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors"
+    ],
+    [
+     "ASML: light and lasers in lithography systems",
+     "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"
+    ],
+    [
+     "ASML: TWINSCAN NXT:2050i specifications",
+     "https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt2050i"
+    ],
+    [
+     "IEEE Spectrum: A Little Light Magic, by Frank Schellenberg",
+     "https://spectrum.ieee.org/a-little-light-magic"
+    ],
+    [
+     "Cornell University paper on chemically amplified photoresists (NSF repository)",
+     "https://par.nsf.gov/servlets/purl/10147661"
+    ],
+    [
+     "ASML: how immersion lithography saved Moore's Law",
+     "https://www.asml.com/en/company/stories/2023/how-immersion-lithography-saved-moores-law"
+    ],
+    [
+     "IEEE Spectrum: The Node is Nonsense (copy hosted by UC Davis)",
+     "https://www.ece.ucdavis.edu/~bbaas/116/docs/paper.spectrum.better.meas.progress.semi.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-30T00:09:52Z",
+   "title": "What Is an IFC File, and How Do You Open One?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52643208552",
+   "seconds": 95,
+   "result": "publicado",
+   "path": "/engineering-software/what-is-an-ifc-file/",
+   "topic": "BIM Software",
+   "words": 1309,
+   "faq": 4,
+   "links": 3,
+   "sources": [
+    [
+     "Library of Congress: Industry Foundation Classes (IFC), clear text format description",
+     "https://www.loc.gov/preservation/digital/formats/fdd/fdd000447.shtml"
+    ],
+    [
+     "IfcOpenShell documentation: Hello, world (reading an IFC model)",
+     "https://docs.ifcopenshell.org/ifcopenshell-python/hello_world.html"
+    ],
+    [
+     "IFC2x3 specification, copy at Lawrence Berkeley National Laboratory: IfcWall",
+     "https://iaiweb.lbl.gov/Resources/IFC_Releases/R2x3_final/ifcsharedbldgelements/lexical/ifcwall.htm"
+    ],
+    [
+     "Graphisoft help: IFC Model View Definitions",
+     "https://help.graphisoft.com/AC/29/INT/_AC29_Help/121_IFC/121_IFC-47.htm"
+    ],
+    [
+     "Autodesk Revit help: about linking to IFC files",
+     "https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Model/files/GUID-BAA2ED9C-5107-4F21-ABE1-1ACF609AEEE3.htm"
+    ],
+    [
+     "Noardo and others: IFC software support, the GeoBIM benchmark 2019, Part I",
+     "https://arxiv.org/pdf/2007.10951"
+    ],
+    [
+     "NIST: IFC File Analyzer",
+     "https://www.nist.gov/services-resources/software/ifc-file-analyzer"
+    ],
+    [
+     "BIMvision: free IFC model viewer",
+     "https://bimvision.eu/"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-29T22:09:49Z",
+   "title": "Why Do Industrial Sensors Use 4-20 mA Signals?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52624539573",
+   "seconds": 57,
+   "result": "publicado",
+   "path": "/robotics-automation/why-sensors-use-4-20-ma/",
+   "topic": "PLC Systems",
+   "words": 1297,
+   "faq": 4,
+   "links": 2,
+   "sources": [
+    [
+     "NI: 4-20 mA current loop fundamentals, system design and setup",
+     "https://www.ni.com/en/shop/data-acquisition/fundamentals--system-design--and-setup-for-the-4-to-20-ma-curren.html"
+    ],
+    [
+     "Texas Instruments engineer in Planet Analog: basics of 4-20 mA transmitters",
+     "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/14/Planet-Analog-_2D00_-Signal-Chain-Basics-_2D00_-The-basics-of-4_2D00_20mA-current-loop-transmitters.pdf"
+    ],
+    [
+     "Texas Instruments: two-wire transmitters and common design problems",
+     "https://e2e.ti.com/blogs_/archives/b/precisionhub/posts/two-wire-4-20-ma-transmitters-background-and-common-issues"
+    ],
+    [
+     "Beckhoff: NAMUR NE43 signal ranges for analog current signals",
+     "https://infosys.beckhoff.com/content/1033/ioanalogmanual/3904850187.html"
+    ],
+    [
+     "ABB: AI523 analog input ranges for voltage and current",
+     "https://help.plc.abb.com/AI523_Input_ranges_voltage_current.html"
+    ],
+    [
+     "Texas Instruments: the HART signal on a 4-20 mA loop",
+     "https://www.ti.com/document-viewer/lit/html/SLAAEH0/GUID-A27F6857-37D8-402E-A097-188CFA207B19"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-29T20:11:24Z",
+   "title": "Robot Accuracy vs Repeatability: How to Read the Spec",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52604160400",
+   "seconds": 86,
+   "result": "publicado",
+   "path": "/robotics-automation/robot-accuracy-vs-repeatability/",
+   "topic": "Industrial Robotics",
+   "words": 1288,
+   "faq": 3,
+   "links": 4,
+   "sources": [
+    [
+     "ISO: ISO 9283:1998, robot performance criteria and test methods",
+     "https://committee.iso.org/standard/22244.html?browse=ics"
+    ],
+    [
+     "ABB: IRB 120 data sheet",
+     "https://library.e.abb.com/public/7994e7a9604e4b8c98a92dd90be271e1/IRB%20120_Datasheet_US%20Letter.pdf"
+    ],
+    [
+     "ABB: IRB 120 product specification, revision H (copy hosted by MachineTools)",
+     "https://static.machinetools.com/uploads/3395134/3HAC035960-en_120.pdf"
+    ],
+    [
+     "ABB: Absolute Accuracy option for industrial robots, 2005",
+     "https://library.e.abb.com/public/0f879113235a0e1dc1257b130056d133/Absolute%20Accuracy%20EN_R4%20US%2002_05.pdf"
+    ],
+    [
+     "NIST authors: Efficiently improving and quantifying robot accuracy in situ",
+     "https://arxiv.org/pdf/1908.07273"
+    ],
+    [
+     "ÉTS Montréal: repeatability of a robotic assembly system with iGPS",
+     "https://espace2.etsmtl.ca/32361/1/124%20-%20Experimental%20repeatability%20assessm.pdf"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-29T18:12:02Z",
+   "title": "LFP vs NMC Batteries: Which One Should You Choose?",
+   "url": "https://github.com/ademilsontmr/eng/actions/runs/52582926924",
+   "seconds": 72,
+   "result": "publicado",
+   "path": "/energy/lfp-vs-nmc-batteries/",
+   "topic": "Batteries & Storage",
+   "words": 1272,
+   "faq": 4,
+   "links": 2,
+   "sources": [
+    [
+     "Sandia National Laboratories: degradation of commercial lithium-ion cells by chemistry (2020)",
+     "https://www.osti.gov/servlets/purl/1650174"
+    ],
+    [
+     "US Department of Energy, OSTI: thermal stability of lithium-ion cells by cathode chemistry",
+     "https://www.osti.gov/biblio/1559489-multi-scale-thermal-stability-study-commercial-lithium-ion-batteries-function-cathode-chemistry-state-charge"
+    ],
+    [
+     "Nature Communications: the future of lithium-based batteries (Frith, Lacey and Ulissi, 2023)",
+     "https://www.nature.com/articles/s41467-023-35933-2"
+    ],
+    [
+     "BloombergNEF: lithium-ion battery pack prices, 2025 survey",
+     "https://about.bnef.com/insights/clean-energy/lithium-ion-battery-pack-prices/"
+    ],
+    [
+     "University of Michigan: state of charge estimation in battery strings",
+     "https://websites.umich.edu/~annastef/papers/stateofchargebatterystrings.pdf"
+    ],
+    [
+     "arXiv: state of charge estimation in lithium iron phosphate batteries (2025 preprint)",
+     "https://arxiv.org/html/2510.22813v1"
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": "2027-01-02T20:12:56.000Z",
+   "sha": "4382ab4",
+   "robot": true,
+   "note": "New article: How Dry Casks Cool Spent Nuclear Fuel Without Pumps",
+   "new": true,
+   "pages": [
+    [
+     "/energy/how-dry-casks-cool-spent-fuel/",
+     "How Dry Casks Cool Spent Nuclear Fuel Without Pumps"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-02T18:12:18.000Z",
+   "sha": "21ea51b",
+   "robot": true,
+   "note": "New article: 304 vs 316 Stainless Steel: Which One Should You Use?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/304-vs-316-stainless-steel/",
+     "304 vs 316 Stainless Steel: Which One Should You Use?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-02T16:12:18.000Z",
+   "sha": "05a9bd2",
+   "robot": true,
+   "note": "New article: EU Machinery Regulation: First Standards List Is Out",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/eu-machinery-regulation-harmonised-standards/",
+     "EU Machinery Regulation: First Standards List Is Out"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-02T14:12:49.000Z",
+   "sha": "4779033",
+   "robot": true,
+   "note": "New article: F1 Gravel Trap vs Asphalt Run-Off: How They Work",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/f1-gravel-trap-vs-asphalt-run-off/",
+     "F1 Gravel Trap vs Asphalt Run-Off: How They Work"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-02T10:14:00.000Z",
+   "sha": "a5f2721",
+   "robot": true,
+   "note": "New article: How Does a Jet Engine Work? Fire in a Fast Wind",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-jet-engines-work/",
+     "How Does a Jet Engine Work? Fire in a Fast Wind"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-02T00:11:07.000Z",
+   "sha": "7abbbcd",
+   "robot": true,
+   "note": "New article: MQTT vs OPC UA: Which to Use for Factory Data?",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/mqtt-vs-opc-ua/",
+     "MQTT vs OPC UA: Which to Use for Factory Data?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T22:11:33.000Z",
+   "sha": "3bc3565",
+   "robot": true,
+   "note": "New article: Why Is a Stop Button Wired Normally Closed?",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/why-stop-buttons-are-normally-closed/",
+     "Why Is a Stop Button Wired Normally Closed?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T20:10:41.000Z",
+   "sha": "19eb416",
+   "robot": true,
+   "note": "New article: Tolerance Stack-Up: Worst Case vs RSS, With an Example",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/tolerance-stack-up-analysis/",
+     "Tolerance Stack-Up: Worst Case vs RSS, With an Example"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T18:11:57.000Z",
+   "sha": "bfd0bc5",
+   "robot": true,
+   "note": "New article: Robot Singularity: Why an Arm Stops or Whips Around",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/what-is-a-robot-singularity/",
+     "Robot Singularity: Why an Arm Stops or Whips Around"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T16:10:46.000Z",
+   "sha": "4ad5ec3",
+   "robot": true,
+   "note": "New article: Mesh Convergence Study: How Fine Should an FEA Mesh Be?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/mesh-convergence-study/",
+     "Mesh Convergence Study: How Fine Should an FEA Mesh Be?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T14:12:30.000Z",
+   "sha": "a6094a5",
+   "robot": true,
+   "note": "New article: New US Refrigerant Limit for Data Center Cooling in 2027",
+   "new": true,
+   "pages": [
+    [
+     "/technology/data-center-refrigerant-limit-2027/",
+     "New US Refrigerant Limit for Data Center Cooling in 2027"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T10:13:07.000Z",
+   "sha": "0e66ea7",
+   "robot": true,
+   "note": "New article: What Stops an Elevator If the Cable Breaks?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-elevator-safety-brakes-work/",
+     "What Stops an Elevator If the Cable Breaks?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2027-01-01T00:11:38.000Z",
+   "sha": "e7ca7d7",
+   "robot": true,
+   "note": "New article: Why Do Lithium Batteries Swell, and What Should You Do?",
+   "new": true,
+   "pages": [
+    [
+     "/energy/why-lithium-batteries-swell/",
+     "Why Do Lithium Batteries Swell, and What Should You Do?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T22:11:25.000Z",
+   "sha": "b01261d",
+   "robot": true,
+   "note": "New article: PNP vs NPN Sensors: Which One Fits Your PLC Input?",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/pnp-vs-npn-sensors/",
+     "PNP vs NPN Sensors: Which One Fits Your PLC Input?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T20:11:37.000Z",
+   "sha": "7f00099",
+   "robot": true,
+   "note": "New article: Why Is Electricity Transmitted at High Voltage?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/why-electricity-uses-high-voltage/",
+     "Why Is Electricity Transmitted at High Voltage?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T18:11:56.000Z",
+   "sha": "ab22b6b",
+   "robot": true,
+   "note": "New article: How Does 3D Printing Work? Filament, Resin and Powder",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/how-3d-printing-works/",
+     "How Does 3D Printing Work? Filament, Resin and Powder"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T16:10:52.000Z",
+   "sha": "b125683",
+   "robot": true,
+   "note": "New article: How Long Does Concrete Take to Cure? 7 vs 28 Days",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-long-concrete-takes-to-cure/",
+     "How Long Does Concrete Take to Cure? 7 vs 28 Days"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T14:10:56.000Z",
+   "sha": "27c6b5e",
+   "robot": true,
+   "note": "New article: P-256, Ed25519 and DSA: Which Encryption to Replace First",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/which-encryption-to-replace-first/",
+     "P-256, Ed25519 and DSA: Which Encryption to Replace First"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T10:13:34.000Z",
+   "sha": "ff4d604",
+   "robot": true,
+   "note": "New article: How Does a Heat Pump Work? Heat From Freezing Air",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-heat-pumps-work/",
+     "How Does a Heat Pump Work? Heat From Freezing Air"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-31T00:11:41.000Z",
+   "sha": "bb7b42c",
+   "robot": true,
+   "note": "New article: RAID 0, 1, 5, 6 and 10 Explained: Which to Choose",
+   "new": true,
+   "pages": [
+    [
+     "/technology/raid-levels-explained/",
+     "RAID 0, 1, 5, 6 and 10 Explained: Which to Choose"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T22:12:19.000Z",
+   "sha": "73ef951",
+   "robot": true,
+   "note": "New article: How Does a Pulse Oximeter Work? Oxygen Read by Light",
+   "new": true,
+   "pages": [
+    [
+     "/technology/how-pulse-oximeters-work/",
+     "How Does a Pulse Oximeter Work? Oxygen Read by Light"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T20:11:00.000Z",
+   "sha": "b58f0e6",
+   "robot": true,
+   "note": "New article: How Does Regenerative Braking Work in an Electric Car?",
+   "new": true,
+   "pages": [
+    [
+     "/energy/how-regenerative-braking-works/",
+     "How Does Regenerative Braking Work in an Electric Car?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T18:11:46.000Z",
+   "sha": "725ce92",
+   "robot": true,
+   "note": "New article: How Do Solar Panels Work? From Sunlight to House Current",
+   "new": true,
+   "pages": [
+    [
+     "/energy/how-solar-panels-work/",
+     "How Do Solar Panels Work? From Sunlight to House Current"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T16:10:56.000Z",
+   "sha": "88b7a6a",
+   "robot": true,
+   "note": "New article: MATLAB vs Python: Which Should an Engineer Learn?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/matlab-vs-python/",
+     "MATLAB vs Python: Which Should an Engineer Learn?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T14:11:02.000Z",
+   "sha": "cecb91d",
+   "robot": true,
+   "note": "New article: Inch Cape First Power: What It Means for a Wind Farm",
+   "new": true,
+   "pages": [
+    [
+     "/energy/inch-cape-first-power/",
+     "Inch Cape First Power: What It Means for a Wind Farm"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T10:11:56.000Z",
+   "sha": "ba45509",
+   "robot": true,
+   "note": "New article: How Chips Get Features Smaller Than the Light Used",
+   "new": true,
+   "pages": [
+    [
+     "/technology/how-chip-lithography-beats-light/",
+     "How Chips Get Features Smaller Than the Light Used"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-30T00:11:21.000Z",
+   "sha": "1388b53",
+   "robot": true,
+   "note": "New article: What Is an IFC File, and How Do You Open One?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/what-is-an-ifc-file/",
+     "What Is an IFC File, and How Do You Open One?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T22:10:40.000Z",
+   "sha": "57838c6",
+   "robot": true,
+   "note": "New article: Why Do Industrial Sensors Use 4-20 mA Signals?",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/why-sensors-use-4-20-ma/",
+     "Why Do Industrial Sensors Use 4-20 mA Signals?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T20:12:43.000Z",
+   "sha": "e49efed",
+   "robot": true,
+   "note": "New article: Robot Accuracy vs Repeatability: How to Read the Spec",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/robot-accuracy-vs-repeatability/",
+     "Robot Accuracy vs Repeatability: How to Read the Spec"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T18:13:08.000Z",
+   "sha": "49705ea",
+   "robot": true,
+   "note": "New article: LFP vs NMC Batteries: Which One Should You Choose?",
+   "new": true,
+   "pages": [
+    [
+     "/energy/lfp-vs-nmc-batteries/",
+     "LFP vs NMC Batteries: Which One Should You Choose?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T16:11:41.000Z",
+   "sha": "3078c62",
+   "robot": true,
+   "note": "New article: How a Safety Light Curtain Works and Where to Mount It",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/how-safety-light-curtains-work/",
+     "How a Safety Light Curtain Works and Where to Mount It"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T14:12:15.000Z",
+   "sha": "3fbb2d8",
+   "robot": true,
+   "note": "New article: LOXSAT in Orbit: A Test for Refueling Spacecraft in Space",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/loxsat-orbital-refueling-test/",
+     "LOXSAT in Orbit: A Test for Refueling Spacecraft in Space"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T10:11:41.000Z",
+   "sha": "4b0e1d3",
+   "robot": true,
+   "note": "New article: How a GFCI Outlet Works and Why a Breaker Is Not Enough",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-gfci-outlets-work/",
+     "How a GFCI Outlet Works and Why a Breaker Is Not Enough"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-29T00:10:30.000Z",
+   "sha": "e34866b",
+   "robot": true,
+   "note": "New article: How to Calculate OEE: One Shift, Worked Step by Step",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/how-to-calculate-oee/",
+     "How to Calculate OEE: One Shift, Worked Step by Step"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T22:10:48.000Z",
+   "sha": "fc0680f",
+   "robot": true,
+   "note": "New article: How Injection Molding Works, and Why Parts Shrink",
+   "new": true,
+   "pages": [
+    [
+     "/robotics-automation/how-injection-molding-works/",
+     "How Injection Molding Works, and Why Parts Shrink"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T20:12:34.000Z",
+   "sha": "ec372cb",
+   "robot": true,
+   "note": "New article: What Is Edge Computing? When the Cloud Is Too Far Away",
+   "new": true,
+   "pages": [
+    [
+     "/technology/what-is-edge-computing/",
+     "What Is Edge Computing? When the Cloud Is Too Far Away"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T18:11:18.000Z",
+   "sha": "b0e1ee9",
+   "robot": true,
+   "note": "New article: STEP vs STL: Which CAD File Should You Send?",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/step-vs-stl-files/",
+     "STEP vs STL: Which CAD File Should You Send?"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T16:10:43.000Z",
+   "sha": "004566d",
+   "robot": true,
+   "note": "New article: What Is Finite Element Analysis? How FEA Works",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/what-is-finite-element-analysis/",
+     "What Is Finite Element Analysis? How FEA Works"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T14:12:10.000Z",
+   "sha": "2250fee",
+   "robot": true,
+   "note": "New article: MARVEL Microreactor Goes Critical: What That Means",
+   "new": true,
+   "pages": [
+    [
+     "/energy/marvel-microreactor-critical/",
+     "MARVEL Microreactor Goes Critical: What That Means"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T13:22:54.000Z",
+   "sha": "9e7144d",
+   "robot": false,
+   "note": "Give every engineering degree its own picture and author, and add five degrees",
+   "new": true,
+   "pages": [
+    [
+     "/guide/engineering-degrees/cybersecurity-engineering/",
+     "Cybersecurity Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/mechatronics-engineering/",
+     "Mechatronics Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/optical-engineering/",
+     "Optical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/robotics-engineering/",
+     "Robotics Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/telecommunications-engineering/",
+     "Telecommunications Engineering"
+    ]
+   ],
+   "why": "Página nova, publicada à mão"
+  },
+  {
+   "t": "2026-12-28T12:10:42.000Z",
+   "sha": "88dc299",
+   "robot": true,
+   "note": "New article: How GPS Works: Your Phone Finds Itself With Time",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-gps-works/",
+     "How GPS Works: Your Phone Finds Itself With Time"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T11:01:43.000Z",
+   "sha": "77aefc9",
+   "robot": false,
+   "note": "Add a drawing for Formula 1 articles and open outside links in a new tab",
+   "new": false,
+   "pages": [
+    [
+     "/engineering/f1-zandvoort-banked-corners/",
+     "How Zandvoort's Banked F1 Corners Were Built"
+    ]
+   ],
+   "why": "os artigos de F1 mostravam uma ponte, as fontes devem abrir em nova aba e três frases do artigo de Zandvoort não tinham apoio nas fontes."
+  },
+  {
+   "t": "2026-12-28T10:57:04.000Z",
+   "sha": "1a7abf4",
+   "robot": false,
+   "note": "New article: How Zandvoort's Banked F1 Corners Were Built",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/f1-zandvoort-banked-corners/",
+     "How Zandvoort's Banked F1 Corners Were Built"
+    ]
+   ],
+   "why": "primeiro artigo da série sobre a engenharia dos circuitos de Fórmula 1."
+  },
+  {
+   "t": "2026-12-28T02:21:57.000Z",
+   "sha": "e2f572e",
+   "robot": false,
+   "note": "Add articles on nuclear reactors, CT scans and SSD vs HDD",
+   "new": true,
+   "pages": [
+    [
+     "/energy/how-a-nuclear-reactor-works/",
+     "How a Nuclear Reactor Works, From Split Atoms to Steam"
+    ],
+    [
+     "/technology/how-ct-scans-work/",
+     "How a CT Scan Works: From Many Shadows to One Clear Slice"
+    ],
+    [
+     "/technology/ssd-vs-hdd/",
+     "SSD vs HDD: How Each Drive Works and Which to Choose"
+    ]
+   ],
+   "why": "Três artigos extras pedidos pelo dono, fora dos horários do robô"
+  },
+  {
+   "t": "2026-12-28T01:13:29.000Z",
+   "sha": "7f158f7",
+   "robot": true,
+   "note": "New article: How Passkeys Work and Why Phishing Fails Against Them",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/how-passkeys-work/",
+     "How Passkeys Work and Why Phishing Fails Against Them"
+    ]
+   ],
+   "why": "Artigo do robô"
+  },
+  {
+   "t": "2026-12-28T01:03:27.000Z",
+   "sha": "9a1200c",
+   "robot": false,
+   "note": "Add the Energy & Climate category",
+   "new": true,
+   "pages": [
+    [
+     "/energy/how-grid-batteries-work/",
+     "How Grid Batteries Store Power for Later"
+    ],
+    [
+     "/engineering/how-cable-stayed-bridges-work/",
+     "How Cable-Stayed Bridges Hold Up a Road"
+    ],
+    [
+     "/engineering/how-electric-motors-work/",
+     "How Electric Motors Work, From Magnet to Motion"
+    ]
+   ],
+   "why": "Página nova, publicada à mão"
+  },
+  {
+   "t": "2026-12-28T01:03:27.000Z",
+   "sha": "9a1200c",
+   "robot": false,
+   "note": "Add the Energy & Climate category",
+   "new": false,
+   "pages": [
+    [
+     "/energy/byd-flash-charging-cold-weather/",
+     "BYD's 1,500 kW Chargers Take On Winter in China"
+    ],
+    [
+     "/energy/hornsea-3-offshore-wind-farm/",
+     "Hornsea 3: Inside the World's Largest Offshore Wind Farm"
+    ],
+    [
+     "/energy/how-fast-ev-charging-works/",
+     "How Fast EV Charging Works"
+    ],
+    [
+     "/energy/how-wind-turbines-work/",
+     "How Wind Turbines Work"
+    ],
+    [
+     "/guide/engineering-degrees/chemical-engineering/",
+     "Chemical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/civil-engineering/",
+     "Civil Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/electrical-engineering/",
+     "Electrical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/energy-systems-engineering/",
+     "Energy Systems Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/environmental-engineering/",
+     "Environmental Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/nuclear-engineering/",
+     "Nuclear Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/ocean-engineering/",
+     "Ocean Engineering"
+    ]
+   ],
+   "why": "Texto revisado à mão"
+  },
+  {
+   "t": "2026-12-27T23:55:26.000Z",
+   "sha": "f2d4fa1",
+   "robot": false,
+   "note": "Add 40 engineering degrees and 7 articles, author on About, Telegram sharing",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/how-parametric-cad-works/",
+     "How Parametric CAD Works, and How to Build Models That Last"
+    ],
+    [
+     "/engineering-software/what-is-bim-clash-detection/",
+     "How BIM Finds Mistakes Before a Building Is Built"
+    ],
+    [
+     "/robotics-automation/how-automated-production-lines-work/",
+     "How Automated Production Lines Work"
+    ],
+    [
+     "/robotics-automation/how-cnc-machines-work/",
+     "How CNC Machines Work: From Digital Model to Metal Part"
+    ],
+    [
+     "/robotics-automation/predictive-maintenance-explained/",
+     "Predictive Maintenance: How Machines Warn You Before They Fail"
+    ],
+    [
+     "/robotics-automation/types-of-industrial-robots/",
+     "Types of Industrial Robots and How to Choose One"
+    ],
+    [
+     "/technology/how-data-centers-stay-cool/",
+     "How Data Centers Stay Cool, and Why It Matters"
+    ],
+    [
+     "/guide/engineering-degrees/agricultural-engineering/",
+     "Agricultural Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/architectural-engineering-technology/",
+     "Architectural Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/architectural-engineering/",
+     "Architectural Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/biochemical-engineering/",
+     "Biochemical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/ceramic-engineering/",
+     "Ceramic Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/civil-engineering-technology/",
+     "Civil Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/computer-engineering-technology/",
+     "Computer Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/construction-engineering-technology/",
+     "Construction Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/construction-engineering/",
+     "Construction Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/electrical-and-computer-engineering/",
+     "Electrical and Computer Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/electrical-engineering-technology/",
+     "Electrical Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/electromechanical-engineering-technology/",
+     "Electromechanical Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/electromechanical-engineering/",
+     "Electromechanical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/electronics-engineering/",
+     "Electronics Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/energy-systems-engineering/",
+     "Energy Systems Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/engineering-mechanics/",
+     "Engineering Mechanics"
+    ],
+    [
+     "/guide/engineering-degrees/engineering-physics/",
+     "Engineering Physics"
+    ],
+    [
+     "/guide/engineering-degrees/engineering-science/",
+     "Engineering Science"
+    ],
+    [
+     "/guide/engineering-degrees/environmental-engineering-technology/",
+     "Environmental Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/forest-engineering/",
+     "Forest Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/general-engineering/",
+     "General Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/geological-engineering/",
+     "Geological Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/industrial-engineering-technology/",
+     "Industrial and Manufacturing Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/manufacturing-engineering/",
+     "Manufacturing Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/mechanical-engineering-technology/",
+     "Mechanical Engineering Technology"
+    ],
+    [
+     "/guide/engineering-degrees/metallurgical-engineering/",
+     "Metallurgical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/mining-engineering/",
+     "Mining Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/naval-architecture-marine-engineering/",
+     "Naval Architecture and Marine Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/network-engineering/",
+     "Network Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/nuclear-engineering/",
+     "Nuclear Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/ocean-engineering/",
+     "Ocean Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/operations-research/",
+     "Operations Research"
+    ],
+    [
+     "/guide/engineering-degrees/paper-science-engineering/",
+     "Paper Science and Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/petroleum-engineering/",
+     "Petroleum Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/polymer-engineering/",
+     "Polymer and Plastics Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/safety-engineering/",
+     "Safety Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/software-engineering/",
+     "Software Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/surveying-engineering/",
+     "Surveying and Geomatics Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/systems-engineering/",
+     "Systems Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/textile-engineering/",
+     "Textile Engineering"
+    ]
+   ],
+   "why": "Página nova, publicada à mão"
+  },
+  {
+   "t": "2026-12-27T23:55:26.000Z",
+   "sha": "f2d4fa1",
+   "robot": false,
+   "note": "Add 40 engineering degrees and 7 articles, author on About, Telegram sharing",
+   "new": false,
+   "pages": [
+    [
+     "/guide/engineering-degrees/industrial-engineering/",
+     "Industrial Engineering"
+    ]
+   ],
+   "why": "Texto revisado à mão"
+  },
+  {
+   "t": "2026-12-27T23:28:14.000Z",
+   "sha": "3b303b0",
+   "robot": false,
+   "note": "Add degrees, science, aviation and health, five entries per menu",
+   "new": true,
+   "pages": [
+    [
+     "/engineering/how-the-webb-telescope-works/",
+     "How the James Webb Space Telescope Works"
+    ],
+    [
+     "/engineering/why-airplane-windows-are-rounded/",
+     "Why Airplane Windows Are Rounded, and What the Comet Taught Us"
+    ],
+    [
+     "/technology/how-mri-works/",
+     "How MRI Works: Magnets, Radio Waves and the Water in Your Body"
+    ],
+    [
+     "/guide/engineering-degrees/aerospace-engineering/",
+     "Aerospace Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/biomedical-engineering/",
+     "Biomedical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/chemical-engineering/",
+     "Chemical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/civil-engineering/",
+     "Civil Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/computer-engineering/",
+     "Computer Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/electrical-engineering/",
+     "Electrical Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/environmental-engineering/",
+     "Environmental Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/industrial-engineering/",
+     "Industrial Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/materials-engineering/",
+     "Materials Engineering"
+    ],
+    [
+     "/guide/engineering-degrees/mechanical-engineering/",
+     "Mechanical Engineering"
+    ]
+   ],
+   "why": "Página nova, publicada à mão"
+  },
+  {
+   "t": "2026-12-27T23:28:14.000Z",
+   "sha": "3b303b0",
+   "robot": false,
+   "note": "Add degrees, science, aviation and health, five entries per menu",
+   "new": false,
+   "pages": [
+    [
+     "/technology/ai-riemann-hypothesis-proof-lean/",
+     "AI and the Riemann Hypothesis: A Proof Checked by Software"
+    ]
+   ],
+   "why": "Texto revisado à mão"
+  },
+  {
+   "t": "2026-12-27T23:14:43.000Z",
+   "sha": "f4e2a1a",
+   "robot": false,
+   "note": "Expand and fact-check the articles and the guide",
+   "new": false,
+   "pages": [
+    [
+     "/engineering-software/cad-vs-cae-vs-cam-vs-bim/",
+     "CAD vs CAE vs CAM vs BIM: What Is the Difference?"
+    ],
+    [
+     "/engineering-software/simulating-impact-resistant-materials/",
+     "Testing Armor Without Firing a Shot: Simulated Impacts at NIST"
+    ],
+    [
+     "/energy/byd-flash-charging-cold-weather/",
+     "BYD's 1,500 kW Chargers Take On Winter in China"
+    ],
+    [
+     "/engineering/dual-mode-locomotive-electric-diesel/",
+     "One Locomotive, Two Power Sources: Siemens' Dual-Mode Design"
+    ],
+    [
+     "/engineering/flexible-nanoparticle-crystals/",
+     "Floppy Connectors Build New Crystals From Nanoparticles"
+    ],
+    [
+     "/energy/hornsea-3-offshore-wind-farm/",
+     "Hornsea 3: Inside the World's Largest Offshore Wind Farm"
+    ],
+    [
+     "/engineering/how-exhaust-headers-work/",
+     "How Exhaust Headers Work, and When They Add Power"
+    ],
+    [
+     "/energy/how-fast-ev-charging-works/",
+     "How Fast EV Charging Works"
+    ],
+    [
+     "/engineering/how-gear-ratios-work/",
+     "How Gear Ratios Work: Torque, Speed and Efficiency"
+    ],
+    [
+     "/energy/how-wind-turbines-work/",
+     "How Wind Turbines Work"
+    ],
+    [
+     "/energy/longer-lasting-nuclear-fuel-dopants/",
+     "How a Pinch of Chromium Could Make Nuclear Fuel Last Longer"
+    ],
+    [
+     "/energy/molten-salt-solar-plant-china/",
+     "How a Molten Salt Solar Plant Makes Power After Dark"
+    ],
+    [
+     "/energy/solar-farm-on-coal-ash-dump/",
+     "Building a Solar Farm on a Coal Ash Dump"
+    ],
+    [
+     "/engineering/transparent-wood-strong-as-aluminum/",
+     "Transparent Wood: How Chemistry Makes Balsa Rival Aluminum"
+    ],
+    [
+     "/engineering/watching-zeolites-capture-co2/",
+     "Watching a Crystal Change Shape as It Captures CO2"
+    ],
+    [
+     "/robotics-automation/how-plcs-work/",
+     "How PLCs Work: Inside the Scan Cycle"
+    ],
+    [
+     "/technology/ai-discovers-physics-virtual-worlds/",
+     "Can AI Discover New Physics? 22 Fake Universes Put It to the Test"
+    ],
+    [
+     "/technology/ai-riemann-hypothesis-proof-lean/",
+     "AI and the Riemann Hypothesis: A Proof Checked by Software"
+    ],
+    [
+     "/technology/ai-vs-machine-learning-vs-deep-learning/",
+     "AI vs Machine Learning vs Deep Learning"
+    ],
+    [
+     "/technology/bacteria-powered-computer/",
+     "A Computer Powered by Bacteria That Grows Its Own Processors"
+    ],
+    [
+     "/technology/light-changes-semiconductor-strength/",
+     "Shine a Light on This Semiconductor and It Gets Stronger"
+    ],
+    [
+     "/technology/openai-agents-wedding-goal-drift/",
+     "OpenAI's AI Agents Held a Wedding. What Really Went Wrong?"
+    ],
+    [
+     "/engineering-software/post-quantum-cryptography-explained/",
+     "Post-Quantum Cryptography: Why the Rush to Replace Encryption?"
+    ],
+    [
+     "/technology/sk-hynix-hbm4e-mass-production/",
+     "SK hynix Starts Making HBM4E Memory for AI Chips"
+    ]
+   ],
+   "why": "Texto revisado à mão"
+  },
+  {
+   "t": "2026-12-27T22:58:01.000Z",
+   "sha": "ac4372f",
+   "robot": false,
+   "note": "Redesign the site and add 18 articles and an engineering guide",
+   "new": true,
+   "pages": [
+    [
+     "/engineering-software/simulating-impact-resistant-materials/",
+     "Testing Armor Without Firing a Shot: Simulated Impacts at NIST"
+    ],
+    [
+     "/energy/byd-flash-charging-cold-weather/",
+     "BYD's 1,500 kW Chargers Take On Winter in China"
+    ],
+    [
+     "/engineering/dual-mode-locomotive-electric-diesel/",
+     "One Locomotive, Two Power Sources: Siemens' Dual-Mode Design"
+    ],
+    [
+     "/engineering/flexible-nanoparticle-crystals/",
+     "Floppy Connectors Build New Crystals From Nanoparticles"
+    ],
+    [
+     "/energy/hornsea-3-offshore-wind-farm/",
+     "Hornsea 3: Inside the World's Largest Offshore Wind Farm"
+    ],
+    [
+     "/engineering/how-exhaust-headers-work/",
+     "How Exhaust Headers Work, and When They Add Power"
+    ],
+    [
+     "/energy/longer-lasting-nuclear-fuel-dopants/",
+     "How a Pinch of Chromium Could Make Nuclear Fuel Last Longer"
+    ],
+    [
+     "/energy/molten-salt-solar-plant-china/",
+     "How a Molten Salt Solar Plant Makes Power After Dark"
+    ],
+    [
+     "/energy/solar-farm-on-coal-ash-dump/",
+     "Building a Solar Farm on a Coal Ash Dump"
+    ],
+    [
+     "/engineering/transparent-wood-strong-as-aluminum/",
+     "Transparent Wood: How Chemistry Makes Balsa Rival Aluminum"
+    ],
+    [
+     "/engineering/watching-zeolites-capture-co2/",
+     "Watching a Crystal Change Shape as It Captures CO2"
+    ],
+    [
+     "/technology/ai-discovers-physics-virtual-worlds/",
+     "Can AI Discover New Physics? 22 Fake Universes Put It to the Test"
+    ],
+    [
+     "/technology/ai-riemann-hypothesis-proof-lean/",
+     "AI and the Riemann Hypothesis: A Proof Checked by Software"
+    ],
+    [
+     "/technology/bacteria-powered-computer/",
+     "A Computer Powered by Bacteria That Grows Its Own Processors"
+    ],
+    [
+     "/technology/light-changes-semiconductor-strength/",
+     "Shine a Light on This Semiconductor and It Gets Stronger"
+    ],
+    [
+     "/technology/openai-agents-wedding-goal-drift/",
+     "OpenAI's AI Agents Held a Wedding. What Really Went Wrong?"
+    ],
+    [
+     "/engineering-software/post-quantum-cryptography-explained/",
+     "Post-Quantum Cryptography: Why the Rush to Replace Encryption?"
+    ],
+    [
+     "/technology/sk-hynix-hbm4e-mass-production/",
+     "SK hynix Starts Making HBM4E Memory for AI Chips"
+    ]
+   ],
+   "why": "Página nova, publicada à mão"
+  },
+  {
+   "t": "2026-12-27T21:41:02.000Z",
+   "sha": "54f9af0",
+   "robot": false,
+   "note": "Create the portal: six categories, starter articles and mobile menus",
+   "new": true,
+   "pages": [
+    [
+     "/energy/how-fast-ev-charging-works/",
+     "How Fast EV Charging Works"
+    ],
+    [
+     "/engineering-software/cad-vs-cae-vs-cam-vs-bim/",
+     "CAD vs CAE vs CAM vs BIM: What Is the Difference?"
+    ],
+    [
+     "/engineering/how-gear-ratios-work/",
+     "How Gear Ratios Work: Torque, Speed and Efficiency"
+    ],
+    [
+     "/energy/how-wind-turbines-work/",
+     "How Wind Turbines Work"
+    ],
+    [
+     "/robotics-automation/how-plcs-work/",
+     "How PLCs Work: Inside the Scan Cycle"
+    ],
+    [
+     "/technology/ai-vs-machine-learning-vs-deep-learning/",
+     "AI vs Machine Learning vs Deep Learning"
+    ]
+   ],
+   "why": "Página nova, publicada à mão"
+  }
+ ]
+}
